@@ -76,10 +76,36 @@ class Model:
         return Model(thr, mean, scale, coef, intercept, gi, win, step, fs)
 
 
+def train_from_stream(st, win: int, step: int, rest_seconds: float = 60.0) -> tuple[Model, int]:
+    """Train from a calibration stream exactly as src/common/lda_train.c does on the device:
+    grid windows whose first and last samples carry the same prompt (255 = ignore), rest
+    windows thinned evenly to one class's worth, the noise threshold from the first
+    rest_seconds of rest samples. Returns the model and the number of windows used."""
+    from features import window_starts as _ws
+    emg = st.emg
+    truth = st.truth
+    starts = _ws(len(truth), win, step)
+    ends = starts + win - 1
+    y_end = truth[ends].astype(int)
+    ok = (y_end != 255) & (y_end < 7) & (truth[starts] == truth[ends])
+    sel = np.flatnonzero(ok & (y_end != 0))
+    rest = np.flatnonzero(ok & (y_end == 0))
+    n_move_cls = len(set(y_end[sel].tolist()))
+    keep = len(sel) // max(1, n_move_cls)
+    if len(rest) > keep:
+        rest = rest[(np.arange(keep, dtype=np.int64) * len(rest)) // keep]
+    order = np.sort(np.concatenate([sel, rest]))
+    rest_idx = np.flatnonzero(truth == 0)[: int(rest_seconds * st.fs)]
+    thr = np.mean(np.abs(np.diff(emg[rest_idx], axis=0)), axis=0)
+    m = train(emg, y_end[order], starts[order], win, step, st.fs, None, thr=thr)
+    return m, int(len(order))
+
+
 def train(emg: np.ndarray, y_win: np.ndarray, starts: np.ndarray, win: int, step: int, fs: int,
-          rest_emg: np.ndarray) -> Model:
+          rest_emg: np.ndarray | None, thr: np.ndarray | None = None) -> Model:
     """emg: (n, ch); starts: window starts used for training; y_win: grip index per window."""
-    thr = rest_threshold(rest_emg)
+    if thr is None:
+        thr = rest_threshold(rest_emg)
     X = extract(emg, starts, win, thr)
     scaler = StandardScaler().fit(X)
     lda = LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto").fit(scaler.transform(X), y_win)

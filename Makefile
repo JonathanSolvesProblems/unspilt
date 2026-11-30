@@ -18,7 +18,11 @@ QNX_OUT  := build/qnx-$(ARCH)
 
 all: host
 
-host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller $(HOST_OUT)/test_faults
+host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller $(HOST_OUT)/test_faults $(HOST_OUT)/train_model
+
+$(HOST_OUT)/train_model: src/tools/train_model.c src/common/lda_train.c $(COMMON) src/common/*.h
+	@mkdir -p $(HOST_OUT)
+	$(CC) $(CFLAGS) $(INC) -o $@ src/tools/train_model.c src/common/lda_train.c $(COMMON) -lm
 
 $(HOST_OUT)/test_faults: tests/test_faults.c src/decoder/faults.c src/decoder/faults.h
 	@mkdir -p $(HOST_OUT)
@@ -41,7 +45,11 @@ test: host
 QCC_V_x86_64   := gcc_ntox86_64
 QCC_V_aarch64le := gcc_ntoaarch64le
 QCC            := qcc -V$(QCC_V_$(ARCH))
-QNX_BINS       := emgd decoder handd offline_replay emgctl
+QNX_BINS       := emgd decoder handd offline_replay emgctl train_model
+
+$(QNX_OUT)/train_model: src/tools/train_model.c src/common/lda_train.c $(COMMON) src/common/*.h
+	@mkdir -p $(QNX_OUT)
+	$(QCC) $(CFLAGS) $(INC) -o $@ src/tools/train_model.c src/common/lda_train.c $(COMMON) -lm
 
 qnx: $(addprefix $(QNX_OUT)/,$(QNX_BINS))
 

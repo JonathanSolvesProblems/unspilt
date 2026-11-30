@@ -17,7 +17,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from controller import OPEN, GripController  # noqa: E402
 from features import extract, window_starts  # noqa: E402
-from model import Model, train  # noqa: E402
+from model import Model, train_from_stream  # noqa: E402
 from ninapro import FS, GRIP_ORDER, TEST_REPS, TRAIN_REPS, load_subject  # noqa: E402
 from score import score  # noqa: E402
 from stream import OTHER, Stream, quantize  # noqa: E402
@@ -32,55 +32,45 @@ def runs(mask: np.ndarray):
     return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)))
 
 
-def build(subject: int, data: Path, win_ms: int, step_ms: int, rest_cap: float = 1.0, seed: int = 0):
+def segment_stream(q, vpl, lab, rep, gidx, reps, with_events: bool) -> Stream:
+    """Every attempt of the grip vocabulary in the given repetitions, with 1 s of the rest
+    before it and the rest after it, in recording order."""
+    pieces = []
+    for g, gi in gidx.items():
+        if g == 0:
+            continue
+        for s, e in runs((lab == g) & np.isin(rep, reps)):
+            lead = max(0, s - FS)
+            nxt = np.flatnonzero(lab[e:] != 0)
+            tail = e + (nxt[0] if nxt.size else len(lab) - e)
+            pieces.append((s, lead, tail, gi))
+    pieces.sort()
+    qs, tr_l, ev_l, rp_l = [], [], [], []
+    for s, lead, tail, gi in pieces:
+        seg_lab = lab[lead:tail]
+        truth = np.full(tail - lead, OTHER, np.uint8)
+        for m, k in gidx.items():
+            truth[seg_lab == m] = k
+        ev = np.zeros(tail - lead, np.uint8)
+        if with_events:
+            ev[s - lead] = 1 + (POWER if gi == OPEN else OPEN)
+        qs.append(q[lead:tail]); tr_l.append(truth); ev_l.append(ev)
+        rp_l.append(rep[lead:tail].astype(np.uint8))
+    return Stream(np.concatenate(qs), vpl, FS, np.concatenate(tr_l), np.concatenate(ev_l), np.concatenate(rp_l))
+
+
+def build(subject: int, data: Path, win_ms: int, step_ms: int):
     rec = load_subject(data / f"s{subject}_0.zip", subject)
     q, vpl = quantize(rec.emg)
-    emg = q.astype(np.float64) * vpl
     lab, rep = rec.label, rec.rep
     win, step = win_ms * FS // 1000, step_ms * FS // 1000
     present = [m for m in GRIP_ORDER if m == 0 or np.any(lab == m)]
     gidx = {m: GRIP_ORDER.index(m) for m in present}
-
-    # ---- training windows (same selection as validate_db3.py) ----
-    starts = window_starts(len(lab), win, step)
-    ends = starts + win - 1
-    y_end, r_end = lab[ends], rep[ends]
-    pure = lab[starts] == y_end
-    prev_rep = np.maximum.accumulate(np.where(rep > 0, rep, 0))
-    owner = np.where(r_end > 0, r_end, prev_rep[ends])
-    is_train = np.isin(owner, TRAIN_REPS) & np.isin(y_end, present) & pure
-    tr = np.flatnonzero(is_train)
-    rest_tr, move_tr = tr[y_end[tr] == 0], tr[y_end[tr] != 0]
-    n_rest = int(rest_cap * len(move_tr) / max(1, len(present) - 1))
-    if len(rest_tr) > n_rest:
-        rest_tr = np.random.default_rng(seed).choice(rest_tr, n_rest, replace=False)
-    tr = np.sort(np.concatenate([rest_tr, move_tr]))
-    rest_idx = np.flatnonzero(lab == 0)[: FS * 60]
-    model = train(emg, np.array([gidx[m] for m in y_end[tr]]), starts[tr], win, step, FS, emg[rest_idx])
-
-    # ---- held-out replay stream ----
-    pieces = []
-    for g in present:
-        if g == 0:
-            continue
-        for s, e in runs((lab == g) & np.isin(rep, TEST_REPS)):
-            lead = max(0, s - FS)
-            nxt = np.flatnonzero(lab[e:] != 0)
-            tail = e + (nxt[0] if nxt.size else len(lab) - e)
-            pieces.append((s, lead, tail, gidx[g]))
-    pieces.sort()
-    qs, tr_l, ev_l, rp_l = [], [], [], []
-    for s, lead, tail, g in pieces:
-        seg_lab = lab[lead:tail]
-        truth = np.full(tail - lead, OTHER, np.uint8)
-        for m, gi in gidx.items():
-            truth[seg_lab == m] = gi
-        ev = np.zeros(tail - lead, np.uint8)
-        ev[s - lead] = 1 + (POWER if g == OPEN else OPEN)
-        qs.append(q[lead:tail]); tr_l.append(truth); ev_l.append(ev)
-        rp_l.append(rep[lead:tail].astype(np.uint8))
-    st = Stream(np.concatenate(qs), vpl, FS, np.concatenate(tr_l), np.concatenate(ev_l), np.concatenate(rp_l))
-    return model, st
+    # The calibration session (training repetitions) and the held-out test session.
+    train_st = segment_stream(q, vpl, lab, rep, gidx, TRAIN_REPS, with_events=False)
+    test_st = segment_stream(q, vpl, lab, rep, gidx, TEST_REPS, with_events=True)
+    model, _ = train_from_stream(train_st, win, step)
+    return model, test_st, train_st
 
 
 def reference_log(model: Model, st: Stream) -> np.ndarray:
@@ -114,17 +104,25 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data" / "ninapro_db3"))
     ap.add_argument("--subjects", default="1-11")
-    ap.add_argument("--win-ms", type=int, default=150)
-    ap.add_argument("--step-ms", type=int, default=50)
+    ap.add_argument("--win-ms", type=int, default=None)
+    ap.add_argument("--step-ms", type=int, default=None)
+    ap.add_argument("--untuned", action="store_true", help="ignore results/tuning.json")
     a = ap.parse_args()
+    tuning = ROOT / "results" / "tuning.json"
+    best = json.loads(tuning.read_text())["best"] if tuning.exists() and not a.untuned else {}
+    a.win_ms = a.win_ms or best.get("win_ms", 150)
+    a.step_ms = a.step_ms or best.get("step_ms", 50)
+    for k in CTRL:
+        CTRL[k] = best.get(k, CTRL[k])
     lo, hi = (int(x) for x in a.subjects.split("-")) if "-" in a.subjects else (int(a.subjects),) * 2
     for d in ("models", "streams", "results/reference"):
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     summary = {"config": {**vars(a), "controller": CTRL}, "subjects": {}}
     for s in range(lo, hi + 1):
-        model, st = build(s, Path(a.data), a.win_ms, a.step_ms)
+        model, st, train_st = build(s, Path(a.data), a.win_ms, a.step_ms)
         model.save(ROOT / "models" / f"s{s}.ulda")
         st.save(ROOT / "streams" / f"s{s}.unsp")
+        train_st.save(ROOT / "streams" / f"s{s}_train.unsp")
         rows = reference_log(Model.load(ROOT / "models" / f"s{s}.ulda"), Stream.load(ROOT / "streams" / f"s{s}.unsp"))
         write_log(rows, ROOT / "results" / "reference" / f"s{s}.csv")
         r = score(st, rows)
