@@ -1,5 +1,7 @@
 /* The Unspilt view. Tokens and the design code live in brand.css; laws in
- * .design/brand/CHARTER.md. One object per view: the painted hand, crossed by the level. */
+ * .design/brand/CHARTER.md. One object per view: the painted hand at the right edge, the
+ * plum level running into the cup at the tea's surface, and the muscle signal drawn faint
+ * along it: a noisy signal, a steady hand. */
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -9,111 +11,120 @@
   align-items: center;
   gap: var(--s-5);
   padding: var(--s-5) clamp(16px, 4vw, 48px) 0;
+  position: relative;
+  z-index: 5;
 }
 .mark { margin: 0; line-height: 0; color: var(--ink); }
 .wordmark { width: 132px; height: auto; display: block; }
 .wordmark .wm-level { fill: var(--plum); }
-.source {
-  margin: 0;
-  font-size: var(--t-0);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  font-weight: 600;
-}
+.source { margin: 0; font-size: 15px; color: var(--ink-2); }
 .controls { margin-left: auto; display: flex; gap: var(--s-2); align-items: center; }
 .btn, .pick select {
   font: inherit;
   font-size: 15px;
   color: var(--ink);
   background: transparent;
-  border: 1.5px solid var(--rule);
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  padding: 7px 16px;
+  padding: 7px 14px;
   min-height: 40px;
   cursor: pointer;
 }
-.pick select { padding-right: 30px; appearance: none;
+.pick select {
+  border-color: var(--rule);
+  padding-right: 32px;
+  appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
-.btn:hover, .pick select:hover { border-color: var(--ink-2); }
-.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.btn.primary { background: var(--ink); color: var(--paper); padding: 7px 22px; font-weight: 600; }
+.btn.primary[aria-pressed="true"] { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.quiet:hover, .pick select:hover { border-color: var(--rule); }
 .btn.icon { width: 40px; padding: 0; display: grid; place-items: center; }
-.btn.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; }
-.btn.icon svg .fill { fill: currentColor; stroke: none; }
+.btn.icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+.btn.icon svg .fill { fill: var(--plum); stroke: none; }
 
 /* ---------- the scene ---------- */
 .scene {
-  --paint: clamp(280px, 34vw, 450px);
-  --level-y: calc(var(--s-5) + var(--paint) * 0.405);   /* the tea surface in the power painting */
+  --pad-x: clamp(16px, 4vw, 48px);
+  --paint: clamp(300px, 38vw, 540px);
+  --top: var(--s-5);
+  --level-y: calc(var(--top) + var(--paint) * 0.405);   /* the tea surface in the power painting */
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) var(--paint);
+  grid-template-rows: var(--paint) auto auto;
   grid-template-areas:
-    "hand now"
-    "arm strip"
-    "scrub scrub";
-  column-gap: clamp(16px, 4vw, 64px);
-  padding: var(--s-5) clamp(16px, 4vw, 48px) var(--s-6);
+    "now  now   ."
+    "arm  strip ."
+    "scrub scrub scrub";
+  column-gap: clamp(16px, 3vw, 48px);
+  padding: var(--top) 0 var(--s-6) var(--pad-x);
+  overflow: hidden;
 }
 
 /* the table: the one lit band the hand rests over, bleeding off both edges */
 .table {
   position: absolute;
   left: 0; right: 0;
-  top: calc(var(--s-5) + var(--paint) * 0.16);
-  height: calc(var(--paint) * 0.74);
+  top: calc(var(--top) + var(--paint) * 0.17);
+  height: calc(var(--paint) * 0.64);
   background: var(--paper-lift);
-  opacity: 0.55;
   pointer-events: none;
 }
-:root[data-theme="dark"] .table { opacity: 1; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .table { opacity: 1; } }
 
-/* the level: plum, full bleed, at the tea's surface; still while a grip is held */
+/* the muscle signal, faint, along the level */
+.trace {
+  position: absolute;
+  left: 0; right: 0;
+  width: 100%;
+  top: calc(var(--level-y) - 40px);
+  height: 80px;
+  pointer-events: none;
+}
+.trace path { fill: var(--on-table-ink); fill-opacity: 0.13; stroke: none; }
+
+/* the level: plum, full bleed, still while a grip is held; it runs behind the painting,
+ * into the cup at the tea's surface */
 .level {
   position: absolute;
   left: 0; right: 0;
-  top: calc(var(--level-y) - 10px);
-  width: 100%;
-  height: 20px;
-  overflow: visible;
-  pointer-events: none;
-  transform-origin: 38% 50%;
+  top: calc(var(--level-y) - 1.5px);
+  height: 3px;
+  background: var(--on-table-plum);
+  transform-origin: 30% 50%;
   transition: transform 520ms var(--ease-settle);
-  z-index: 2;
+  pointer-events: none;
 }
-.level path { fill: none; stroke: var(--on-table-plum); stroke-width: 3; vector-effect: non-scaling-stroke; }
-.level.moving { transform: rotate(-1.1deg); transition-duration: 160ms; }
+.level.moving { transform: rotate(-0.9deg); transition-duration: 140ms; }
 
 .hand {
-  grid-area: hand;
-  margin: 0;
-  height: var(--paint);
-  position: relative;
-  z-index: 3;
-}
-.hand img {
+  position: absolute;
+  right: 0;
+  top: calc(var(--top) + var(--paint) * 0.135);   /* the tea surface (27% down the painting) on the level */
   width: var(--paint);
   height: var(--paint);
+  margin: 0;
+  z-index: 2;
+}
+.hand img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: right center;
   display: block;
-  margin-left: auto;
   transition: transform 420ms var(--ease-settle), opacity 180ms ease-out;
 }
 .hand img.swap { transform: translateY(10px) scale(0.985); opacity: 0.2; transition-duration: 0ms; }
 
-.now {
-  grid-area: now;
-  position: relative;
-  z-index: 3;
-  height: var(--paint);
-}
+.now { grid-area: now; position: relative; z-index: 3; }
 .grip-name {
-  --size: clamp(72px, 9.6vw, 136px);
+  --size: clamp(76px, 10vw, 148px);
   position: absolute;
   left: 0;
-  top: calc(var(--paint) * 0.405 - var(--size) * 0.78);
+  top: calc(var(--paint) * 0.405 - var(--size) * 0.80 - 12px);
   margin: 0;
   font-size: var(--size);
   color: var(--on-table-ink);
@@ -123,99 +134,83 @@
   left: 0;
   top: calc(var(--paint) * 0.405 + var(--s-5));
   margin: 0;
-  max-width: 30ch;
-  font-size: var(--t-2);
-  line-height: 1.3;
+  max-width: 26ch;
+  font-size: var(--t-3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--on-table-ink);
   text-wrap: balance;
-  display: flex;
-  gap: var(--s-3);
-  align-items: flex-start;
 }
-.ratchet { width: 26px; height: 26px; flex: none; margin-top: 2px; fill: none; stroke: var(--on-table-plum); stroke-width: 2.2; stroke-linecap: round; }
-.ratchet.off { visibility: hidden; }
 .asked {
   position: absolute;
   left: 0;
-  top: calc(var(--paint) * 0.405 + var(--s-5) + 3.4em);
+  top: calc(var(--paint) * 0.405 + var(--s-5) + 2.9em * 1.35);
   margin: 0;
-  font-size: var(--t-1);
+  font-size: var(--t-2);
   color: var(--on-table-ink-2);
-  max-width: 40ch;
 }
 
-/* ---------- the arm: pads around the forearm ---------- */
-.arm { grid-area: arm; align-self: start; margin-top: var(--s-3); }
-.arm svg { width: 100%; max-width: 330px; height: auto; display: block; }
-.ring-forearm { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+/* ---------- the arm: the forearm in cross-section ---------- */
+.arm { grid-area: arm; align-self: start; margin-top: var(--s-4); }
+.arm svg { width: 100%; max-width: 300px; height: auto; display: block; }
+.forearm { fill: var(--chalk); fill-opacity: 0.18; stroke: var(--rule); stroke-width: 1.5; }
+.warmth { fill: #c98563; }
 .pad-foam { fill: var(--chalk); }
-.pad-rim { fill: none; stroke: var(--pad-rim); stroke-width: 3; }
-.pad-print { fill: var(--pad-print); opacity: 0.55; }
-.pad-load { fill: #221d19; }
+.pad-rim { fill: none; stroke: var(--pad-rim); stroke-width: 2.5; }
+.pad-print { fill: var(--pad-print); opacity: 0.6; }
+.pad-snap { fill: var(--ink-2); opacity: 0.55; }
 .pad-num { font: 600 11px var(--font-ui); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.caption { font-size: var(--t-0); color: var(--ink-2); max-width: 44ch; margin: var(--s-3) 0 0; line-height: 1.45; }
+.caption { font-size: 14px; color: var(--ink-2); max-width: 34ch; margin: var(--s-2) 0 0; line-height: 1.4; }
 
 /* ---------- the strip: decoder ticks over the hand's steady bar ---------- */
-.strip { grid-area: strip; align-self: start; margin-top: var(--s-5); }
-.strip-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: var(--s-3); }
+.strip { grid-area: strip; align-self: start; margin-top: var(--s-6); }
+.strip-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: var(--s-3); }
 .strip-row + .strip-row { margin-top: var(--s-2); }
-.strip-label { font-size: var(--t-0); color: var(--ink-2); text-align: right; }
-.strip svg { width: 100%; height: 40px; display: block; }
-.tick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.strip-label { font-size: 15px; color: var(--ink-2); text-align: right; }
+.strip svg { width: 100%; height: 44px; display: block; overflow: visible; }
+.tick { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
 .tick.late { stroke: var(--ink-2); stroke-dasharray: 2 3; }
-.tick.rest { stroke: var(--ink-2); opacity: 0.45; }
+.tick.rest { stroke: var(--ink-2); opacity: 0.4; }
 .bar { fill: var(--ink); }
-.bar.open { fill: var(--ink-2); opacity: 0.35; }
-.bar-label { font: 600 12px var(--font-ui); fill: var(--paper); }
+.bar.open { fill: var(--ink); opacity: 0.22; }
+.bar-label { font: 600 14px var(--font-ui); fill: var(--paper); }
 .bar-label.on-open { fill: var(--ink); }
-.quiet-gap { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-.quiet-label { font: 500 11px var(--font-ui); fill: var(--ink-2); }
-
-/* ---------- counts ---------- */
-.counts {
-  position: absolute;
-  left: calc(clamp(16px, 4vw, 48px) + var(--paint) * 1.0 + clamp(16px, 4vw, 64px));
-  top: calc(var(--s-5) + var(--paint) * 0.74);
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: start;
-  gap: var(--s-6);
-  margin: 0;
-}
-.counts dt { font-size: var(--t-0); color: var(--on-table-ink-2); }
-.counts dd { margin: 2px 0 0; font-size: var(--t-2); font-weight: 560; line-height: 1.1; color: var(--on-table-ink); }
+.quiet-gap { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.quiet-label { font: 600 13px var(--font-ui); fill: var(--ink); }
+.tally { margin: var(--s-4) 0 0 calc(76px + var(--s-3)); font-size: 15px; color: var(--ink-2); }
 
 /* ---------- scrub ---------- */
-.scrub { grid-area: scrub; width: 100%; margin-top: var(--s-4); accent-color: var(--ink); height: 28px; }
+.scrub { grid-area: scrub; width: calc(100% - var(--pad-x)); margin-top: var(--s-5); accent-color: var(--ink); height: 28px; }
 
 /* ---------- footer ---------- */
-.foot {
-  padding: 0 clamp(16px, 4vw, 48px) var(--s-6);
-  font-size: var(--t-0);
-  color: var(--ink-2);
-  max-width: 90ch;
-}
+.foot { padding: 0 var(--s-6) var(--s-6) clamp(16px, 4vw, 48px); font-size: 14px; color: var(--ink-2); max-width: 90ch; }
 .foot p { margin: 0 0 var(--s-1); }
 .foot a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .foot a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
-/* ---------- narrow screens ---------- */
+/* ---------- narrow screens: the hand on top, bleeding right; the name over the table ---------- */
 @media (max-width: 860px) {
-  .chrome { flex-wrap: wrap; gap: var(--s-3); }
-  .controls { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .chrome { flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
+  .controls { margin-left: 0; width: 100%; }
+  .pick { flex: 1; min-width: 0; }
+  .pick select { width: 100%; }
+  #speed { display: none; }
   .scene {
-    --paint: min(78vw, 360px);
+    --paint: min(92vw, 420px);
     grid-template-columns: 1fr;
-    grid-template-areas: "hand" "now" "counts" "arm" "strip" "scrub";
+    grid-template-rows: var(--paint) auto auto auto;
+    grid-template-areas: "now" "arm" "strip" "scrub";
+    padding-right: var(--pad-x);
   }
-  .hand img { margin-left: 0; }
-  .now { height: auto; min-height: 220px; margin-top: calc(var(--paint) * -0.595 - var(--s-5)); }
-  .grip-name { --size: 64px; left: auto; right: 0; top: calc(var(--paint) * 0.405 - 50px); }
-  .say { position: relative; top: auto; margin-top: calc(var(--paint) * 0.595 + var(--s-6)); font-size: 19px; color: var(--ink); }
-  .say .ratchet { stroke: var(--plum); }
-  .asked { position: relative; top: auto; margin-top: var(--s-3); color: var(--ink-2); }
-  .counts { position: static; grid-area: counts; grid-template-columns: repeat(2, auto); gap: var(--s-4) var(--s-6); margin-top: var(--s-5); }
-  .counts dt { color: var(--ink-2); }
-  .counts dd { color: var(--ink); }
+  .now { margin-top: calc(var(--paint) * 0.98); }
+  .grip-name, .say, .asked { position: static; }
+  .grip-name { --size: 60px; color: var(--ink); }
+  .say { margin-top: var(--s-2); font-size: 20px; max-width: 24ch; color: var(--ink); }
+  .asked { margin-top: var(--s-2); font-size: 16px; color: var(--ink-2); }
+  .scene { grid-template-rows: auto auto auto auto; }
+  .table { top: calc(var(--top) + var(--paint) * 0.17); height: calc(var(--paint) * 0.62); }
+  .arm { margin-top: var(--s-7); }
+  .strip { margin-top: var(--s-5); }
+  .strip-row { grid-template-columns: 56px 1fr; }
+  .tally { margin-left: calc(56px + var(--s-3)); }
 }

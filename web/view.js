@@ -31,90 +31,122 @@
     return n;
   };
 
-  // Preload every painting so a grip change never waits on the network.
   Object.values(ART).forEach((src) => { const i = new Image(); i.src = src; });
 
   /* ---------------- state ---------------- */
   const state = {
-    mode: "replay", data: null, idx: 0, playing: false, speed: 1, acc: 0, last: 0,
-    history: [],                 // decisions in the window: {t, cls, conf, onTime, grip}
-    grip: "power", quietSince: null, quietMs: 0, backAfter: null, backAt: 0,
-    norm: [], counts: { decisions: 0, late: 0, quiet: 0, starts: 0 },
+    data: null, idx: 0, playing: false, speed: 1, acc: 0, last: 0, live: false,
+    history: [],               // {t, cls, conf, onTime, grip, effort}
+    grip: "power", quietSince: null, backAfter: null, backAt: 0,
+    norm: [], effortNorm: 1,
+    counts: { decisions: 0, late: 0, quiet: 0 },
   };
 
-  /* ---------------- the ring of pads ---------------- */
+  /* ---------------- the forearm, in cross-section ---------------- */
   const ring = $("ring");
   let pads = [];
   function buildRing(n) {
-    ring.querySelectorAll("g.pad, ellipse").forEach((x) => x.remove());
-    el("ellipse", { cx: 180, cy: 130, rx: 128, ry: 92, class: "ring-forearm" }, ring);
+    ring.replaceChildren();
+    const title = el("title", { id: "ring-title" }, ring);
+    title.textContent = "Sensors around the forearm, seen in cross-section";
+    const defs = el("defs", {}, ring);
+    const f = el("filter", { id: "soft", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 7 }, f);
+    const cx = 170, cy = 125, rx = 118, ry = 86;
+    el("ellipse", { cx, cy, rx, ry, class: "forearm" }, ring);
     pads = [];
     for (let i = 0; i < n; i++) {
-      // sensor 1 on top of the forearm, then round it
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-      const x = 180 + 128 * Math.cos(a), y = 130 + 92 * Math.sin(a);
-      const g = el("g", { class: "pad", transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, ring);
-      // the lead collar, pointing outward
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;   // sensor 1 on top, then round the arm
       const ox = Math.cos(a), oy = Math.sin(a);
+      const px = cx + rx * ox, py = cy + ry * oy;
+      // warmth: the muscle under the pad, drawn inside the forearm
+      const warm = el("circle", { cx: (cx + rx * 0.62 * ox).toFixed(1), cy: (cy + ry * 0.62 * oy).toFixed(1),
+                                   r: 0, class: "warmth", filter: "url(#soft)", opacity: 0 }, ring);
+      const g = el("g", { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)})` }, ring);
       LEADS[i % LEADS.length].forEach((c, k) => {
-        el("line", { x1: (ox * (22 + k * 6)).toFixed(1), y1: (oy * (22 + k * 6)).toFixed(1),
-                     x2: (ox * (27 + k * 6)).toFixed(1), y2: (oy * (27 + k * 6)).toFixed(1),
-                     stroke: css(c), "stroke-width": 7, "stroke-linecap": "butt" }, g);
+        el("line", { x1: (ox * (16 + k * 5)).toFixed(1), y1: (oy * (16 + k * 5)).toFixed(1),
+                     x2: (ox * (20 + k * 5)).toFixed(1), y2: (oy * (20 + k * 5)).toFixed(1),
+                     stroke: css(c), "stroke-width": 6 }, g);
       });
-      el("circle", { r: 19, class: "pad-foam" }, g);
-      el("circle", { r: 19, class: "pad-rim" }, g);
-      for (let d = 0; d < 14; d++) {   // the Red Dot print ring
-        const b = (d * 2 * Math.PI) / 14;
-        el("circle", { cx: (14 * Math.cos(b)).toFixed(1), cy: (14 * Math.sin(b)).toFixed(1), r: 1.1, class: "pad-print" }, g);
+      el("circle", { r: 13, class: "pad-foam" }, g);
+      el("circle", { r: 13, class: "pad-rim" }, g);
+      for (let d = 0; d < 10; d++) {   // the Red Dot print
+        const b = (d * 2 * Math.PI) / 10;
+        el("circle", { cx: (9 * Math.cos(b)).toFixed(1), cy: (9 * Math.sin(b)).toFixed(1), r: 0.9, class: "pad-print" }, g);
       }
-      const load = el("circle", { r: 0, class: "pad-load" }, g);
-      const num = el("text", { x: (ox * 44).toFixed(1), y: (oy * 44 + 4).toFixed(1), "text-anchor": "middle", class: "pad-num" }, g);
+      el("circle", { r: 3.2, class: "pad-snap" }, g);
+      const num = el("text", { x: (ox * 34).toFixed(1), y: (oy * 34 + 4).toFixed(1), "text-anchor": "middle", class: "pad-num" }, g);
       num.textContent = String(i + 1);
-      pads.push(load);
+      pads.push(warm);
     }
   }
   function drawPads(uv) {
-    for (let i = 0; i < pads.length; i++) {
+    // The decoder reads the pattern across the arm, not the loudness of one muscle, so the
+    // warmth shows each muscle against the others: the busiest pads glow, the rest stay cool.
+    const rel = pads.map((_, i) => {
       const v = uv && uv[i] != null ? uv[i] : 0;
-      // normalise per channel to a slowly decaying ceiling, so every muscle uses its pad
-      state.norm[i] = Math.max(v, (state.norm[i] || 1) * 0.9995, 1);
-      const f = Math.min(1, v / state.norm[i]);
-      pads[i].setAttribute("r", (11 * Math.sqrt(f)).toFixed(2));
-      pads[i].setAttribute("opacity", (0.18 + 0.7 * f).toFixed(2));
+      if (!state.fixedNorm) state.norm[i] = Math.max(v, (state.norm[i] || 1) * 0.9995, 1);
+      return Math.min(1, v / (state.norm[i] || 1));
+    });
+    const lo = Math.min(...rel), hi = Math.max(...rel), span = Math.max(hi - lo, 0.08);
+    const loud = Math.min(1, hi * 1.4);   // nothing glows when the whole arm is at rest
+    for (let i = 0; i < pads.length; i++) {
+      const w = Math.pow((rel[i] - lo) / span, 1.6) * loud;
+      pads[i].setAttribute("r", (4 + 16 * Math.sqrt(w)).toFixed(1));
+      pads[i].setAttribute("opacity", (0.85 * w).toFixed(2));
     }
   }
+  function effortOf(uv) {
+    if (!uv || !uv.length) return 0;
+    const s = uv.reduce((a, b) => a + b, 0) / uv.length;
+    if (!state.fixedNorm) state.effortNorm = Math.max(s, state.effortNorm * 0.9995, 1);
+    return Math.min(1, s / state.effortNorm);
+  }
 
-  /* ---------------- the strip ---------------- */
+  /* ---------------- the trace along the level, and the strip ---------------- */
+  const tracePath = $("trace-path");
+  function drawTrace(now) {
+    const h = state.history.filter((d) => now - d.t <= WINDOW_MS);
+    if (h.length < 2) { tracePath.setAttribute("d", ""); return; }
+    // the muscle signal's envelope: how hard the arm works, mirrored above and below the level
+    const pts = h.map((p) => [1000 - ((now - p.t) / WINDOW_MS) * 1000, 2 + p.effort * 34]);
+    let d = "M" + pts[0][0].toFixed(1) + " " + (40 - pts[0][1]).toFixed(1);
+    for (let i = 1; i < pts.length; i++) d += "L" + pts[i][0].toFixed(1) + " " + (40 - pts[i][1]).toFixed(1);
+    for (let i = pts.length - 1; i >= 0; i--) d += "L" + pts[i][0].toFixed(1) + " " + (40 + pts[i][1]).toFixed(1);
+    tracePath.setAttribute("d", d + "Z");
+  }
   const stripDec = $("strip-decoder"), stripHand = $("strip-hand");
   function drawStrip(now) {
     stripDec.replaceChildren();
     stripHand.replaceChildren();
-    const W = 600, x = (t) => W - ((now - t) / WINDOW_MS) * W;
+    const W = Math.max(200, Math.round(stripDec.getBoundingClientRect().width));
+    stripDec.setAttribute("viewBox", `0 0 ${W} 44`);
+    stripHand.setAttribute("viewBox", `0 0 ${W} 44`);
+    const x = (t) => W - ((now - t) / WINDOW_MS) * W;
     const h = state.history.filter((d) => now - d.t <= WINDOW_MS);
     let prev = null;
     for (const d of h) {
-      if (prev && d.t - prev.t > 2.5 * STEP_MS) {      // the decoder went quiet here
+      if (prev && d.t - prev.t > 2.5 * STEP_MS) {
         const x0 = x(prev.t), x1 = x(d.t);
-        el("rect", { x: x0 + 3, y: 6, width: Math.max(0, x1 - x0 - 6), height: 28, rx: 6, class: "quiet-gap" }, stripDec);
-        if (x1 - x0 > 70) {
-          const lab = el("text", { x: (x0 + x1) / 2, y: 24, "text-anchor": "middle", class: "quiet-label" }, stripDec);
-          lab.textContent = `quiet ${Math.round(d.t - prev.t)} ms`;
+        el("rect", { x: x0 + 3, y: 6, width: Math.max(0, x1 - x0 - 6), height: 32, rx: 8, class: "quiet-gap" }, stripDec);
+        if (x1 - x0 > 80) {
+          const lab = el("text", { x: (x0 + x1) / 2, y: 27, "text-anchor": "middle", class: "quiet-label" }, stripDec);
+          lab.textContent = `quiet ${nf.format(Math.round(d.t - prev.t))} ms`;
         }
       }
-      const cx = x(d.t), hgt = 6 + 26 * Math.max(0, Math.min(1, d.conf));
-      el("line", { x1: cx, x2: cx, y1: 37, y2: 37 - hgt,
+      const cx = x(d.t), hgt = 6 + 30 * Math.max(0, Math.min(1, d.conf));
+      el("line", { x1: cx, x2: cx, y1: 41, y2: 41 - hgt,
                    class: "tick" + (d.cls <= 0 ? " rest" : "") + (d.onTime ? "" : " late") }, stripDec);
       prev = d;
     }
-    // the hand: one bar per run of the same grip
     let runStart = 0;
     for (let i = 1; i <= h.length; i++) {
       if (i === h.length || h[i].grip !== h[runStart].grip) {
         const g = h[runStart].grip, x0 = Math.max(0, x(h[runStart].t)), x1 = i === h.length ? W : x(h[i].t);
-        el("rect", { x: x0, y: 9, width: Math.max(0, x1 - x0 - 2), height: 22, rx: 11,
+        el("rect", { x: x0, y: 9, width: Math.max(0, x1 - x0 - 2), height: 26, rx: 13,
                      class: "bar" + (g === "open" ? " open" : "") }, stripHand);
-        if (x1 - x0 > 52) {
-          const t = el("text", { x: x0 + 12, y: 24.5, class: "bar-label" + (g === "open" ? " on-open" : "") }, stripHand);
+        if (x1 - x0 > 60) {
+          const t = el("text", { x: x0 + 14, y: 27, class: "bar-label" + (g === "open" ? " on-open" : "") }, stripHand);
           t.textContent = g;
         }
         runStart = i;
@@ -133,32 +165,30 @@
     painting.alt = ALT[g] || "";
     requestAnimationFrame(() => requestAnimationFrame(() => painting.classList.remove("swap")));
     level.classList.add("moving");
-    setTimeout(() => level.classList.remove("moving"), 160);
+    setTimeout(() => level.classList.remove("moving"), 140);
   }
   function say(nowMs) {
     const held = state.grip !== "open";
-    $("ratchet").classList.toggle("off", !held);
     let s;
     if (state.quietSince != null) {
-      const q = Math.round(nowMs - state.quietSince);
-      s = held ? `Holding on its own. The decoder has been quiet for ${nf.format(q)} ms.`
-               : `Staying open. The decoder has been quiet for ${nf.format(q)} ms.`;
+      const q = nf.format(Math.round(nowMs - state.quietSince));
+      s = held ? `Holding on its own. The decoder has been quiet for ${q} ms.`
+               : `Staying open. The decoder has been quiet for ${q} ms.`;
     } else if (state.backAfter != null && nowMs - state.backAt < 2500) {
       s = `Decoder back after ${nf.format(Math.round(state.backAfter))} ms. Nothing moved.`;
     } else {
-      s = held ? `Holding the ${state.grip} grip.` : "Open, waiting for a grip.";
+      s = held ? `Holding the ${state.grip} grip.` : "Open. Nothing held.";
     }
-    $("say-text").textContent = s;
+    $("say").textContent = s;
   }
-  function setCounts() {
-    const c = state.counts, f = (v) => (v ? nf.format(v) : "none yet");
-    $("c-decisions").textContent = f(c.decisions);
-    $("c-late").textContent = f(c.late);
-    $("c-quiet").textContent = c.quiet ? `${nf.format(c.quiet)}×` : "none yet";
-    $("c-starts").textContent = c.starts ? `${nf.format(c.starts)}×` : "none yet";
+  function tally() {
+    const c = state.counts;
+    if (!c.decisions) { $("tally").textContent = "No decisions yet."; return; }
+    let s = `${nf.format(c.decisions)} decisions so far, ${c.late ? nf.format(c.late) + " too late" : "none late"}`;
+    if (c.quiet) s += `, held on its own ${nf.format(c.quiet)} ${c.quiet === 1 ? "time" : "times"}`;
+    $("tally").textContent = s + ".";
   }
 
-  /* one decision arrives (from a recording or live) */
   function decision(d, nowMs) {
     const prev = state.history[state.history.length - 1];
     if (prev && d.t - prev.t > 2.5 * STEP_MS) {
@@ -175,61 +205,65 @@
   }
 
   /* ---------------- replay ---------------- */
+  const rowToDecision = (row) => ({ t: row[0], cls: row[3], conf: row[4] / 100, onTime: !!row[5],
+                                    grip: GRIPS[row[2]] === "rest" ? "open" : (GRIPS[row[2]] || "open"),
+                                    effort: effortOf(row[7]) });
   async function loadRecording(name) {
-    const r = await fetch(`replay/${name}.json`);
-    state.data = await r.json();
-    state.idx = 0; state.history = []; state.norm = []; state.acc = 0;
-    state.counts = { decisions: 0, late: 0, quiet: 0, starts: (state.data.events || []).filter((e) => e.kind === "decoder_start").length };
+    state.data = await (await fetch(`replay/${name}.json`)).json();
+    state.idx = 0; state.history = []; state.acc = 0;
+    state.counts = { decisions: 0, late: 0, quiet: 0 };
+    // each channel's ceiling: its own 95th percentile across the recording
+    state.fixedNorm = true;
+    state.norm = Array.from({ length: state.data.channels }, (_, c) => {
+      const v = state.data.rows.map((r) => r[7][c]).sort((a, b) => a - b);
+      return Math.max(1, v[Math.floor(v.length * 0.95)]);
+    });
+    const eff = state.data.rows.map((r) => r[7].reduce((a, b) => a + b, 0) / r[7].length).sort((a, b) => a - b);
+    state.effortNorm = Math.max(1, eff[Math.floor(eff.length * 0.95)]);
     buildRing(state.data.channels);
     $("source").textContent = state.data.source || state.data.label || "Replay";
     $("scrub").max = String(state.data.rows.length - 1);
-    $("scrub").value = "0";
     stepTo(0);
-  }
-  function rowToDecision(row) {
-    const [tStream, , grip, cls, confPct, onTime] = row;
-    return { t: tStream, cls, conf: confPct / 100, onTime: !!onTime, grip: GRIPS[grip] || "open" };
   }
   function stepTo(i) {
     const rows = state.data.rows;
-    if (!rows.length) return;
-    // rebuild the window up to row i so scrubbing shows a true history
     state.history = [];
-    const start = Math.max(0, i - Math.ceil(WINDOW_MS / STEP_MS) - 5);
-    for (let k = start; k <= i; k++) state.history.push(rowToDecision(rows[k]));
-    state.counts.decisions = i + 1;
-    state.counts.late = rows.slice(0, i + 1).reduce((a, r) => a + (r[5] ? 0 : 1), 0);
+    state.counts = { decisions: 0, late: 0, quiet: 0 };
+    for (let k = 0; k <= i; k++) {
+      const d = rowToDecision(rows[k]);
+      const prev = state.history[state.history.length - 1];
+      if (prev && d.t - prev.t > 2.5 * STEP_MS) state.counts.quiet += 1;
+      state.counts.decisions += 1;
+      if (!d.onTime) state.counts.late += 1;
+      state.history.push(d);
+      if (state.history.length > WINDOW_MS / STEP_MS + 20) state.history.shift();
+    }
     state.idx = i;
-    const row = rows[i];
-    showGrip(GRIPS[row[2]] || "open");
-    drawPads(row[7]);
-    paintRow(row);
+    showGrip(state.history[state.history.length - 1].grip);
+    drawPads(rows[i][7]);
+    paintRow(rows[i]);
   }
   function paintRow(row) {
-    const asked = row[6];
-    const askedName = asked === 255 ? null : GRIPS[asked];
-    $("asked").textContent = askedName && askedName !== "rest"
-      ? `Asked for ${askedName}.` + (GRIPS[row[2]] === askedName ? " The hand is in it." : "")
-      : "Asked to relax.";
+    const asked = GRIPS[row[6]];
+    $("asked").textContent = row[6] === 255 ? "" : asked === "rest" ? "Asked to relax." : `Asked for ${asked}.`;
     drawStrip(row[0]);
+    drawTrace(row[0]);
     say(row[0]);
-    setCounts();
+    tally();
     $("scrub").value = String(state.idx);
   }
   function tick(ts) {
     if (state.playing && state.data) {
-      const dt = state.last ? ts - state.last : 0;
-      state.acc += dt * state.speed;
+      state.acc += (state.last ? ts - state.last : 0) * state.speed;
       const rows = state.data.rows;
       while (state.acc >= STEP_MS && state.idx < rows.length - 1) {
         state.acc -= STEP_MS;
         state.idx += 1;
-        const row = rows[state.idx];
-        const d = rowToDecision(row);
+        const d = rowToDecision(rows[state.idx]);
         decision(d, d.t);
-        drawPads(row[7]);
+        drawPads(rows[state.idx][7]);
       }
-      if (state.idx < rows.length) paintRow(rows[state.idx]);
+      paintRow(rows[state.idx]);
       if (state.idx >= rows.length - 1) setPlaying(false);
     }
     state.last = ts;
@@ -243,35 +277,34 @@
 
   /* ---------------- live ---------------- */
   function goLive() {
-    state.mode = "live";
-    $("source").textContent = "Live · Raspberry Pi 4 · QNX 8.0";
-    ["play", "speed"].forEach((id) => ($(id).hidden = true));
-    $("scrub").hidden = true;
+    state.live = true;
+    $("source").textContent = "Live from the hand, Raspberry Pi 4 on QNX 8.0";
+    ["play", "speed", "scrub"].forEach((id) => ($(id).hidden = true));
     $("recording").closest(".pick").hidden = true;
-    let lastEnd = null, n = 0;
+    let lastEnd = null;
     const es = new EventSource("events");
     es.onmessage = (m) => {
       const msg = JSON.parse(m.data), h = msg.hand, now = msg.t;
       if (!pads.length) buildRing(msg.emg_uv.length);
       drawPads(msg.emg_uv);
       if (h) {
-        state.counts.starts = h.decoder_starts;
         if (h.last_end_sample !== lastEnd) {
           lastEnd = h.last_end_sample;
-          decision({ t: now, cls: GRIPS.indexOf(h.last_cls), conf: h.last_conf, onTime: true, grip: h.grip }, now);
-          state.counts.decisions = h.decisions; state.counts.late = h.late;
+          decision({ t: now, cls: GRIPS.indexOf(h.last_cls), conf: h.last_conf, onTime: true,
+                     grip: h.grip === "rest" ? "open" : h.grip, effort: effortOf(msg.emg_uv) }, now);
+          state.counts.decisions = h.decisions;
+          state.counts.late = h.late;
+          state.counts.quiet = h.silences;
         }
         if (h.holding_alone && state.quietSince == null) state.quietSince = now - h.ms_since_decision;
-        if (!h.holding_alone && h.ms_since_decision < 100) state.quietSince = null;
-        if (h.calibrating) {
-          $("say-text").textContent = `Make a ${h.grip} grip with your arm and hold it.`;
-        }
         showGrip(h.grip === "rest" ? "open" : h.grip);
       }
       drawStrip(now);
-      if (!h || !h.calibrating) say(now);
-      setCounts();
-      n++;
+      drawTrace(now);
+      if (h && h.calibrating) $("say").textContent = `Make a ${h.grip} grip with your arm and hold it.`;
+      else say(now);
+      $("asked").textContent = h && h.recalibrate_suggested ? "The fit is drifting. A two-minute calibration will help." : "";
+      tally();
     };
   }
 
@@ -291,13 +324,12 @@
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("unspilt-theme", root.dataset.theme); } catch (_) { /* private mode */ }
-    if (state.data) buildRing(state.data.channels); else if (pads.length) buildRing(pads.length);
+    buildRing(pads.length || (state.data ? state.data.channels : 8));
   });
   try { const t = localStorage.getItem("unspilt-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) { /* ignore */ }
 
   /* ---------------- start ---------------- */
   async function start() {
-    // On the target, /events exists and the view follows the live hand.
     try {
       const probe = await fetch("live", { cache: "no-store" });
       if (probe.ok && (await probe.json()).live) { goLive(); requestAnimationFrame(tick); return; }
@@ -309,10 +341,10 @@
       o.value = r.file; o.textContent = r.title;
       sel.appendChild(o);
     }
-    const want = new URLSearchParams(location.search).get("r") || idx.recordings[0].file;
-    sel.value = want;
-    await loadRecording(want);
-    const at = Number(new URLSearchParams(location.search).get("t") || 0);
+    const q = new URLSearchParams(location.search);
+    sel.value = q.get("r") || idx.recordings[0].file;
+    await loadRecording(sel.value);
+    const at = Number(q.get("t") || 0);
     if (at) stepTo(Math.min(state.data.rows.length - 1, Math.round(at / STEP_MS)));
     requestAnimationFrame(tick);
   }

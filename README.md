@@ -70,18 +70,26 @@ See [HARDWARE.md](HARDWARE.md). Not yet run.
 
 ## Results so far
 
-Validation on Ninapro DB3, held-out repetitions 2 and 5, 126 grip attempts by 11
-amputees ([results/validation_db3_v1.json](results/validation_db3_v1.json)):
+Ninapro DB3, held-out repetitions 2 and 5, 126 grip attempts by 11 amputees, replayed
+through the controller and scored against the movement each person was asked to make
+([results/reference/summary.json](results/reference/summary.json)). Same decoders, three
+rules for when the hand moves:
 
-| | This controller | Acting on every decoder output |
+| | Unspilt's rule | Acting on every decoder output |
 |---|---|---|
-| Right grip on the first try | 87 | 69 |
-| Hand let go during the attempt | 16 | 116 |
-| Hand moved on its own in the rest after | 8 | 99 |
-| Held from grip to the end of the rest | 66 | 8 |
+| Held from grip to the end of the rest after it | 77 | 5 |
+| Let go during the attempt | 6 | 113 |
+| Moved on its own in the rest | 13 | 114 |
+| Right grip on the first try | 93 | 71 |
 
-The C code reproduces the Python reference on every one of 25,000 decisions
-(`make test`). QNX runs on QEMU and the Pi: not yet.
+The rule (close after 4 agreeing decisions, let go after 6 clear "open" decisions) was
+chosen on the training repetitions only, by a rule written before the run
+([host/tune.py](host/tune.py), [results/tuning.json](results/tuning.json)). Its cost is
+speed: a median 514 ms from the start of the movement to the grip.
+
+The C code on the device reproduces the Python reference on all 25,000 decisions, and the
+decoder trained on the device from a calibration stream reproduces the scikit-learn model
+on every decision (`make test`). QNX runs on QEMU and the Pi: not yet.
 
 ## Data
 

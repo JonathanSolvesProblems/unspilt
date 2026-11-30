@@ -23,62 +23,47 @@
       <span class="sr">Recording</span>
       <select id="recording"></select>
     </label>
-    <button type="button" id="play" class="btn" aria-pressed="false">Play</button>
-    <button type="button" id="speed" class="btn">1×</button>
-    <button type="button" id="theme" class="btn icon" aria-label="Switch light and dark">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" class="fill"/></svg>
+    <button type="button" id="play" class="btn primary" aria-pressed="false">Play</button>
+    <button type="button" id="speed" class="btn quiet" aria-label="Playback speed">1×</button>
+    <button type="button" id="theme" class="btn quiet icon" aria-label="Switch light and dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 V12.5 Q5 19 12 19 Q19 19 19 12.5 V5" class="cup"/><path d="M6.2 11 H17.8 V12.5 Q17.8 17.8 12 17.8 Q6.2 17.8 6.2 12.5 Z" class="fill"/></svg>
     </button>
   </div>
 </header>
 
 <main class="scene" id="scene">
   <div class="table" aria-hidden="true"></div>
-  <svg class="level" id="level" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 2 Q6 10 16 10 L984 10 Q994 10 1000 2"/>
-  </svg>
+  <svg class="trace" id="trace" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path id="trace-path" d=""/></svg>
+  <div class="level" id="level" aria-hidden="true"></div>
+
+  <section class="now" aria-live="polite">
+    <p class="grip-name" id="grip-name">power</p>
+    <p class="say" id="say">Holding the power grip.</p>
+    <p class="asked" id="asked"></p>
+  </section>
 
   <figure class="hand" id="hand">
     <img id="painting" src="art/power.webp" width="640" height="640" alt="A painted hand holding a full mug of tea in a power grip.">
   </figure>
 
-  <section class="now" aria-live="polite">
-    <p class="grip-name" id="grip-name">power</p>
-    <p class="say" id="say">
-      <svg class="ratchet" id="ratchet" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 17 a9 9 0 0 1 16 0" class="arc"/>
-        <path d="M5.2 13.6 l2.1 1.2 M7.6 10.4 l1.6 1.8 M11 8.6 l.6 2.3 M14.6 8.9 l-.4 2.3 M17.8 10.7 l-1.5 1.9" class="teeth"/>
-        <path d="M12 20 L15.6 13.4" class="pawl"/>
-      </svg>
-      <span id="say-text">Holding the power grip.</span>
-    </p>
-    <p class="asked" id="asked"></p>
-  </section>
-
-  <section class="arm" aria-label="Muscle activity at each sensor">
-    <svg id="ring" viewBox="0 0 360 260" role="img" aria-labelledby="ring-title">
-      <title id="ring-title">Sensors around the forearm</title>
+  <section class="arm" aria-label="Muscle activity under each sensor">
+    <svg id="ring" viewBox="0 0 340 250" role="img" aria-labelledby="ring-title">
+      <title id="ring-title">Sensors around the forearm, seen in cross-section</title>
     </svg>
-    <p class="caption">Each pad sits where its sensor sits on the forearm. The darker the pad, the harder that muscle is working.</p>
+    <p class="caption">The forearm in cross-section. Warmth under a pad is that muscle working.</p>
   </section>
 
   <section class="strip" aria-label="The last three seconds">
     <div class="strip-row">
       <span class="strip-label">decoder</span>
-      <svg id="strip-decoder" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="strip-decoder" viewBox="0 0 600 44" aria-hidden="true"></svg>
     </div>
     <div class="strip-row">
       <span class="strip-label">hand</span>
-      <svg id="strip-hand" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="strip-hand" viewBox="0 0 600 44" aria-hidden="true"></svg>
     </div>
-    <p class="caption">The last three seconds. Each tick is one decision, taller when the decoder is surer; an open tick arrived too late to count.</p>
+    <p class="tally num" id="tally">No decisions yet.</p>
   </section>
-
-  <dl class="counts">
-    <div><dt>decisions</dt><dd class="num" id="c-decisions">none yet</dd></div>
-    <div><dt>too late</dt><dd class="num" id="c-late">none yet</dd></div>
-    <div><dt>held on its own</dt><dd class="num" id="c-quiet">none yet</dd></div>
-    <div><dt>decoder starts</dt><dd class="num" id="c-starts">none yet</dd></div>
-  </dl>
 
   <input type="range" id="scrub" class="scrub" min="0" max="0" value="0" aria-label="Position in the recording">
 </main>

@@ -40,7 +40,7 @@
 :root {
   color-scheme: light;
   --paper: #8e988e;        /* sage ground of the paintings */
-  --paper-lift: #9ba59b;   /* the table band: one step lighter */
+  --paper-lift: #a7b0a6;   /* the table band: one clear step lighter */
   --chalk: #f1eee6;        /* the mug, the pad foam */
   --ink: #221d19;          /* iron in shadow */
   --ink-2: #332c27;        /* secondary text, still 4.5:1 on paper */
@@ -81,7 +81,10 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #1d1b18;        /* the room after dark: iron and carbon */
-  --paper-lift: #8e988e;   /* the table band stays sage: the one lit surface */
+  --paper-lift: #3b423b;   /* the table at night: deep sage */
+  --on-table-ink: #ece8de;
+  --on-table-ink-2: #c9c3b7;
+  --on-table-plum: #d08ac6;
   --chalk: #ebe7dd;
   --ink: #ece8de;
   --ink-2: #bdb6aa;
@@ -94,7 +97,10 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --paper: #1d1b18;
-    --paper-lift: #8e988e;
+    --paper-lift: #3b423b;
+    --on-table-ink: #ece8de;
+    --on-table-ink-2: #c9c3b7;
+    --on-table-plum: #d08ac6;
     --chalk: #ebe7dd;
     --ink: #ece8de;
     --ink-2: #bdb6aa;
