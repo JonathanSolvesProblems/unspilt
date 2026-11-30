@@ -1,0 +1,153 @@
+/* Unspilt brand tokens and devices.
+ *
+ * Convention avoided: chrome-and-blue "bionic" renders on white-to-teal gradients, and
+ * eight rainbow oscilloscope traces on black.
+ * Metaphor: the held cup. The view is the hand, a full cup, and the level of what is in it.
+ * Design code (see .design/direction.md and .design/brand/CHARTER.md):
+ *  - one plum level line crosses the view and never tilts while a grip is held, because
+ *    the hand does not let go on its own;
+ *  - sensors are pads in their places around the forearm, because a wearer and a
+ *    prosthetist read placement, not traces;
+ *  - the decoder is a small voice beside the hand, never the hand, because the decoder is
+ *    allowed to fail and the hand is not;
+ *  - no alarm colour for a decoder fault, because that moment is the product working.
+ * Sources: canvas #8e988e is the painted paper ground (a descendant of the green lead
+ * collar #90b477, electromyography-electrodes-forearm-0.jpg); plum #691660 is the electrode
+ * snap clip; ink #221d19 is the 1799 hand's iron in shadow; chalk #f1eee6 the mug and the
+ * 3D-printed filament; lead colours from the banded collars in the same photo.
+ */
+
+@font-face {
+  font-family: "Ysabeau";
+  src: url("fonts/Ysabeau-var.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ysabeau";
+  src: url("fonts/Ysabeau-400i.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ysabeau Office";
+  src: url("fonts/YsabeauOffice-var.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #8e988e;        /* sage ground of the paintings */
+  --paper-lift: #9ba59b;   /* the table band: one step lighter */
+  --chalk: #f1eee6;        /* the mug, the pad foam */
+  --ink: #221d19;          /* iron in shadow */
+  --ink-2: #332c27;        /* secondary text, still 4.5:1 on paper */
+  --plum: #691660;         /* the electrode clip: the hold, and nothing else */
+  --rule: rgba(34, 29, 25, 0.22);
+  --pad-rim: rgba(241, 238, 230, 0.55);
+  --pad-print: #b06a5e;    /* the faint Red Dot print around each pad */
+  --lead-red: #a8322d;
+  --lead-green: #3f6b33;
+  --lead-brown: #75533b;
+  --lead-black: #221d19;
+  --lead-white: #f1eee6;
+  --lead-yellow: #ae8e2e;
+  --grain-opacity: 0.10;
+  /* the table band is sage in both themes, so what sits on it keeps the paper colours */
+  --on-table-ink: #221d19;
+  --on-table-ink-2: #332c27;
+  --on-table-plum: #691660;
+
+  --font-display: "Ysabeau", "Ysabeau Office", system-ui, sans-serif;
+  --font-ui: "Ysabeau Office", "Ysabeau", system-ui, sans-serif;
+
+  /* type scale: 17 px body, ratio 1.333 (perfect fourth) */
+  --t-0: 12.75px;
+  --t-1: 17px;
+  --t-2: 22.66px;
+  --t-3: 30.2px;
+  --t-4: 40.3px;
+  --t-5: 53.7px;
+  --t-6: 71.6px;
+
+  /* spacing: 4 px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --radius: 18px;          /* soft, like a cut gouache shape */
+  --ease-settle: cubic-bezier(0.34, 1.32, 0.64, 1);   /* small overshoot, then rest */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1d1b18;        /* the room after dark: iron and carbon */
+  --paper-lift: #8e988e;   /* the table band stays sage: the one lit surface */
+  --chalk: #ebe7dd;
+  --ink: #ece8de;
+  --ink-2: #bdb6aa;
+  --plum: #d08ac6;         /* clip plum lifted for a dark ground, same hue */
+  --rule: rgba(236, 232, 222, 0.18);
+  --pad-rim: rgba(235, 231, 221, 0.35);
+  --grain-opacity: 0.06;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1d1b18;
+    --paper-lift: #8e988e;
+    --chalk: #ebe7dd;
+    --ink: #ece8de;
+    --ink-2: #bdb6aa;
+    --plum: #d08ac6;
+    --rule: rgba(236, 232, 222, 0.18);
+    --pad-rim: rgba(235, 231, 221, 0.35);
+    --grain-opacity: 0.06;
+  }
+}
+
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-1);
+  line-height: 1.45;
+  font-feature-settings: "kern" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* The gouache paper grain, on every surface, never on text (it sits underneath). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.11  0 0 0 0 0.1  0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body > * { position: relative; z-index: 1; }
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.num .unit { font-size: 0.62em; margin-left: 0.18em; color: var(--ink-2); letter-spacing: 0.01em; }
+
+.grip-name {
+  font-family: var(--font-display);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

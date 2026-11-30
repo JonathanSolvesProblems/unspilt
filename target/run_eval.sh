@@ -6,6 +6,7 @@
 #   run_eval.sh s3 clean        no faults
 #   run_eval.sh s3 faults       with the pre-registered fault plan $BASE/faults/s3.txt
 #   run_eval.sh s3 nowatchdog   faults, with handd's hang watchdog disabled (ablation)
+#   run_eval.sh s3 raw          faults, handd acting on every decision as it arrives (ablation)
 set -e
 BASE=${UNSPILT_BASE:-/data/unspilt}
 S=$1
@@ -17,10 +18,12 @@ rm -f $BASE/faults.fired $LOG
 
 FAULTARGS=""
 KILL=400
+EXTRA=""
 case $MODE in
   clean) ;;
   faults) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired" ;;
   nowatchdog) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired"; KILL=86400000 ;;
+  raw) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired"; EXTRA="-X" ;;
   *) echo "unknown mode $MODE"; exit 2 ;;
 esac
 
@@ -29,7 +32,7 @@ sed -e "s|@BASE@|$BASE|g" \
     -e "s|@DEADLINE@|${UNSPILT_DEADLINE_MS:-25}|" \
     -e "s|@WATCHDOG@|150|" \
     -e "s|@KILL@|$KILL|" \
-    -e "s|@LOG@|$LOG|" \
+    -e "s|@LOG@|$LOG $EXTRA|" \
     -e "s|@EMGARGS@|-s $BASE/streams/$S.unsp -P|" \
     -e "s|@MODEL@|$BASE/models/$S.ulda|" \
     -e "s|@FAULTARGS@|$FAULTARGS|" \

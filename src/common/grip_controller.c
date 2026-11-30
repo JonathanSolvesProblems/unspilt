@@ -15,9 +15,11 @@ void grip_ctrl_init(grip_ctrl_t *g, int k_close, int k_open, double theta_close,
     grip_ctrl_reset(g, start_grip);
 }
 
+/* Chosen on the training repetitions only (host/tune.py, results/tuning.json): close after
+ * 4 agreeing decisions at 0.6 or more, let go after 6 "open" decisions at 0.6 or more. */
 void grip_ctrl_default(grip_ctrl_t *g)
 {
-    grip_ctrl_init(g, 2, 4, 0.6, 0.7, GRIP_OPEN);
+    grip_ctrl_init(g, 4, 6, 0.6, 0.6, GRIP_OPEN);
 }
 
 void grip_ctrl_reset(grip_ctrl_t *g, int grip)

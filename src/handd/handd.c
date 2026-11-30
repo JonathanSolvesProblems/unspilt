@@ -64,10 +64,10 @@ typedef union {
 int main(int argc, char **argv)
 {
     const char *kind = "sim", *log_path = "/data/unspilt/hand.csv";
-    int bus = 1, addr = 0x40, prio = 60;
+    int bus = 1, addr = 0x40, prio = 60, raw = 0;
     long deadline_ms = 25, watchdog_ms = 150, kill_ms = 400;
     int opt;
-    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:")) != -1) {
+    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:X")) != -1) {
         switch (opt) {
         case 'o': kind = optarg; break;
         case 'b': bus = atoi(optarg); break;
@@ -77,6 +77,7 @@ int main(int argc, char **argv)
         case 'K': kill_ms = atol(optarg); break;
         case 'L': log_path = optarg; break;
         case 'p': prio = atoi(optarg); break;
+        case 'X': raw = 1; break;   /* ablation: act on every decision, no deadline, no grip rules */
         default:
             fprintf(stderr, "usage: %s [-o sim|pca9685] [-b bus] [-a addr] [-D ms] [-W ms] [-K ms] [-L log]\n", argv[0]);
             return 2;
@@ -235,7 +236,16 @@ int main(int argc, char **argv)
             hand_log_t row = { .end_sample = d->end_sample, .cls = -1, .grip = ctrl.grip, .rx_ns = t, .kind = 4 };
             log_push(&row);
         }
-        const int changed = grip_ctrl_step(&ctrl, d->cls, d->conf, on_time);
+        int changed;
+        if (raw) {
+            /* Ablation only: move to whatever arrives, whenever it arrives. */
+            changed = d->cls > GRIP_REST && d->cls < GRIP_COUNT && d->cls != ctrl.grip;
+            if (changed) {
+                ctrl.grip = d->cls;
+            }
+        } else {
+            changed = grip_ctrl_step(&ctrl, d->cls, d->conf, on_time);
+        }
         if (changed) {
             hand_out_set_grip(&out, ctrl.grip);
         }

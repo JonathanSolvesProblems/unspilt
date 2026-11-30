@@ -1,0 +1,37 @@
+<!-- SLM configuration for the live hand on the Raspberry Pi 4 (target/start_live.sh).
+     handd owns the servo board at the highest priority; emgd samples the 8 sensors at
+     1 kHz; the decoder is restarted by SLM whenever it dies; the web view runs lowest. -->
+<SLM:system>
+  <SLM:component name="unspilt_hand">
+    <SLM:command>/data/unspilt/bin/handd</SLM:command>
+    <SLM:args>-o pca9685 -b 1 -a 0x40 -D 25 -W 150 -K 400 -L /data/unspilt/logs/live.csv</SLM:args>
+    <SLM:priority>60f</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/handd.err</SLM:stderr>
+    <SLM:waitfor wait="pathname">/dev/hand</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="unspilt_emg">
+    <SLM:command>/data/unspilt/bin/emgd</SLM:command>
+    <SLM:args>-a -b 0 -d 0 -c 8 -r 1000</SLM:args>
+    <SLM:priority>50f</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/emgd.err</SLM:stderr>
+    <SLM:waitfor wait="pathname">/dev/emg</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="unspilt_decoder">
+    <SLM:command>/data/unspilt/bin/decoder</SLM:command>
+    <SLM:args>-m /data/unspilt/model.ulda</SLM:args>
+    <SLM:priority>20r</SLM:priority>
+    <SLM:depend>unspilt_emg</SLM:depend>
+    <SLM:depend>unspilt_hand</SLM:depend>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/decoder.err</SLM:stderr>
+  </SLM:component>
+  <SLM:component name="unspilt_web">
+    <SLM:command>/data/unspilt/bin/unspilt-web</SLM:command>
+    <SLM:args>-p 8080 -r /data/unspilt/web</SLM:args>
+    <SLM:priority>10r</SLM:priority>
+    <SLM:depend>unspilt_hand</SLM:depend>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

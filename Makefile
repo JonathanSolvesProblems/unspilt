@@ -40,6 +40,7 @@ test: host
 	$(HOST_OUT)/test_controller
 	$(HOST_OUT)/test_faults
 	./scripts/check_equivalence.sh $(HOST_OUT)/offline_replay
+	./scripts/check_trainer.sh $(HOST_OUT)
 
 # ---- QNX 8.0 ----
 QCC_V_x86_64   := gcc_ntox86_64

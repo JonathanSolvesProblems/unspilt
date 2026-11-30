@@ -1,2 +1,12 @@
 s1: 158s
 s2: 242s
+s3: 329s
+s4: 250s
+s5: 394s
+s6: 317s
+s7: 438s
+s8: 527s
+s9: 385s
+s10: 410s
+s11: 584s
+BEST {"win_ms": 150, "step_ms": 50, "k_close": 4, "k_open": 6, "theta_close": 0.6, "theta_open": 0.6, "held": 39, "reached": 49, "let_go": 3, "self_moved": 8, "median_latency_ms": 495.5}

@@ -30,7 +30,8 @@ int main(void)
 {
     grip_ctrl_t g;
 
-    grip_ctrl_default(&g);
+    /* the rule's shape, at fixed settings (2 to close, 4 to let go, 0.6 / 0.7) */
+    grip_ctrl_init(&g, 2, 4, 0.6, 0.7, GRIP_OPEN);
     CHECK(feed(&g, GRIP_POWER, 0.9, 1, 1) == 0 && g.grip == GRIP_OPEN,
           "one confident power decision does not close the hand");
     CHECK(feed(&g, GRIP_POWER, 0.9, 1, 1) == 1 && g.grip == GRIP_POWER,

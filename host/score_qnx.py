@@ -67,7 +67,7 @@ def main() -> None:
     a = ap.parse_args()
     logs = Path(a.logs)
     expected = json.loads((ROOT / "faults" / "expected.json").read_text())
-    report = {"clean": {}, "faults": {}, "nowatchdog": {}}
+    report = {"clean": {}, "faults": {}, "nowatchdog": {}, "raw": {}}
     for path in sorted(logs.glob("s*-*.csv"), key=lambda p: (p.stem.split("-")[1], int(p.stem[1:].split("-")[0]))):
         s, mode = path.stem.split("-")
         st = Stream.load(ROOT / "streams" / f"{s}.unsp")
@@ -88,7 +88,7 @@ def main() -> None:
             entry["faults"] = check_faults(s, rows, expected.get(s, []))
         report[mode][s] = entry
         print(s, mode, json.dumps({k: v for k, v in entry.items() if k != "faults"}))
-    for mode in ("faults", "nowatchdog"):
+    for mode in ("faults", "nowatchdog", "raw"):
         fl = [f for v in report[mode].values() for f in v.get("faults", [])]
         if fl:
             by = {}

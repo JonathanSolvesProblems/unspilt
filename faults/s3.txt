@@ -1,8 +1,12 @@
 # end_sample kind [n] [ms]
-42499 garbage 20
-62099 late 10 200
-122599 crash
-141599 hang
-160399 garbage 20
-180499 late 10 200
-219099 crash
+4599 hang
+24799 garbage 20
+42699 late 10 200
+62499 crash
+101999 hang
+122899 garbage 20
+141799 late 10 200
+161099 crash
+180699 hang
+200099 garbage 20
+219299 late 10 200

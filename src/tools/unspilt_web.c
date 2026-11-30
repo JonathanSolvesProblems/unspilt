@@ -110,6 +110,13 @@ static void handle_request(int fd, const char *root)
         close(fd);
         return;
     }
+    if (!strcmp(url, "/live")) {
+        const char *j = "HTTP/1.0 200 OK\r\nContent-Type: application/json\r\nContent-Length: 13\r\n"
+                        "Cache-Control: no-store\r\n\r\n{\"live\":true}";
+        send_all(fd, j, strlen(j));
+        close(fd);
+        return;
+    }
     if (!strcmp(url, "/events")) {
         if (n_clients >= MAX_CLIENTS) {
             close(fd);

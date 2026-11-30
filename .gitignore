@@ -15,3 +15,12 @@ qnx800/
 *.ifs
 results/tmp_*
 streams/
+
+# design working files: keep provenance and notes, not every variant
+.design/brand/art/*.png
+.design/brand/art/*.webp
+.design/brand/art/*.jpg
+.design/shots/**/*.png
+!.design/shots/**/contact.png
+.design/refs/*.jpg
+.design/refs/*.png
