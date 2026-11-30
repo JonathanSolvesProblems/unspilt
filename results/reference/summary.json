@@ -1,0 +1,145 @@
+{
+ "config": {
+  "data": "C:\\Users\\Jon_A\\OneDrive\\Desktop\\Projects\\Time5\\QNX\\data\\ninapro_db3",
+  "subjects": "1-11",
+  "win_ms": 150,
+  "step_ms": 50,
+  "controller": {
+   "k_close": 2,
+   "k_open": 4,
+   "theta_close": 0.6,
+   "theta_open": 0.7
+  }
+ },
+ "subjects": {
+  "1": {
+   "attempts": 6,
+   "reached": 6,
+   "reached_first_try": 6,
+   "let_go_during_attempt": 2,
+   "moved_on_its_own_in_rest": 2,
+   "held_through_rest": 4,
+   "median_latency_ms": 124.0,
+   "decisions": 1136,
+   "late_or_missing": 0
+  },
+  "2": {
+   "attempts": 12,
+   "reached": 8,
+   "reached_first_try": 8,
+   "let_go_during_attempt": 2,
+   "moved_on_its_own_in_rest": 0,
+   "held_through_rest": 6,
+   "median_latency_ms": 345.75,
+   "decisions": 2328,
+   "late_or_missing": 0
+  },
+  "3": {
+   "attempts": 12,
+   "reached": 9,
+   "reached_first_try": 9,
+   "let_go_during_attempt": 2,
+   "moved_on_its_own_in_rest": 0,
+   "held_through_rest": 7,
+   "median_latency_ms": 188.5,
+   "decisions": 2351,
+   "late_or_missing": 0
+  },
+  "4": {
+   "attempts": 12,
+   "reached": 9,
+   "reached_first_try": 9,
+   "let_go_during_attempt": 1,
+   "moved_on_its_own_in_rest": 2,
+   "held_through_rest": 6,
+   "median_latency_ms": 571.5,
+   "decisions": 2359,
+   "late_or_missing": 0
+  },
+  "5": {
+   "attempts": 12,
+   "reached": 9,
+   "reached_first_try": 9,
+   "let_go_during_attempt": 2,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 7,
+   "median_latency_ms": 108.0,
+   "decisions": 2321,
+   "late_or_missing": 0
+  },
+  "6": {
+   "attempts": 12,
+   "reached": 11,
+   "reached_first_try": 11,
+   "let_go_during_attempt": 0,
+   "moved_on_its_own_in_rest": 3,
+   "held_through_rest": 9,
+   "median_latency_ms": 249.5,
+   "decisions": 2351,
+   "late_or_missing": 0
+  },
+  "7": {
+   "attempts": 12,
+   "reached": 4,
+   "reached_first_try": 4,
+   "let_go_during_attempt": 0,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 4,
+   "median_latency_ms": 2613.25,
+   "decisions": 2313,
+   "late_or_missing": 0
+  },
+  "8": {
+   "attempts": 12,
+   "reached": 11,
+   "reached_first_try": 11,
+   "let_go_during_attempt": 1,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 9,
+   "median_latency_ms": 277.0,
+   "decisions": 2295,
+   "late_or_missing": 0
+  },
+  "9": {
+   "attempts": 12,
+   "reached": 7,
+   "reached_first_try": 7,
+   "let_go_during_attempt": 1,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 5,
+   "median_latency_ms": 588.0,
+   "decisions": 2311,
+   "late_or_missing": 0
+  },
+  "10": {
+   "attempts": 12,
+   "reached": 8,
+   "reached_first_try": 8,
+   "let_go_during_attempt": 3,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 4,
+   "median_latency_ms": 305.5,
+   "decisions": 2315,
+   "late_or_missing": 0
+  },
+  "11": {
+   "attempts": 12,
+   "reached": 8,
+   "reached_first_try": 8,
+   "let_go_during_attempt": 1,
+   "moved_on_its_own_in_rest": 1,
+   "held_through_rest": 6,
+   "median_latency_ms": 202.5,
+   "decisions": 2320,
+   "late_or_missing": 0
+  }
+ },
+ "total": {
+  "attempts": 126,
+  "reached": 90,
+  "reached_first_try": 90,
+  "let_go_during_attempt": 15,
+  "moved_on_its_own_in_rest": 13,
+  "held_through_rest": 67
+ }
+}

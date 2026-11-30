@@ -14,3 +14,4 @@ qnx800/
 *.img
 *.ifs
 results/tmp_*
+streams/
