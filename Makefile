@@ -76,7 +76,7 @@ $(QNX_OUT)/decoder: src/decoder/*.c src/decoder/*.h $(COMMON) src/common/*.h
 
 $(QNX_OUT)/handd: src/handd/*.c src/handd/*.h $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)
-	$(QCC) $(CFLAGS) $(INC) -Isrc/handd -o $@ src/handd/*.c $(COMMON) -lm
+	$(QCC) $(CFLAGS) $(INC) -Isrc/handd -o $@ src/handd/*.c $(COMMON) -lm -lslog2
 
 $(QNX_OUT)/emgctl: src/tools/emgctl.c src/common/emg_dcmd.h
 	@mkdir -p $(QNX_OUT)

@@ -1,0 +1,1 @@
+train_model: 7 classes from 2866 windows -> /data/unspilt/trainer/s9.ulda

@@ -1,0 +1,28 @@
+calibrate: 6 grips x 2, about 37 s. Follow the hand.
+  relax
+  power, hold (1 of 2)
+  relax
+  tripod, hold (1 of 2)
+  relax
+  pinch, hold (1 of 2)
+  relax
+  lateral, hold (1 of 2)
+  relax
+  point, hold (1 of 2)
+  relax
+  open, hold (1 of 2)
+  relax
+  power, hold (2 of 2)
+  relax
+  tripod, hold (2 of 2)
+  relax
+  pinch, hold (2 of 2)
+  relax
+  lateral, hold (2 of 2)
+  relax
+  point, hold (2 of 2)
+  relax
+  open, hold (2 of 2)
+  relax
+fit check: 16% of grip windows right on the repetition the model did not see
+calibrate: model with 7 grips from 448 windows -> /data/unspilt/calib-smoke/model.ulda

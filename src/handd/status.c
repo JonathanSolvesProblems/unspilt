@@ -7,6 +7,7 @@
 
 #include <sys/iofunc.h>   /* before dispatch.h, so the resmgr callbacks take iofunc_ocb_t * */
 #include <sys/dispatch.h>
+#include <sys/slog2.h>
 
 #include "handd.h"
 #include "unspilt.h"
@@ -98,6 +99,35 @@ void *status_thread(void *arg)
     return NULL;
 }
 
+/* The safety events also go to slog2, QNX's system log, so `slog2info -b unspilt_hand`
+ * shows them next to the system's own messages. Without slogger2 they are skipped. */
+static slog2_buffer_t slog_open(void)
+{
+    slog2_buffer_set_config_t cfg;
+    memset(&cfg, 0, sizeof cfg);
+    cfg.num_buffers = 1;
+    cfg.buffer_set_name = "unspilt_hand";
+    cfg.verbosity_level = SLOG2_INFO;
+    cfg.buffer_config[0].buffer_name = "events";
+    cfg.buffer_config[0].num_pages = 4;
+    slog2_buffer_t b[1];
+    return slog2_register(&cfg, b, SLOG2_QUIET) == 0 ? b[0] : NULL;
+}
+
+static void slog_event(slog2_buffer_t s, const hand_log_t *r)
+{
+    if (!s) {
+        return;
+    }
+    const char *g = r->grip >= 0 && r->grip < GRIP_COUNT ? unspilt_grip_names[r->grip] : "?";
+    switch (r->kind) {
+    case 1: slog2f(s, 1, SLOG2_WARNING, "decoder silent: holding %s on its own", g); break;
+    case 2: slog2f(s, 2, SLOG2_WARNING, "decoder hung: killed it so SLM restarts it; holding %s", g); break;
+    case 3: slog2f(s, 3, SLOG2_INFO, "decoder connected; holding %s", g); break;
+    default: break;   /* 4: the replay harness resetting the hand between attempts */
+    }
+}
+
 /* Drains the control thread's log ring to CSV every 100 ms. */
 void *logger_thread(void *arg)
 {
@@ -107,6 +137,7 @@ void *logger_thread(void *arg)
         perror(path);
         return NULL;
     }
+    slog2_buffer_t slog = slog_open();
     fprintf(f, "end_sample,cls,conf,on_time,grip,changed,age_us,rx_ms,kind\n");
     fflush(f);
     for (;;) {
@@ -127,6 +158,7 @@ void *logger_thread(void *arg)
                 /* events go in the same file, marked so the scorer skips them */
                 fprintf(f, "#event,%d,grip=%d,end_sample=%u,rx_ms=%llu\n", r->kind, r->grip,
                         r->end_sample, (unsigned long long)(r->rx_ns / 1000000ull));
+                slog_event(slog, r);
             }
             t++;
         }

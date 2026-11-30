@@ -1,0 +1,1 @@
+train_model: 4 classes from 1909 windows -> /data/unspilt/trainer/s1.ulda

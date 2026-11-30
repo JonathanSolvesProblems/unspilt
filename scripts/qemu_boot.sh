@@ -95,6 +95,7 @@ grep -q '"grip"' "$out/events-sample.txt" || echo "WARNING: the live stream carr
 "${ssh_t[@]}" "cat /dev/hand > /data/unspilt/logs/status-before.json; \
   slay -s SEGV decoder; sleep 5; slay -s STOP decoder; sleep 5; \
   cat /dev/hand > /data/unspilt/logs/status-after.json; \
+  slog2info -b unspilt_hand > /data/unspilt/logs/slog2.txt 2>&1; \
   UNSPILT_BASE=/system/unspilt UNSPILT_LOGS=/data/unspilt/logs /system/unspilt/secpol_check.sh" \
   | tee "$out/secpol-check.txt" || true
 scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
