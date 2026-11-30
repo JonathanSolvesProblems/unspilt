@@ -1,0 +1,210 @@
+/* calibrate: fit the hand to its wearer, on the device, in about two minutes.
+ *
+ * The hand shows each grip; the wearer makes the same grip with their residual limb and
+ * holds it. Between grips the hand opens and the wearer relaxes. The first moments after
+ * each prompt are not used (people need a moment to react). Afterwards calibrate trains
+ * the decoder on the device (lda_train.c, the same estimator as the laptop) and reports
+ * a fit check: how often a model trained without the last repetition is right on it.
+ *
+ *   calibrate -o /data/unspilt/calib/today.unsp -m /data/unspilt/model.ulda
+ *             [-r repetitions] [-t hold_ms] [-z rest_ms] [-R react_ms]
+ */
+#include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include <sys/dispatch.h>
+#include <sys/neutrino.h>
+
+#include "emg_dcmd.h"
+#include "emg_features.h"
+#include "lda.h"
+#include "lda_train.h"
+#include "unsp_stream.h"
+#include "unspilt.h"
+
+typedef struct {
+    uint32_t samples;
+    int label;        /* grip index taught, 0 rest */
+    int show;         /* grip shown on the hand */
+    int rep;
+} segment_t;
+
+static const int TEACH[] = { GRIP_POWER, GRIP_TRIPOD, GRIP_PINCH, GRIP_LATERAL, GRIP_POINT, GRIP_OPEN };
+#define N_TEACH ((int)(sizeof TEACH / sizeof TEACH[0]))
+
+static int show(int coid, int grip)
+{
+    unspilt_show_t m = { .type = UNSPILT_MSG_SHOW, .grip = grip };
+    return coid >= 0 ? MsgSend(coid, &m, sizeof m, NULL, 0) : 0;
+}
+
+static int save_model(const char *path, const lda_model_t *m)
+{
+    FILE *f = fopen(path, "wb");
+    if (!f) {
+        return -1;
+    }
+    uint32_t hdr[7] = { 1, m->n_ch, m->n_feat, m->n_cls, m->win, m->step, m->fs };
+    fwrite("ULDA", 1, 4, f);
+    fwrite(hdr, sizeof hdr, 1, f);
+    fwrite(m->thr, sizeof(double), m->n_ch, f);
+    fwrite(m->mean, sizeof(double), m->n_feat, f);
+    fwrite(m->scale, sizeof(double), m->n_feat, f);
+    fwrite(m->coef, sizeof(double), (size_t)m->n_cls * m->n_feat, f);
+    fwrite(m->intercept, sizeof(double), m->n_cls, f);
+    fwrite(m->grip_index, sizeof(int32_t), m->n_cls, f);
+    return fclose(f);
+}
+
+/* Share of grip windows in the last repetition the model gets right, after training on
+ * the others. */
+static double fit_check(const unsp_stream_t *s, const lda_train_cfg_t *cfg, int last_rep)
+{
+    unsp_stream_t tr = *s;
+    tr.truth = malloc(s->n);
+    memcpy(tr.truth, s->truth, s->n);
+    for (uint32_t i = 0; i < s->n; i++) {
+        if (s->rep[i] == last_rep) {
+            tr.truth[i] = 255;
+        }
+    }
+    lda_model_t m;
+    if (lda_train_stream(&tr, cfg, &m, NULL) != 0) {
+        free(tr.truth);
+        return -1.0;
+    }
+    free(tr.truth);
+    const uint32_t ch = s->n_ch, win = cfg->win;
+    double *x = malloc((size_t)win * ch * sizeof *x);
+    double feat[UNSPILT_MAX_CH * EMG_FEATS_PER_CH], work[UNSPILT_MAX_CLS];
+    long right = 0, total = 0;
+    for (uint32_t st = 0; st + win <= s->n; st += cfg->step) {
+        const uint32_t en = st + win - 1;
+        const uint8_t y = s->truth[en];
+        if (s->rep[en] != last_rep || y == 255 || y == 0 || s->truth[st] != y) {
+            continue;
+        }
+        for (uint32_t t = 0; t < win; t++) {
+            for (uint32_t c = 0; c < ch; c++) {
+                x[t * ch + c] = s->samples[(size_t)(st + t) * ch + c] * s->volts_per_lsb;
+            }
+        }
+        emg_features(x, (int)win, (int)ch, m.thr, feat);
+        double conf;
+        right += lda_decide(&m, feat, &conf, work) == y;
+        total++;
+    }
+    free(x);
+    lda_free(&m);
+    return total ? (double)right / total : -1.0;
+}
+
+int main(int argc, char **argv)
+{
+    const char *out_stream = "/data/unspilt/calib/latest.unsp";
+    const char *out_model = "/data/unspilt/model.ulda";
+    int reps = 2;
+    long hold_ms = 3000, rest_ms = 2000, react_ms = 600;
+    int opt;
+    while ((opt = getopt(argc, argv, "o:m:r:t:z:R:")) != -1) {
+        switch (opt) {
+        case 'o': out_stream = optarg; break;
+        case 'm': out_model = optarg; break;
+        case 'r': reps = atoi(optarg); break;
+        case 't': hold_ms = atol(optarg); break;
+        case 'z': rest_ms = atol(optarg); break;
+        case 'R': react_ms = atol(optarg); break;
+        default:
+            fprintf(stderr, "usage: %s [-o calib.unsp] [-m model.ulda] [-r reps] [-t hold_ms] [-z rest_ms]\n", argv[0]);
+            return 2;
+        }
+    }
+    int fd = open("/dev/emg", O_RDONLY);
+    emg_info_t info;
+    if (fd < 0 || devctl(fd, DCMD_EMG_INFO, &info, sizeof info, NULL) != EOK) {
+        fprintf(stderr, "calibrate: /dev/emg is not available\n");
+        return 1;
+    }
+    int coid = name_open(UNSPILT_HAND_NAME, 0);   /* the hand shows the prompts if handd is up */
+
+    /* the schedule, in samples */
+    const uint32_t fs = info.fs;
+    segment_t seg[64];
+    int ns = 0;
+    for (int r = 1; r <= reps; r++) {
+        for (int k = 0; k < N_TEACH; k++) {
+            seg[ns++] = (segment_t){ (uint32_t)(rest_ms * fs / 1000), 0, GRIP_REST, r };
+            seg[ns++] = (segment_t){ (uint32_t)(hold_ms * fs / 1000), TEACH[k], TEACH[k], r };
+        }
+    }
+    seg[ns++] = (segment_t){ (uint32_t)(rest_ms * fs / 1000), 0, GRIP_REST, reps };
+    uint32_t total = 0;
+    for (int i = 0; i < ns; i++) {
+        total += seg[i].samples;
+    }
+    const uint32_t react = (uint32_t)(react_ms * fs / 1000);
+
+    unsp_stream_t s = { .n_ch = info.n_ch, .fs = fs, .n = total, .volts_per_lsb = info.volts_per_lsb };
+    s.samples = calloc((size_t)total * s.n_ch, sizeof *s.samples);
+    s.truth = malloc(total);
+    s.event = calloc(total, 1);
+    s.rep = malloc(total);
+
+    printf("calibrate: %d grips x %d, about %u s. Follow the hand.\n", N_TEACH, reps, total / fs);
+    uint32_t got = 0;
+    int cur = -1;
+    uint32_t seg_start = 0, seg_end = 0;
+    unspilt_frame_t frames[256];
+    while (got < total) {
+        struct pollfd p = { .fd = fd, .events = POLLIN };
+        poll(&p, 1, 500);
+        ssize_t r = read(fd, frames, sizeof frames);
+        if (r <= 0) {
+            continue;
+        }
+        for (size_t f = 0; f < (size_t)r / sizeof frames[0] && got < total; f++, got++) {
+            while (got >= seg_end) {
+                cur++;
+                seg_start = seg_end;
+                seg_end += seg[cur].samples;
+                show(coid, seg[cur].show);
+                if (seg[cur].label) {
+                    printf("  %s, hold (%d of %d)\n", unspilt_grip_names[seg[cur].label], seg[cur].rep, reps);
+                } else {
+                    printf("  relax\n");
+                }
+                fflush(stdout);
+            }
+            memcpy(&s.samples[(size_t)got * s.n_ch], frames[f].ch, s.n_ch * sizeof(int16_t));
+            s.truth[got] = (got - seg_start < react) ? 255 : (uint8_t)seg[cur].label;
+            s.rep[got] = (uint8_t)seg[cur].rep;
+        }
+    }
+    show(coid, -1);
+    if (unsp_save(out_stream, &s) != 0) {
+        fprintf(stderr, "calibrate: cannot write %s (%s)\n", out_stream, strerror(errno));
+    }
+
+    lda_train_cfg_t cfg = { .win = fs * 150 / 1000, .step = fs * 50 / 1000, .rest_seconds = 60.0 };
+    if (reps >= 2) {
+        double fc = fit_check(&s, &cfg, reps);
+        if (fc >= 0) {
+            printf("fit check: %.0f%% of grip windows right on the repetition the model did not see\n", fc * 100.0);
+        }
+    }
+    lda_model_t m;
+    uint32_t used = 0;
+    if (lda_train_stream(&s, &cfg, &m, &used) != 0 || save_model(out_model, &m) != 0) {
+        fprintf(stderr, "calibrate: training failed; the old model stays in place\n");
+        return 1;
+    }
+    printf("calibrate: model with %u grips from %u windows -> %s\n", m.n_cls, used, out_model);
+    lda_free(&m);
+    unsp_free(&s);
+    return 0;
+}

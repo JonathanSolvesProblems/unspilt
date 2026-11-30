@@ -43,6 +43,15 @@ typedef struct {
 /* decoder -> handd */
 #define UNSPILT_MSG_DECISION  0x5501
 #define UNSPILT_MSG_HELLO     0x5502
+/* calibrate -> handd: show a grip on the hand (grip -1 ends calibration). handd refuses
+ * it from the decoder's process, and ignores decoder decisions while calibrating. */
+#define UNSPILT_MSG_SHOW      0x5503
+
+typedef struct {
+    uint16_t type;           /* UNSPILT_MSG_SHOW */
+    uint16_t pad;
+    int32_t  grip;
+} unspilt_show_t;
 
 typedef struct {
     uint16_t type;           /* UNSPILT_MSG_DECISION */

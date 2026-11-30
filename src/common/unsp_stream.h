@@ -14,6 +14,7 @@ typedef struct {
 } unsp_stream_t;
 
 int  unsp_load(const char *path, unsp_stream_t *s);
+int  unsp_save(const char *path, const unsp_stream_t *s);
 void unsp_free(unsp_stream_t *s);
 
 #endif

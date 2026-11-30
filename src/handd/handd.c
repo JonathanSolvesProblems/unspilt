@@ -58,6 +58,7 @@ typedef union {
     struct _pulse      pulse;
     struct _io_connect connect;
     unspilt_decision_t decision;
+    unspilt_show_t     show;
 } msg_t;
 
 int main(int argc, char **argv)
@@ -136,7 +137,7 @@ int main(int argc, char **argv)
             unspilt_grip_names[ctrl.grip], deadline_ms, watchdog_ms, kill_ms, kind);
 
     uint32_t last_end = 0;
-    int have_end = 0, kill_sent = 0;
+    int have_end = 0, kill_sent = 0, calibrating = 0;
     for (;;) {
         msg_t msg;
         struct _msg_info info;
@@ -193,8 +194,34 @@ int main(int argc, char **argv)
             MsgReply(rcvid, EOK, NULL, 0);
             continue;
         }
+        if (msg.type == UNSPILT_MSG_SHOW && info.msglen >= sizeof(unspilt_show_t)) {
+            pthread_mutex_lock(&g_status_lock);
+            const int from_decoder = info.pid == g_status.decoder_pid;
+            pthread_mutex_unlock(&g_status_lock);
+            if (from_decoder || msg.show.grip >= GRIP_COUNT) {
+                MsgError(rcvid, EPERM);
+                continue;
+            }
+            calibrating = msg.show.grip >= 0;
+            if (calibrating) {
+                grip_ctrl_reset(&ctrl, msg.show.grip == GRIP_REST ? GRIP_OPEN : msg.show.grip);
+                hand_out_set_grip(&out, ctrl.grip);
+            }
+            pthread_mutex_lock(&g_status_lock);
+            g_status.grip = ctrl.grip;
+            g_status.calibrating = calibrating;
+            pthread_mutex_unlock(&g_status_lock);
+            MsgReply(rcvid, EOK, NULL, 0);
+            continue;
+        }
         if (msg.type != UNSPILT_MSG_DECISION || info.msglen < sizeof(unspilt_decision_t)) {
             MsgError(rcvid, EBADMSG);
+            continue;
+        }
+        if (calibrating) {
+            /* The hand is showing calibration prompts: decisions do not move it. */
+            unspilt_decision_reply_t r = { .grip = ctrl.grip, .changed = 0, .on_time = 0 };
+            MsgReply(rcvid, EOK, &r, sizeof r);
             continue;
         }
         const unspilt_decision_t *d = &msg.decision;
@@ -233,6 +260,10 @@ int main(int argc, char **argv)
         g_status.moves += changed;
         g_status.last_rx_ns = t;
         g_status.holding_alone = 0;
+        if (on_time && d->cls >= 0 && d->cls < GRIP_COUNT) {
+            /* about 10 s time constant at 20 decisions per second */
+            g_status.conf_ema = g_status.decisions <= 1 ? d->conf : 0.995 * g_status.conf_ema + 0.005 * d->conf;
+        }
         if (on_time && age > g_status.max_age_ns) {
             g_status.max_age_ns = age;
         }

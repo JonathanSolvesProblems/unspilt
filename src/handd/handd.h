@@ -23,6 +23,8 @@ typedef struct {
     uint64_t decoder_hellos;  /* decoder (re)starts seen */
     int      decoder_pid;
     int      holding_alone;   /* 1 while the decoder is silent and the hand holds by itself */
+    int      calibrating;     /* 1 while calibrate is showing prompts on the hand */
+    double   conf_ema;        /* slow average of decision confidence (fit drift) */
     uint64_t start_ns;
     uint64_t last_rx_ns;
     uint64_t max_age_ns;      /* oldest decision accepted on time, since start */

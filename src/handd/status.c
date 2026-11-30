@@ -23,6 +23,7 @@ static int format_status(char *buf, size_t len)
         "\"last_end_sample\":%u,\"decisions\":%llu,\"late\":%llu,\"moves\":%llu,"
         "\"silences\":%llu,\"decoder_kills\":%llu,\"decoder_starts\":%llu,\"decoder_pid\":%d,"
         "\"holding_alone\":%s,\"ms_since_decision\":%llu,\"max_age_us\":%llu,"
+        "\"calibrating\":%s,\"confidence_avg\":%.3f,\"recalibrate_suggested\":%s,"
         "\"uptime_ms\":%llu,\"output\":\"%s\"}\n",
         unspilt_grip_names[s.grip], s.grip,
         s.last_cls >= 0 && s.last_cls < GRIP_COUNT ? unspilt_grip_names[s.last_cls] : "none",
@@ -32,6 +33,8 @@ static int format_status(char *buf, size_t len)
         s.holding_alone ? "true" : "false",
         (unsigned long long)((t - s.last_rx_ns) / 1000000ull),
         (unsigned long long)(s.max_age_ns / 1000ull),
+        s.calibrating ? "true" : "false", s.conf_ema,
+        (s.decisions > 600 && s.conf_ema < 0.5) ? "true" : "false",
         (unsigned long long)((t - s.start_ns) / 1000000ull), s.output);
 }
 
@@ -44,7 +47,7 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
     if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
         return ENOSYS;
     }
-    char buf[640];
+    char buf[800];
     int len = format_status(buf, sizeof buf);
     if (len < 0) {
         return EIO;

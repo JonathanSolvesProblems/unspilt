@@ -45,7 +45,15 @@ test: host
 QCC_V_x86_64   := gcc_ntox86_64
 QCC_V_aarch64le := gcc_ntoaarch64le
 QCC            := qcc -V$(QCC_V_$(ARCH))
-QNX_BINS       := emgd decoder handd offline_replay emgctl train_model
+QNX_BINS       := emgd decoder handd offline_replay emgctl train_model calibrate unspilt-web
+
+$(QNX_OUT)/calibrate: src/tools/calibrate.c src/common/lda_train.c $(COMMON) src/common/*.h
+	@mkdir -p $(QNX_OUT)
+	$(QCC) $(CFLAGS) $(INC) -o $@ src/tools/calibrate.c src/common/lda_train.c $(COMMON) -lm
+
+$(QNX_OUT)/unspilt-web: src/tools/unspilt_web.c src/common/*.h
+	@mkdir -p $(QNX_OUT)
+	$(QCC) $(CFLAGS) $(INC) -o $@ src/tools/unspilt_web.c -lsocket -lm
 
 $(QNX_OUT)/train_model: src/tools/train_model.c src/common/lda_train.c $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)

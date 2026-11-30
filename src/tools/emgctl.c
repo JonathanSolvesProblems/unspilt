@@ -28,7 +28,7 @@ static int emg_info(emg_info_t *info)
 
 static int hand_decoder_starts(void)
 {
-    char buf[700];
+    char buf[900];
     int fd = open("/dev/hand", O_RDONLY);
     if (fd < 0) {
         return -1;

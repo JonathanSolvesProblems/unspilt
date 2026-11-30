@@ -45,6 +45,22 @@ out:
     return rc;
 }
 
+int unsp_save(const char *path, const unsp_stream_t *s)
+{
+    FILE *f = fopen(path, "wb");
+    if (!f) {
+        return -1;
+    }
+    uint32_t hdr[4] = { 1, s->n_ch, s->fs, s->n };
+    size_t ns = (size_t)s->n * s->n_ch;
+    int ok = fwrite("UNSP", 1, 4, f) == 4 && fwrite(hdr, sizeof hdr, 1, f) == 1 &&
+             fwrite(&s->volts_per_lsb, sizeof(double), 1, f) == 1 &&
+             fwrite(s->samples, sizeof *s->samples, ns, f) == ns &&
+             fwrite(s->truth, 1, s->n, f) == s->n && fwrite(s->event, 1, s->n, f) == s->n &&
+             fwrite(s->rep, 1, s->n, f) == s->n;
+    return fclose(f) == 0 && ok ? 0 : -1;
+}
+
 void unsp_free(unsp_stream_t *s)
 {
     free(s->samples);
