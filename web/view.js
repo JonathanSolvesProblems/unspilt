@@ -398,9 +398,17 @@
   }
 
   /* ---------------- live ---------------- */
-  function goLive() {
+  // The target says what it is: its machine, and whether the arm is a replayed recording or
+  // the sensors, so a QEMU replay never reads as the Pi with a real arm.
+  function liveNote(info) {
+    const where = `Live on QNX 8.0 (${info.machine || "unknown machine"})`;
+    if (info.source === "replay") return `${where}: a recorded amputee's arm (Ninapro DB3), replayed through /dev/emg.`;
+    if (info.source === "sensors") return `${where}: ${info.channels} sensors on the forearm.`;
+    return `${where}.`;
+  }
+  function goLive(info) {
     state.live = true;
-    $("recording-note").textContent = "Live from the hand: Raspberry Pi 4 on QNX 8.0.";
+    $("recording-note").textContent = liveNote(info || {});
     ["play", "speed", "scrub"].forEach((id) => ($(id).hidden = true));
     $("recording").closest(".pick").hidden = true;
     let lastEnd = null;
@@ -460,7 +468,8 @@
   async function start() {
     try {
       const probe = await fetch("live", { cache: "no-store" });
-      if (probe.ok && (await probe.json()).live) { goLive(); requestAnimationFrame(tick); return; }
+      const info = probe.ok ? await probe.json() : null;
+      if (info && info.live) { goLive(info); requestAnimationFrame(tick); return; }
     } catch (_) { /* not on the target */ }
     const idx = await (await fetch("replay/index.json")).json();
     const sel = $("recording");

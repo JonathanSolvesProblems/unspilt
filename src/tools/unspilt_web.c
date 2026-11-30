@@ -1,11 +1,14 @@
 /* unspilt-web: the live view, served from the target at low priority.
  *
  *   GET /           files from the web root (index.html, app.js, ...)
+ *   GET /live       {"live":true, machine, source (replay or sensors), channels, fs}
  *   GET /events     Server-Sent Events, 20 per second: /dev/hand's status line plus the
  *                   muscle level per channel (RMS over the last 50 ms of /dev/emg)
  *
- * One thread, poll() over the listening socket, the clients and /dev/emg. It only reads
- * /dev/hand and /dev/emg; the security policy gives it nothing else.
+ * One thread, poll() over the listening socket, connections waiting for their request, and
+ * /dev/emg. It only reads /dev/hand and /dev/emg; under the security policy its type,
+ * unspilt_web_t, may connect to the hand controller, emgd, the network stack and the file
+ * system, and nothing else (config/secpol/boot-enforced.secpol).
  *
  *   unspilt-web [-p port] [-r web_root]
  */
@@ -21,6 +24,8 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/time.h>
+#include <sys/utsname.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -28,9 +33,18 @@
 #include "unspilt.h"
 
 #define MAX_CLIENTS 8
+#define MAX_PENDING 8
+#define PENDING_MS  10000   /* a connection that sends no request in this long is dropped */
 
-static int clients[MAX_CLIENTS];
+static int clients[MAX_CLIENTS];     /* /events streams */
 static int n_clients;
+/* Accepted connections whose request has not arrived yet. They wait in poll(), never in
+ * recv(): a browser's idle preconnect socket would otherwise stop the whole server, and
+ * with it the live stream, until the browser gave up on it (measured: 80 events in 4 s
+ * dropped to 0 while one silent connection was open). */
+static int      pending[MAX_PENDING];
+static uint64_t pending_since[MAX_PENDING];
+static int      n_pending;
 
 static uint64_t now_ms(void)
 {
@@ -61,6 +75,7 @@ static const char *mime(const char *path)
     if (!strcmp(dot, ".json")) return "application/json";
     if (!strcmp(dot, ".svg")) return "image/svg+xml";
     if (!strcmp(dot, ".png")) return "image/png";
+    if (!strcmp(dot, ".webp")) return "image/webp";
     if (!strcmp(dot, ".woff2")) return "font/woff2";
     return "application/octet-stream";
 }
@@ -96,6 +111,34 @@ static void serve_file(int fd, const char *root, const char *url)
     fclose(f);
 }
 
+/* What the page says it is showing: the machine as QNX reports it, and where the EMG comes
+ * from (a replayed recording or the sensors), so a QEMU replay never claims to be the Pi. */
+static void send_live(int fd)
+{
+    struct utsname u;
+    const char *machine = uname(&u) == 0 ? u.machine : "unknown";
+    emg_info_t info;
+    memset(&info, 0, sizeof info);
+    const char *source = "none";
+    int e = open("/dev/emg", O_RDONLY);
+    if (e >= 0) {
+        if (devctl(e, DCMD_EMG_INFO, &info, sizeof info, NULL) == EOK) {
+            source = info.source == EMG_SOURCE_REPLAY ? "replay"
+                   : info.source == EMG_SOURCE_MCP3208 ? "sensors" : "unknown";
+        }
+        close(e);
+    }
+    char body[256];
+    int bn = snprintf(body, sizeof body,
+                      "{\"live\":true,\"machine\":\"%s\",\"source\":\"%s\",\"channels\":%u,\"fs\":%u}",
+                      machine, source, info.n_ch, info.fs);
+    char hdr[192];
+    int hn = snprintf(hdr, sizeof hdr, "HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n"
+                      "Content-Length: %d\r\nCache-Control: no-store\r\n\r\n", bn);
+    send_all(fd, hdr, (size_t)hn);
+    send_all(fd, body, (size_t)bn);
+}
+
 static void handle_request(int fd, const char *root)
 {
     char req[1024];
@@ -111,9 +154,7 @@ static void handle_request(int fd, const char *root)
         return;
     }
     if (!strcmp(url, "/live")) {
-        const char *j = "HTTP/1.0 200 OK\r\nContent-Type: application/json\r\nContent-Length: 13\r\n"
-                        "Cache-Control: no-store\r\n\r\n{\"live\":true}";
-        send_all(fd, j, strlen(j));
+        send_live(fd);
         close(fd);
         return;
     }
@@ -183,14 +224,46 @@ int main(int argc, char **argv)
                 emg = -1;
             }
         }
-        struct pollfd p[2] = { { .fd = ls, .events = POLLIN }, { .fd = emg, .events = POLLIN } };
+        /* listening socket, /dev/emg (ignored while closed: fd -1), then pending requests */
+        struct pollfd p[2 + MAX_PENDING];
+        p[0] = (struct pollfd){ .fd = ls, .events = POLLIN };
+        p[1] = (struct pollfd){ .fd = emg, .events = POLLIN };
+        const int np = n_pending;
+        for (int i = 0; i < np; i++) {
+            p[2 + i] = (struct pollfd){ .fd = pending[i], .events = POLLIN };
+        }
         uint64_t t = now_ms();
         int wait = t >= next_tick ? 0 : (int)(next_tick - t);
-        poll(p, emg >= 0 ? 2 : 1, wait);
+        poll(p, (nfds_t)(2 + np), wait);
+        /* newest first, so a removal only moves an entry that has already been looked at */
+        const uint64_t tn = now_ms();
+        for (int i = np - 1; i >= 0; i--) {
+            const int ready = p[2 + i].revents & (POLLIN | POLLHUP | POLLERR);
+            if (!ready && tn - pending_since[i] <= PENDING_MS) {
+                continue;
+            }
+            const int c = pending[i];
+            pending[i] = pending[--n_pending];
+            pending_since[i] = pending_since[n_pending];
+            if (ready) {
+                handle_request(c, root);
+            } else {
+                close(c);
+            }
+        }
         if (p[0].revents & POLLIN) {
             int c = accept(ls, NULL, NULL);
             if (c >= 0) {
-                handle_request(c, root);
+                /* a client that stops reading or writing cannot hold the server either */
+                struct timeval tv = { .tv_sec = 2, .tv_usec = 0 };
+                setsockopt(c, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
+                setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+                if (n_pending < MAX_PENDING) {
+                    pending[n_pending] = c;
+                    pending_since[n_pending++] = tn;
+                } else {
+                    close(c);
+                }
             }
         }
         if (emg >= 0 && (p[1].revents & POLLIN)) {
