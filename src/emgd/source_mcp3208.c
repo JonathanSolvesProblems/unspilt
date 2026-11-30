@@ -13,6 +13,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <hw/io-spi.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,10 +27,14 @@ typedef struct {
     int32_t dc[UNSPILT_MAX_CH];     /* bias estimate, in counts << DC_SHIFT */
     int primed;
     struct {
-        spi_xchng_t hdr;
+        spi_xchng_t hdr;            /* nbytes, then the bytes: spi_xchng_t ends in data[0] */
         uint8_t data[3];
     } x;
 } mcp_t;
+
+/* the three bytes must sit where io-spi reads spi_xchng_t.data */
+_Static_assert(offsetof(mcp_t, x.data) - offsetof(mcp_t, x) == offsetof(spi_xchng_t, data),
+               "exchange bytes must follow nbytes");
 
 static int mcp_read_channel(mcp_t *m, int ch, int *value)
 {
@@ -42,7 +47,8 @@ static int mcp_read_channel(mcp_t *m, int ch, int *value)
     }
     m->x.data[2] = 0;
     m->x.hdr.nbytes = 3;
-    int err = devctl(m->fd, DCMD_SPI_DATA_XCHNG, &m->x, sizeof m->x, NULL);
+    /* header plus the bytes, as QNX's rpi_spi sample sends it (not the padded struct size) */
+    int err = devctl(m->fd, DCMD_SPI_DATA_XCHNG, &m->x, sizeof(spi_xchng_t) + sizeof m->x.data, NULL);
     if (err != EOK) {
         return -1;
     }
