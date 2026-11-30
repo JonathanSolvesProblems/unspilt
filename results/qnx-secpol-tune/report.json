@@ -13,7 +13,7 @@
     "late_or_missing": 0
    },
    "events": {
-    "1": 1,
+    "1": 2,
     "2": 0,
     "3": 1
    },
@@ -30,7 +30,7 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 4,
     "median_latency_ms": 410.0,
-    "decisions": 1120,
+    "decisions": 1121,
     "late_or_missing": 41
    },
    "events": {
@@ -57,7 +57,7 @@
      "rest_ends": 81370,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 172
+     "decisions_in_window": 173
     },
     {
      "attempt": 4,
@@ -102,7 +102,7 @@
   "held_through_rest": 4,
   "let_go_during_attempt": 1,
   "moved_on_its_own_in_rest": 1,
-  "decisions": 1120,
+  "decisions": 1121,
   "late_or_missing": 41,
   "subjects": 1,
   "decoder_kills": 1

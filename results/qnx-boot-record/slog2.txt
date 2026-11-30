@@ -1,0 +1,6 @@
+Nov 30 18:00:59.308            unspilt_hand.217102               events*     3  decoder connected; holding open
+Nov 30 18:00:59.411            unspilt_hand.217102               events      1  decoder silent: holding open on its own
+Nov 30 18:01:30.857            unspilt_hand.217102               events      3  decoder connected; holding point
+Nov 30 18:01:36.016            unspilt_hand.217102               events      1  decoder silent: holding point on its own
+Nov 30 18:01:36.219            unspilt_hand.217102               events      2  decoder hung: killed it so SLM restarts it; holding point
+Nov 30 18:01:36.219            unspilt_hand.217102               events      3  decoder connected; holding point

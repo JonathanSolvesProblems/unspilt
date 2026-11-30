@@ -16,7 +16,8 @@ type (`emgd_t`, `decoder_t`, `handd_t`, started by SLM), clean and with planted 
 
 The recording shows what each Unspilt process needs: the decoder connects only to the file
 system (`devb_t`), `emgd_t` and `handd_t`; `emgd_t` attaches `/dev/emg`; `handd_t` attaches
-`/dev/hand` and its decision channel and connects to the bus. The hand controller kills a
+`/dev/hand` and its decision channel and connects to the bus and to the system logger
+(slogger2, for its slog2 events). The hand controller kills a
 hung decoder without any extra ability, because both run as the same user.
 
 Result with the enforced policy (results/qnx-secpol-secure/): `handd_t` opens the bus,
