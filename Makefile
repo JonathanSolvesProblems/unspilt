@@ -18,7 +18,11 @@ QNX_OUT  := build/qnx-$(ARCH)
 
 all: host
 
-host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller
+host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller $(HOST_OUT)/test_faults
+
+$(HOST_OUT)/test_faults: tests/test_faults.c src/decoder/faults.c src/decoder/faults.h
+	@mkdir -p $(HOST_OUT)
+	$(CC) $(CFLAGS) -Isrc/decoder -o $@ tests/test_faults.c src/decoder/faults.c
 
 $(HOST_OUT)/offline_replay: src/tools/offline_replay.c $(COMMON) src/common/*.h
 	@mkdir -p $(HOST_OUT)
@@ -30,6 +34,7 @@ $(HOST_OUT)/test_controller: tests/test_controller.c src/common/grip_controller.
 
 test: host
 	$(HOST_OUT)/test_controller
+	$(HOST_OUT)/test_faults
 	./scripts/check_equivalence.sh $(HOST_OUT)/offline_replay
 
 # ---- QNX 8.0 ----
@@ -44,9 +49,9 @@ $(QNX_OUT)/emgd: src/emgd/*.c src/emgd/*.h $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)
 	$(QCC) $(CFLAGS) $(INC) -Isrc/emgd -o $@ src/emgd/*.c $(COMMON) -lm
 
-$(QNX_OUT)/decoder: src/decoder/*.c $(COMMON) src/common/*.h
+$(QNX_OUT)/decoder: src/decoder/*.c src/decoder/*.h $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)
-	$(QCC) $(CFLAGS) $(INC) -o $@ src/decoder/*.c $(COMMON) -lm
+	$(QCC) $(CFLAGS) $(INC) -Isrc/decoder -o $@ src/decoder/*.c $(COMMON) -lm
 
 $(QNX_OUT)/handd: src/handd/*.c src/handd/*.h $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)

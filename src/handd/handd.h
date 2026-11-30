@@ -1,0 +1,58 @@
+#ifndef HANDD_H
+#define HANDD_H
+
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdint.h>
+
+#include "hand_output.h"
+
+/* What /dev/hand reports. Written by the control thread under status_lock (a QNX mutex,
+ * which has priority inheritance by default, so a low-priority reader holding it is
+ * boosted rather than stalling the control loop). */
+typedef struct {
+    int      grip;
+    int      last_cls;
+    double   last_conf;
+    uint32_t last_end_sample;
+    uint64_t decisions;
+    uint64_t late;            /* decisions that arrived after the deadline or out of order */
+    uint64_t moves;
+    uint64_t silences;        /* times the decoder went quiet for longer than the watchdog */
+    uint64_t decoder_kills;   /* hung decoders handd killed so SLM would restart them */
+    uint64_t decoder_hellos;  /* decoder (re)starts seen */
+    int      decoder_pid;
+    int      holding_alone;   /* 1 while the decoder is silent and the hand holds by itself */
+    uint64_t start_ns;
+    uint64_t last_rx_ns;
+    uint64_t max_age_ns;      /* oldest decision accepted on time, since start */
+    const char *output;
+} hand_status_t;
+
+extern hand_status_t   g_status;
+extern pthread_mutex_t g_status_lock;
+
+/* One decision as handled, for the log. Single producer (control thread), single
+ * consumer (logger thread). */
+typedef struct {
+    uint32_t end_sample;
+    int32_t  cls;
+    double   conf;
+    int32_t  on_time, grip, changed;
+    uint64_t age_ns;          /* receipt time minus the window's last sample being readable */
+    uint64_t rx_ns;
+    int32_t  kind;            /* 0 decision, 1 silence began, 2 decoder killed, 3 decoder hello,
+                                 4 harness reset */
+} hand_log_t;
+
+#define LOG_RING 4096
+extern hand_log_t        g_log[LOG_RING];
+extern _Atomic uint32_t  g_log_head, g_log_tail;
+
+void log_push(const hand_log_t *row);
+void *logger_thread(void *path);
+void *status_thread(void *arg);
+
+uint64_t now_ns(void);
+
+#endif

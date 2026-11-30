@@ -1,0 +1,568 @@
+{
+ "s1": [
+  {
+   "attempt": 2,
+   "fault_at": 42699,
+   "kind": "crash",
+   "grip": 6,
+   "rest_ends": 61549,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 62699,
+   "kind": "hang",
+   "grip": 6,
+   "rest_ends": 81370,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 82499,
+   "kind": "garbage",
+   "grip": 2,
+   "rest_ends": 98546,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 99899,
+   "kind": "late",
+   "grip": 2,
+   "rest_ends": 113874,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s2": [
+  {
+   "attempt": 2,
+   "fault_at": 42999,
+   "kind": "crash",
+   "grip": 6,
+   "rest_ends": 60577,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 81399,
+   "kind": "hang",
+   "grip": 2,
+   "rest_ends": 99474,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 123399,
+   "kind": "garbage",
+   "grip": 3,
+   "rest_ends": 138512,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 8,
+   "fault_at": 159099,
+   "kind": "late",
+   "grip": 4,
+   "rest_ends": 177172,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 178299,
+   "kind": "crash",
+   "grip": 4,
+   "rest_ends": 196474,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 218599,
+   "kind": "hang",
+   "grip": 5,
+   "rest_ends": 233073,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s3": [
+  {
+   "attempt": 2,
+   "fault_at": 42499,
+   "kind": "garbage",
+   "grip": 6,
+   "rest_ends": 60886,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 62099,
+   "kind": "late",
+   "grip": 6,
+   "rest_ends": 80478,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 122599,
+   "kind": "crash",
+   "grip": 3,
+   "rest_ends": 140222,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 7,
+   "fault_at": 141599,
+   "kind": "hang",
+   "grip": 3,
+   "rest_ends": 159137,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 8,
+   "fault_at": 160399,
+   "kind": "garbage",
+   "grip": 4,
+   "rest_ends": 178792,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 180499,
+   "kind": "late",
+   "grip": 4,
+   "rest_ends": 198072,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 219099,
+   "kind": "crash",
+   "grip": 5,
+   "rest_ends": 235326,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s4": [
+  {
+   "attempt": 3,
+   "fault_at": 62099,
+   "kind": "hang",
+   "grip": 6,
+   "rest_ends": 80559,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 83799,
+   "kind": "garbage",
+   "grip": 2,
+   "rest_ends": 100190,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 101299,
+   "kind": "late",
+   "grip": 2,
+   "rest_ends": 119823,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 8,
+   "fault_at": 161399,
+   "kind": "crash",
+   "grip": 4,
+   "rest_ends": 178875,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 180099,
+   "kind": "hang",
+   "grip": 4,
+   "rest_ends": 198698,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 220999,
+   "kind": "garbage",
+   "grip": 5,
+   "rest_ends": 236144,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s5": [
+  {
+   "attempt": 2,
+   "fault_at": 41999,
+   "kind": "late",
+   "grip": 6,
+   "rest_ends": 60483,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 61699,
+   "kind": "crash",
+   "grip": 6,
+   "rest_ends": 80155,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 81299,
+   "kind": "hang",
+   "grip": 2,
+   "rest_ends": 97169,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 98299,
+   "kind": "garbage",
+   "grip": 2,
+   "rest_ends": 112668,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 7,
+   "fault_at": 133799,
+   "kind": "late",
+   "grip": 3,
+   "rest_ends": 152093,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 176299,
+   "kind": "crash",
+   "grip": 4,
+   "rest_ends": 193508,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 10,
+   "fault_at": 196599,
+   "kind": "hang",
+   "grip": 5,
+   "rest_ends": 212708,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s6": [
+  {
+   "attempt": 2,
+   "fault_at": 42499,
+   "kind": "garbage",
+   "grip": 6,
+   "rest_ends": 60971,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 62099,
+   "kind": "late",
+   "grip": 6,
+   "rest_ends": 80354,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 81499,
+   "kind": "crash",
+   "grip": 2,
+   "rest_ends": 99979,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 101099,
+   "kind": "hang",
+   "grip": 2,
+   "rest_ends": 119667,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 121399,
+   "kind": "garbage",
+   "grip": 3,
+   "rest_ends": 139514,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 7,
+   "fault_at": 142399,
+   "kind": "late",
+   "grip": 3,
+   "rest_ends": 158339,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 8,
+   "fault_at": 163599,
+   "kind": "crash",
+   "grip": 4,
+   "rest_ends": 178186,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 195199,
+   "kind": "hang",
+   "grip": 4,
+   "rest_ends": 197985,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 10,
+   "fault_at": 202799,
+   "kind": "garbage",
+   "grip": 5,
+   "rest_ends": 217597,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 218799,
+   "kind": "late",
+   "grip": 5,
+   "rest_ends": 235337,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s7": [
+  {
+   "attempt": 2,
+   "fault_at": 43699,
+   "kind": "crash",
+   "grip": 6,
+   "rest_ends": 60239,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 69799,
+   "kind": "hang",
+   "grip": 6,
+   "rest_ends": 79659,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 110099,
+   "kind": "garbage",
+   "grip": 2,
+   "rest_ends": 117982,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 216799,
+   "kind": "late",
+   "grip": 5,
+   "rest_ends": 231536,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s8": [
+  {
+   "attempt": 2,
+   "fault_at": 41199,
+   "kind": "crash",
+   "grip": 6,
+   "rest_ends": 59251,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 60699,
+   "kind": "hang",
+   "grip": 6,
+   "rest_ends": 78461,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 79699,
+   "kind": "garbage",
+   "grip": 2,
+   "rest_ends": 97362,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 98699,
+   "kind": "late",
+   "grip": 2,
+   "rest_ends": 116426,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 119999,
+   "kind": "crash",
+   "grip": 3,
+   "rest_ends": 135868,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 7,
+   "fault_at": 139599,
+   "kind": "hang",
+   "grip": 3,
+   "rest_ends": 155061,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 8,
+   "fault_at": 156499,
+   "kind": "garbage",
+   "grip": 4,
+   "rest_ends": 173943,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 177499,
+   "kind": "late",
+   "grip": 4,
+   "rest_ends": 192945,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 10,
+   "fault_at": 194499,
+   "kind": "crash",
+   "grip": 5,
+   "rest_ends": 212326,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s9": [
+  {
+   "attempt": 2,
+   "fault_at": 44299,
+   "kind": "hang",
+   "grip": 6,
+   "rest_ends": 62379,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 3,
+   "fault_at": 63499,
+   "kind": "garbage",
+   "grip": 6,
+   "rest_ends": 81642,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 123499,
+   "kind": "late",
+   "grip": 3,
+   "rest_ends": 139108,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 7,
+   "fault_at": 140799,
+   "kind": "crash",
+   "grip": 3,
+   "rest_ends": 156167,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 177599,
+   "kind": "hang",
+   "grip": 4,
+   "rest_ends": 194668,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s10": [
+  {
+   "attempt": 2,
+   "fault_at": 41799,
+   "kind": "garbage",
+   "grip": 6,
+   "rest_ends": 59935,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 81499,
+   "kind": "late",
+   "grip": 2,
+   "rest_ends": 98581,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 121399,
+   "kind": "crash",
+   "grip": 3,
+   "rest_ends": 137376,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 9,
+   "fault_at": 177099,
+   "kind": "hang",
+   "grip": 4,
+   "rest_ends": 195050,
+   "expected": "grip held until rest_ends"
+  }
+ ],
+ "s11": [
+  {
+   "attempt": 2,
+   "fault_at": 43899,
+   "kind": "garbage",
+   "grip": 6,
+   "rest_ends": 61423,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 4,
+   "fault_at": 81699,
+   "kind": "late",
+   "grip": 2,
+   "rest_ends": 99741,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 5,
+   "fault_at": 101799,
+   "kind": "crash",
+   "grip": 2,
+   "rest_ends": 118801,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 6,
+   "fault_at": 120499,
+   "kind": "hang",
+   "grip": 3,
+   "rest_ends": 138359,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 10,
+   "fault_at": 197399,
+   "kind": "garbage",
+   "grip": 5,
+   "rest_ends": 214163,
+   "expected": "grip held until rest_ends"
+  },
+  {
+   "attempt": 11,
+   "fault_at": 215299,
+   "kind": "late",
+   "grip": 5,
+   "rest_ends": 232281,
+   "expected": "grip held until rest_ends"
+  }
+ ]
+}
