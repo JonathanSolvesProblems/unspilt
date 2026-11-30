@@ -39,14 +39,14 @@
 
 :root {
   color-scheme: light;
-  --paper: #8e988e;        /* sage ground of the paintings */
-  --paper-lift: #b3bbb2;   /* the table band: a clear step lighter */
+  --paper: #e4e8e2;        /* pale sage-grey paper: the room */
+  --paper-lift: #8e988e;   /* the table band: the paintings' own sage ground */
   --chalk: #f1eee6;        /* the mug, the pad foam */
   --ink: #221d19;          /* iron in shadow */
   --ink-2: #332c27;        /* secondary text, still 4.5:1 on paper */
   --plum: #691660;         /* the electrode clip: the hold, and nothing else */
   --rule: rgba(34, 29, 25, 0.22);
-  --pad-rim: rgba(241, 238, 230, 0.55);
+  --pad-rim: rgba(34, 29, 25, 0.28);
   --pad-print: #b06a5e;    /* the faint Red Dot print around each pad */
   --lead-red: #a8322d;
   --lead-green: #3f6b33;
@@ -54,7 +54,7 @@
   --lead-black: #221d19;
   --lead-white: #f1eee6;
   --lead-yellow: #ae8e2e;
-  --grain-opacity: 0.10;
+  --grain-opacity: 0.08;
   /* the table band is sage in both themes, so what sits on it keeps the paper colours */
   --on-table-ink: #221d19;
   --on-table-ink-2: #332c27;

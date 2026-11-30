@@ -24,10 +24,8 @@
       <select id="recording"></select>
     </label>
     <button type="button" id="play" class="btn primary" aria-pressed="false">Play</button>
-    <button type="button" id="speed" class="btn quiet" aria-label="Playback speed">1×</button>
-    <button type="button" id="theme" class="btn quiet icon" aria-label="Switch light and dark">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 V12.5 Q5 19 12 19 Q19 19 19 12.5 V5" class="cup"/><path d="M6.2 11 H17.8 V12.5 Q17.8 17.8 12 17.8 Q6.2 17.8 6.2 12.5 Z" class="fill"/></svg>
-    </button>
+    <button type="button" id="speed" class="btn quiet" aria-label="Playback speed">Speed 1×</button>
+    <button type="button" id="theme" class="btn quiet">Dark</button>
   </div>
 </header>
 
@@ -40,7 +38,6 @@
     <p class="grip-name" id="grip-name">power</p>
     <p class="say" id="say">Holding the power grip.</p>
     <p class="asked" id="asked"></p>
-    <p class="key-line">Grey: the arm's muscle signal. Plum: the hand, level while it holds.</p>
   </section>
 
   <figure class="hand" id="hand">
@@ -48,22 +45,26 @@
   </figure>
 
   <section class="arm" aria-label="Muscle activity under each sensor">
+    <p class="panel-title">Forearm, seen end-on</p>
     <svg id="ring" viewBox="0 0 340 250" role="img" aria-labelledby="ring-title">
       <title id="ring-title">Sensors around the forearm, seen in cross-section</title>
     </svg>
-    <p class="caption">The forearm in cross-section: white discs are the sensors, warmth marks the muscles working hardest.</p>
   </section>
 
-  <section class="strip" aria-label="The last three seconds">
-    <div class="strip-row">
-      <span class="strip-label">decoder</span>
+  <section class="timeline" aria-label="The last three seconds">
+    <div class="tl-row">
+      <span class="tl-label">muscles</span>
+      <svg id="row-muscle" viewBox="0 0 600 40" aria-hidden="true"></svg>
+    </div>
+    <div class="tl-row">
+      <span class="tl-label">decoder</span>
       <svg id="strip-decoder" viewBox="0 0 600 44" aria-hidden="true"></svg>
     </div>
-    <div class="strip-row">
-      <span class="strip-label">hand</span>
+    <div class="tl-row">
+      <span class="tl-label">hand</span>
       <svg id="strip-hand" viewBox="0 0 600 44" aria-hidden="true"></svg>
     </div>
-    <p class="caption strip-key">Ticks: the decoder's guess every 50 ms, taller when surer, dashed when late. Bar: what the hand did.</p>
+    <div class="tl-row tl-axis" aria-hidden="true"><span></span><p><span>3 seconds ago</span><span>now</span></p></div>
     <p class="tally num" id="tally">No decisions yet.</p>
   </section>
 

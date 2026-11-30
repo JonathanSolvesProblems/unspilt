@@ -35,7 +35,7 @@
 
   /* ---------------- state ---------------- */
   const state = {
-    data: null, idx: 0, playing: false, speed: 1, acc: 0, last: 0, live: false,
+    data: null, idx: 0, playing: false, speed: 1, vt: 0, last: 0, live: false,
     history: [],               // {t, cls, conf, onTime, grip, effort}
     grip: "power", quietSince: null, backAfter: null, backAt: 0,
     norm: [], effortNorm: 1,
@@ -106,6 +106,8 @@
   /* ---------------- the trace along the level, and the strip ---------------- */
   const tracePath = $("trace-path");
   function drawTrace(now) {
+    tracePath.setAttribute("d", "");
+    return;
     const h = state.history.filter((d) => now - d.t <= WINDOW_MS);
     if (h.length < 2) { tracePath.setAttribute("d", ""); return; }
     // the muscle signal's envelope: how hard the arm works, mirrored above and below the level
@@ -115,38 +117,53 @@
     for (let i = pts.length - 1; i >= 0; i--) d += "L" + pts[i][0].toFixed(1) + " " + (40 + pts[i][1]).toFixed(1);
     tracePath.setAttribute("d", d + "Z");
   }
-  const stripDec = $("strip-decoder"), stripHand = $("strip-hand");
+  const rowMuscle = $("row-muscle"), stripDec = $("strip-decoder"), stripHand = $("strip-hand");
   function drawStrip(now) {
-    stripDec.replaceChildren();
-    stripHand.replaceChildren();
+    [rowMuscle, stripDec, stripHand].forEach((r) => r.replaceChildren());
     const W = Math.max(200, Math.round(stripDec.getBoundingClientRect().width));
+    rowMuscle.setAttribute("viewBox", `0 0 ${W} 40`);
     stripDec.setAttribute("viewBox", `0 0 ${W} 44`);
     stripHand.setAttribute("viewBox", `0 0 ${W} 44`);
     const x = (t) => W - ((now - t) / WINDOW_MS) * W;
     const h = state.history.filter((d) => now - d.t <= WINDOW_MS);
+    // muscles: the envelope of the arm's signal, mirrored about the row's middle
+    if (h.length > 1) {
+      let top = "", bot = "";
+      h.forEach((p, i) => {
+        const xx = Math.max(0, x(p.t)).toFixed(1), a = 1 + p.effort * 18;
+        top += (i ? "L" : "M") + xx + " " + (20 - a).toFixed(1);
+        bot = "L" + xx + " " + (20 + a).toFixed(1) + bot;
+      });
+      el("path", { d: top + bot + "Z", class: "muscle-env" }, rowMuscle);
+    }
+    // decoder: one tick per decision, taller when surer; a dashed box where it went quiet
     let prev = null;
     for (const d of h) {
       if (prev && d.t - prev.t > 2.5 * STEP_MS) {
         const x0 = x(prev.t), x1 = x(d.t);
-        el("rect", { x: x0 + 3, y: 6, width: Math.max(0, x1 - x0 - 6), height: 32, rx: 8, class: "quiet-gap" }, stripDec);
-        if (x1 - x0 > 80) {
+        el("rect", { x: x0 + 3, y: 6, width: Math.max(0, x1 - x0 - 6), height: 32, class: "quiet-gap" }, stripDec);
+        if (x1 - x0 > 90) {
           const lab = el("text", { x: (x0 + x1) / 2, y: 27, "text-anchor": "middle", class: "quiet-label" }, stripDec);
-          lab.textContent = `quiet ${nf.format(Math.round(d.t - prev.t))} ms`;
+          lab.textContent = `quiet ${nf.format(Math.round(d.t - prev.t))} ms`;
         }
       }
       const cx = x(d.t), hgt = 6 + 30 * Math.max(0, Math.min(1, d.conf));
-      el("line", { x1: cx, x2: cx, y1: 41, y2: 41 - hgt,
+      el("line", { x1: cx, x2: cx, y1: 40, y2: 40 - hgt,
                    class: "tick" + (d.cls <= 0 ? " rest" : "") + (d.onTime ? "" : " late") }, stripDec);
       prev = d;
+    }
+    // hand: a flat bar per run of one grip, its name written above it
+    if (state.quietSince != null && h.length) {
+      const x0 = x(h[h.length - 1].t);
+      el("rect", { x: x0, y: 6, width: Math.max(0, W - x0 - 3), height: 32, class: "quiet-gap" }, stripDec);
     }
     let runStart = 0;
     for (let i = 1; i <= h.length; i++) {
       if (i === h.length || h[i].grip !== h[runStart].grip) {
         const g = h[runStart].grip, x0 = Math.max(0, x(h[runStart].t)), x1 = i === h.length ? W : x(h[i].t);
-        el("rect", { x: x0, y: 9, width: Math.max(0, x1 - x0 - 2), height: 26, rx: 13,
-                     class: "bar" + (g === "open" ? " open" : "") }, stripHand);
-        if (x1 - x0 > 60) {
-          const t = el("text", { x: x0 + 14, y: 27, class: "bar-label" + (g === "open" ? " on-open" : "") }, stripHand);
+        el("rect", { x: x0, y: 26, width: Math.max(0, x1 - x0 - 2), height: 12, class: "bar" + (g === "open" ? " open" : "") }, stripHand);
+        if (x1 - x0 > 46) {
+          const t = el("text", { x: x0 + 2, y: 19, class: "bar-label" }, stripHand);
           t.textContent = g;
         }
         runStart = i;
@@ -172,10 +189,10 @@
     let s;
     if (state.quietSince != null) {
       const q = nf.format(Math.round(nowMs - state.quietSince));
-      s = held ? `Holding on its own. The decoder has been quiet for ${q} ms.`
-               : `Staying open. The decoder has been quiet for ${q} ms.`;
+      s = held ? `Holding on its own. The decoder has been quiet for ${q} ms.`
+               : `Staying open. The decoder has been quiet for ${q} ms.`;
     } else if (state.backAfter != null && nowMs - state.backAt < 2500) {
-      s = `Decoder back after ${nf.format(Math.round(state.backAfter))} ms. Nothing moved.`;
+      s = `Decoder back after ${nf.format(Math.round(state.backAfter))} ms. Nothing moved.`;
     } else {
       s = held ? `Holding the ${state.grip} grip.` : "Open. Nothing held.";
     }
@@ -210,7 +227,7 @@
                                     effort: effortOf(row[7]) });
   async function loadRecording(name) {
     state.data = await (await fetch(`replay/${name}.json`)).json();
-    state.idx = 0; state.history = []; state.acc = 0;
+    state.idx = 0; state.history = []; state.vt = 0;
     state.counts = { decisions: 0, late: 0, quiet: 0 };
     // each channel's ceiling: its own 95th percentile across the recording
     state.fixedNorm = true;
@@ -239,11 +256,14 @@
       if (state.history.length > WINDOW_MS / STEP_MS + 20) state.history.shift();
     }
     state.idx = i;
+    state.vt = rows[i][0];
+    state.quietSince = null;
     showGrip(state.history[state.history.length - 1].grip);
     drawPads(rows[i][7]);
     paintRow(rows[i]);
   }
-  function paintRow(row) {
+  function paintRow(row, now) {
+    now = now == null ? row[0] : now;
     const asked = row[6] === 255 ? null : GRIPS[row[6]];
     const hand = GRIPS[row[2]] === "rest" ? "open" : GRIPS[row[2]];
     let line = "";
@@ -253,24 +273,27 @@
     else if (asked) line = hand === "open" ? `Asked for ${asked}. Not closed yet.` : `Asked for ${asked}. Still in ${hand}.`;
     $("asked").textContent = line;
     $("asked").classList.toggle("off-target", !!asked && asked !== "rest" && asked !== hand);
-    drawStrip(row[0]);
-    drawTrace(row[0]);
-    say(row[0]);
+    drawStrip(now);
+    drawTrace(now);
+    say(now);
     tally();
     $("scrub").value = String(state.idx);
   }
+  // Replays run on a clock (stream time), not row by row, so a quiet spell, when the
+  // decoder sent nothing, plays out at its real length.
   function tick(ts) {
     if (state.playing && state.data) {
-      state.acc += (state.last ? ts - state.last : 0) * state.speed;
       const rows = state.data.rows;
-      while (state.acc >= STEP_MS && state.idx < rows.length - 1) {
-        state.acc -= STEP_MS;
+      state.vt += (state.last ? ts - state.last : 0) * state.speed;
+      while (state.idx < rows.length - 1 && rows[state.idx + 1][0] <= state.vt) {
         state.idx += 1;
         const d = rowToDecision(rows[state.idx]);
         decision(d, d.t);
         drawPads(rows[state.idx][7]);
       }
-      paintRow(rows[state.idx]);
+      const lastT = rows[state.idx][0];
+      state.quietSince = state.vt - lastT > 2.5 * STEP_MS && state.idx < rows.length - 1 ? lastT : null;
+      paintRow(rows[state.idx], state.vt);
       if (state.idx >= rows.length - 1) setPlaying(false);
     }
     state.last = ts;
@@ -322,7 +345,7 @@
   });
   $("speed").addEventListener("click", () => {
     state.speed = state.speed === 1 ? 4 : state.speed === 4 ? 0.25 : 1;
-    $("speed").textContent = state.speed === 0.25 ? "¼×" : `${state.speed}×`;
+    $("speed").textContent = "Speed " + (state.speed === 0.25 ? "¼×" : `${state.speed}×`);
   });
   $("scrub").addEventListener("input", (e) => { setPlaying(false); stepTo(Number(e.target.value)); });
   $("recording").addEventListener("change", (e) => { setPlaying(false); loadRecording(e.target.value); });
@@ -330,10 +353,16 @@
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
+    $("theme").textContent = dark ? "Dark" : "Light";
     try { localStorage.setItem("unspilt-theme", root.dataset.theme); } catch (_) { /* private mode */ }
     buildRing(pads.length || (state.data ? state.data.channels : 8));
   });
   try { const t = localStorage.getItem("unspilt-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) { /* ignore */ }
+  {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    $("theme").textContent = dark ? "Light" : "Dark";
+  }
 
   /* ---------------- start ---------------- */
   async function start() {
@@ -349,10 +378,22 @@
       sel.appendChild(o);
     }
     const q = new URLSearchParams(location.search);
-    sel.value = q.get("r") || idx.recordings[0].file;
-    await loadRecording(sel.value);
+    const want = q.get("r") || idx.recordings[0].file;
+    if (![...sel.options].some((o) => o.value === want)) {
+      const o = document.createElement("option");
+      o.value = want; o.textContent = want;
+      sel.appendChild(o);
+    }
+    sel.value = want;
+    await loadRecording(want);
     const at = Number(q.get("t") || 0);
-    if (at) stepTo(Math.min(state.data.rows.length - 1, Math.round(at / STEP_MS)));
+    if (at) {
+      const rows = state.data.rows;
+      let i = 0;
+      while (i < rows.length - 1 && rows[i + 1][0] <= at) i++;
+      stepTo(i);
+    }
+    if (q.get("play") === "1") setPlaying(true);
     requestAnimationFrame(tick);
   }
   start();

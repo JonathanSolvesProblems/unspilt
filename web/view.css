@@ -55,12 +55,12 @@
   --level-y: calc(var(--top) + var(--paint) * 0.405);   /* the tea surface in the power painting */
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) var(--paint);
+  grid-template-columns: 250px minmax(0, 1fr);
   grid-template-rows: var(--paint) auto auto;
   grid-template-areas:
-    "now  now   ."
-    "arm  strip ."
-    "scrub scrub scrub";
+    "now  now"
+    "arm  timeline"
+    "scrub scrub";
   column-gap: clamp(16px, 3vw, 48px);
   padding: var(--top) 0 var(--s-6) var(--pad-x);
   overflow: hidden;
@@ -159,35 +159,36 @@
   color: var(--on-table-ink-2);
 }
 
-/* ---------- the arm: the forearm in cross-section ---------- */
+/* ---------- the arm: the forearm, end-on ---------- */
 .arm { grid-area: arm; align-self: start; margin-top: var(--s-4); }
-.arm svg { width: 100%; max-width: 270px; height: auto; display: block; }
-.forearm { fill: var(--chalk); fill-opacity: 0.18; stroke: var(--rule); stroke-width: 1.5; }
+.panel-title { margin: 0 0 var(--s-1); font-size: 15px; color: var(--ink-2); }
+.arm svg { width: 100%; max-width: 240px; height: auto; display: block; }
+.forearm { fill: var(--ink); fill-opacity: 0.05; stroke: var(--rule); stroke-width: 1.5; }
 .warmth { fill: #c98563; }
 .pad-foam { fill: var(--chalk); }
-.pad-rim { fill: none; stroke: var(--pad-rim); stroke-width: 2.5; }
+.pad-rim { fill: none; stroke: var(--pad-rim); stroke-width: 2; }
 .pad-print { fill: var(--pad-print); opacity: 0.6; }
 .pad-snap { fill: var(--ink-2); opacity: 0.55; }
 .pad-num { font: 600 11px var(--font-ui); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.caption { font-size: 14px; color: var(--ink-2); max-width: 34ch; margin: var(--s-2) 0 0; line-height: 1.4; }
 
-/* ---------- the strip: decoder ticks over the hand's steady bar ---------- */
-.strip { grid-area: strip; align-self: start; margin-top: var(--s-5); }
-.strip-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: var(--s-3); }
-.strip-row + .strip-row { margin-top: var(--s-2); }
-.strip-label { font-size: 15px; color: var(--ink-2); text-align: right; }
-.strip svg { width: 100%; height: 44px; display: block; overflow: visible; }
-.tick { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+/* ---------- the timeline: muscles, decoder, hand on one clock ---------- */
+.timeline { grid-area: timeline; align-self: start; margin-top: var(--s-5); padding-right: var(--pad-x); }
+.tl-row { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: var(--s-3); }
+.tl-row + .tl-row { margin-top: 2px; }
+.tl-label { font-size: 16px; color: var(--ink); }
+.timeline svg { width: 100%; height: 44px; display: block; overflow: visible; }
+#row-muscle { height: 40px; }
+.muscle-env { fill: var(--ink); fill-opacity: 0.22; }
+.tick { stroke: var(--ink); stroke-width: 3; stroke-linecap: butt; }
 .tick.late { stroke: var(--ink-2); stroke-dasharray: 2 3; }
 .tick.rest { stroke: var(--ink-2); opacity: 0.4; }
 .bar { fill: var(--ink); }
-.bar.open { fill: var(--ink); opacity: 0.22; }
-.bar-label { font: 600 14px var(--font-ui); fill: var(--paper); }
-.bar-label.on-open { fill: var(--ink); }
+.bar.open { fill: var(--ink); opacity: 0.2; }
+.bar-label { font: 600 13px var(--font-ui); fill: var(--ink); }
 .quiet-gap { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .quiet-label { font: 600 13px var(--font-ui); fill: var(--ink); }
-.tally { margin: var(--s-2) 0 0 calc(76px + var(--s-3)); font-size: 15px; color: var(--ink); }
-.strip-key { margin-left: calc(76px + var(--s-3)); max-width: 52ch; }
+.tl-axis p { margin: 2px 0 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+.tally { margin: var(--s-3) 0 0 calc(84px + var(--s-3)); font-size: 15px; color: var(--ink); }
 
 /* ---------- scrub ---------- */
 .scrub { grid-area: scrub; width: calc(100% - var(--pad-x)); margin-top: var(--s-5); accent-color: var(--ink); height: 28px; }
@@ -215,7 +216,7 @@
     --name: 60px;
     grid-template-columns: 1fr;
     grid-template-rows: var(--paint) auto auto auto;
-    grid-template-areas: "now" "arm" "strip" "scrub";
+    grid-template-areas: "now" "timeline" "arm" "scrub";
     padding-right: var(--pad-x);
   }
   .now { margin-top: calc(var(--paint) * 0.98); }
@@ -226,8 +227,8 @@
   .key-line { position: static; margin-top: var(--s-3); color: var(--ink-2); }
   .scene { grid-template-rows: auto auto auto auto; }
   .table { top: calc(var(--top) + var(--paint) * 0.17); height: calc(var(--paint) * 0.62); }
-  .arm { margin-top: var(--s-7); }
-  .strip { margin-top: var(--s-5); }
-  .strip-row { grid-template-columns: 56px 1fr; }
-  .tally { margin-left: calc(56px + var(--s-3)); }
+  .arm { margin-top: var(--s-6); }
+  .timeline { margin-top: var(--s-5); padding-right: 0; }
+  .tl-row { grid-template-columns: 64px 1fr; }
+  .tally { margin-left: calc(64px + var(--s-3)); }
 }
