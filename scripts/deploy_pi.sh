@@ -19,7 +19,7 @@ t=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
 stage=/data/home/$user/unspilt-stage
 ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web"
 scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* "$user@$pi:$stage/bin/"
-scp -q "${t[@]}" "$root"/config/slm-live.xml "$user@$pi:$stage/config/"
+scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/grips.conf "$user@$pi:$stage/config/"
 scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/secpol_check.sh "$user@$pi:$stage/"
 scp -q -r "${t[@]}" "$root"/web/* "$user@$pi:$stage/web/"
 # One root step: install, then check the two buses the drivers use are there.

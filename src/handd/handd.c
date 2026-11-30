@@ -74,13 +74,14 @@ int main(int argc, char **argv)
         pthread_mutex_init(&g_status_lock, &ma);
         pthread_mutexattr_destroy(&ma);
     }
-    const char *kind = "sim", *log_path = "/data/unspilt/hand.csv";
+    const char *kind = "sim", *log_path = "/data/unspilt/hand.csv", *grips_path = NULL;
     int bus = 1, addr = 0x40, prio = 60, raw = 0;
     long deadline_ms = 25, watchdog_ms = 150, kill_ms = 400;
     int opt;
-    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:X")) != -1) {
+    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:G:X")) != -1) {
         switch (opt) {
         case 'o': kind = optarg; break;
+        case 'G': grips_path = optarg; break;
         case 'b': bus = atoi(optarg); break;
         case 'a': addr = (int)strtol(optarg, NULL, 0); break;
         case 'D': deadline_ms = atol(optarg); break;
@@ -90,8 +91,19 @@ int main(int argc, char **argv)
         case 'p': prio = atoi(optarg); break;
         case 'X': raw = 1; break;   /* ablation: act on every decision, no deadline, no grip rules */
         default:
-            fprintf(stderr, "usage: %s [-o sim|pca9685] [-b bus] [-a addr] [-D ms] [-W ms] [-K ms] [-L log]\n", argv[0]);
+            fprintf(stderr, "usage: %s [-o sim|pca9685] [-b bus] [-a addr] [-D ms] [-W ms] [-K ms] [-L log] [-G grips.conf]\n", argv[0]);
             return 2;
+        }
+    }
+    if (grips_path) {
+        /* this hand's pulse widths; a missing or broken file leaves the built-in table, so the
+         * hand still works, and says so */
+        char err[200];
+        const int n = hand_grips_load(grips_path, err, (int)sizeof err);
+        if (n < 0) {
+            fprintf(stderr, "handd: %s; using the built-in grips\n", err);
+        } else {
+            fprintf(stderr, "handd: %d grips from %s\n", n, grips_path);
         }
     }
     const uint64_t deadline_ns = (uint64_t)deadline_ms * 1000000ull;

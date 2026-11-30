@@ -58,4 +58,13 @@ This is a research demo, not a medical device.
    `/dev/i2c1`), and it has `slm`.
 3. Run `scripts/deploy_pi.sh <pi-ip>`: builds for aarch64le, stages the files as qnxuser,
    installs them to `/data/unspilt` with one `su root -c` (it asks for the root password).
-4. Ten-minute calibration: the hand shows each grip, you hold it for 3 seconds, twice.
+4. The hand on its own, before any sensor: `handtest cycle` shows every grip in turn. Then
+   for each finger, `handtest sweep <servo>` steps it from 1000 to 2000 us; note where it is
+   straight and where fully curled, copy `config/grips.conf` to the Pi, adjust the rows, and
+   check each with `handtest -G /data/unspilt/config/grips.conf grip power` (and so on).
+   handd reads the same file. Servos: 0 thumb, 1 index, 2 middle, 3 ring, 4 little,
+   5 thumb rotation.
+5. The sensors, before the hand moves on them: `emgd -a -c 8 -r 1000 &` and
+   `emgctl info` (frames counting up); the web view's forearm ring shows each sensor's level,
+   which helps place them.
+6. Ten-minute calibration: the hand shows each grip, you hold it for 3 seconds, twice.

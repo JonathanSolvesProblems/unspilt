@@ -4,7 +4,7 @@
 <SLM:system>
   <SLM:component name="unspilt_hand">
     <SLM:command>/data/unspilt/bin/handd</SLM:command>
-    <SLM:args>-o pca9685 -b 1 -a 0x40 -D 25 -W 150 -K 400 -L /data/unspilt/logs/live.csv</SLM:args>
+    <SLM:args>-o pca9685 -b 1 -a 0x40 -D 25 -W 150 -K 400 -L /data/unspilt/logs/live.csv -G /data/unspilt/config/grips.conf</SLM:args>
     <SLM:priority>60f</SLM:priority>
     <SLM:repair>restart</SLM:repair>
     <SLM:stderr iomode="a">/data/unspilt/logs/handd.err</SLM:stderr>

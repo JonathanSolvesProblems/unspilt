@@ -95,7 +95,10 @@ scripts/qemu_secpol.sh enforce   # --secpol=secure with the recording minus the 
 
 See [HARDWARE.md](HARDWARE.md). Uses QNX's Pi 4 quick start image
 (`com.qnx.qnx800.quickstart.rpi4`), which already starts the SPI and I2C drivers the code
-opens. `scripts/deploy_pi.sh <pi-ip>` builds and installs. Not yet run on the Pi.
+opens. `scripts/deploy_pi.sh <pi-ip>` builds and installs. `handtest` moves the servos
+with handd stopped (a grip, one servo, a sweep), and the hand's pulse widths live in
+[config/grips.conf](config/grips.conf), which handd reads, so tuning a new hand needs no
+rebuild. Not yet run on the Pi.
 
 ## How it is built
 

@@ -8,7 +8,7 @@ mkdir -p $BASE/logs $BASE/calib
 if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
   if [ ! -e /dev/emg ]; then
     # emgd and handd are needed for calibration; start them without a decoder
-    $BASE/bin/handd -o pca9685 -L $BASE/logs/calib-hand.csv &
+    $BASE/bin/handd -o pca9685 -L $BASE/logs/calib-hand.csv -G $BASE/config/grips.conf &
     $BASE/bin/emgd -a -c 8 -r 1000 &
     sleep 1
   fi

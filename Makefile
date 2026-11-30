@@ -18,7 +18,11 @@ QNX_OUT  := build/qnx-$(ARCH)
 
 all: host
 
-host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller $(HOST_OUT)/test_faults $(HOST_OUT)/train_model
+host: $(HOST_OUT)/offline_replay $(HOST_OUT)/test_controller $(HOST_OUT)/test_faults $(HOST_OUT)/train_model $(HOST_OUT)/test_grips
+
+$(HOST_OUT)/test_grips: tests/test_grips.c src/handd/hand_output.c src/handd/hand_output.h src/common/grip_controller.c
+	@mkdir -p $(HOST_OUT)
+	$(CC) $(CFLAGS) $(INC) -Isrc/handd -o $@ tests/test_grips.c src/handd/hand_output.c src/common/grip_controller.c
 
 $(HOST_OUT)/train_model: src/tools/train_model.c src/common/lda_train.c $(COMMON) src/common/*.h
 	@mkdir -p $(HOST_OUT)
@@ -39,6 +43,7 @@ $(HOST_OUT)/test_controller: tests/test_controller.c src/common/grip_controller.
 test: host
 	$(HOST_OUT)/test_controller
 	$(HOST_OUT)/test_faults
+	$(HOST_OUT)/test_grips
 	./scripts/check_equivalence.sh $(HOST_OUT)/offline_replay
 	./scripts/check_trainer.sh $(HOST_OUT)
 
@@ -46,7 +51,11 @@ test: host
 QCC_V_x86_64   := gcc_ntox86_64
 QCC_V_aarch64le := gcc_ntoaarch64le
 QCC            := qcc -V$(QCC_V_$(ARCH))
-QNX_BINS       := emgd decoder handd offline_replay emgctl train_model calibrate unspilt-web secprobe
+QNX_BINS       := emgd decoder handd offline_replay emgctl train_model calibrate unspilt-web secprobe handtest
+
+$(QNX_OUT)/handtest: src/tools/handtest.c src/handd/hand_output.c src/handd/hand_output.h src/common/grip_controller.c src/common/*.h
+	@mkdir -p $(QNX_OUT)
+	$(QCC) $(CFLAGS) $(INC) -Isrc/handd -o $@ src/tools/handtest.c src/handd/hand_output.c src/common/grip_controller.c
 
 $(QNX_OUT)/secprobe: src/tools/secprobe.c
 	@mkdir -p $(QNX_OUT)

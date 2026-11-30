@@ -153,6 +153,96 @@ int hand_out_set_grip(hand_out_t *h, int grip)
     return i2c_write(h, buf, (int)sizeof buf);
 }
 
+int hand_out_set_servo(hand_out_t *h, int servo, int us)
+{
+    if (servo < 0 || servo >= HAND_SERVOS || us < HAND_US_MIN || us > HAND_US_MAX) {
+        return -1;
+    }
+    h->writes++;
+    h->grip = -1;   /* no longer a known grip */
+    if (h->kind == 0) {
+        return 0;
+    }
+    const unsigned off = us_to_ticks(us);
+    const uint8_t buf[5] = { (uint8_t)(PCA_LED0 + 4 * servo), 0, 0, (uint8_t)(off & 0xFF),
+                             (uint8_t)((off >> 8) & 0x0F) };
+    return i2c_write(h, buf, (int)sizeof buf);
+}
+
+int hand_grips_load(const char *path, char *err, int errlen)
+{
+    FILE *f = fopen(path, "r");
+    if (!f) {
+        snprintf(err, (size_t)errlen, "cannot open %s: %s", path, strerror(errno));
+        return -1;
+    }
+    int table[GRIP_COUNT][HAND_SERVOS];
+    memcpy(table, hand_grip_us, sizeof table);
+    char line[256];
+    int n = 0, lineno = 0;
+    while (fgets(line, sizeof line, f)) {
+        lineno++;
+        char *hash = strchr(line, '#');
+        if (hash) {
+            *hash = 0;
+        }
+        char name[32];
+        int v[HAND_SERVOS], extra;
+        int got = sscanf(line, "%31s %d %d %d %d %d %d %d", name, &v[0], &v[1], &v[2], &v[3], &v[4],
+                         &v[5], &extra);
+        if (got <= 0) {
+            continue;   /* blank or comment */
+        }
+        if (got != 1 + HAND_SERVOS) {
+            snprintf(err, (size_t)errlen, "%s:%d: want a grip name and %d pulse widths", path, lineno,
+                     HAND_SERVOS);
+            fclose(f);
+            return -1;
+        }
+        int g = -1;
+        for (int k = GRIP_OPEN; k < GRIP_COUNT; k++) {
+            if (!strcmp(name, unspilt_grip_names[k])) {
+                g = k;
+            }
+        }
+        if (g < 0) {
+            snprintf(err, (size_t)errlen, "%s:%d: no grip called '%s'", path, lineno, name);
+            fclose(f);
+            return -1;
+        }
+        for (int s = 0; s < HAND_SERVOS; s++) {
+            if (v[s] < HAND_US_MIN || v[s] > HAND_US_MAX) {
+                snprintf(err, (size_t)errlen, "%s:%d: %d us is outside %d to %d", path, lineno, v[s],
+                         HAND_US_MIN, HAND_US_MAX);
+                fclose(f);
+                return -1;
+            }
+            table[g][s] = v[s];
+            if (g == GRIP_OPEN) {
+                table[GRIP_REST][s] = v[s];
+            }
+        }
+        n++;
+    }
+    fclose(f);
+    memcpy(hand_grip_us, table, sizeof table);
+    return n;
+}
+
+void hand_grips_print(FILE *f)
+{
+    fprintf(f, "# Pulse widths in microseconds (%d to %d) for each grip, one servo per column:\n",
+            HAND_US_MIN, HAND_US_MAX);
+    fprintf(f, "# grip     thumb index middle ring little thumbrot\n");
+    for (int g = GRIP_OPEN; g < GRIP_COUNT; g++) {
+        fprintf(f, "%-8s", unspilt_grip_names[g]);
+        for (int s = 0; s < HAND_SERVOS; s++) {
+            fprintf(f, " %5d", hand_grip_us[g][s]);
+        }
+        fputc('\n', f);
+    }
+}
+
 int hand_out_read_grip(hand_out_t *h)
 {
     if (h->kind == 0) {
