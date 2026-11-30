@@ -173,7 +173,11 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "results" / "validation_db3.json"))
     a = ap.parse_args()
     lo, hi = (int(x) for x in a.subjects.split("-")) if "-" in a.subjects else (int(a.subjects),) * 2
-    out = {"config": vars(a), "subjects": []}
+    # paths relative to the repository: absolute ones carry the builder's folders
+    def rel(p: str) -> str:
+        q = Path(p).resolve()
+        return q.relative_to(ROOT).as_posix() if q.is_relative_to(ROOT) else q.name
+    out = {"config": {**vars(a), "data": rel(a.data), "out": rel(a.out)}, "subjects": []}
     for s in range(lo, hi + 1):
         ctrl_kw = dict(k_close=a.k_close, k_open=a.k_open, theta_close=a.theta_close, theta_open=a.theta_open)
         r = run_subject(Path(a.data) / f"s{s}_0.zip", s, a.win_ms, a.step_ms, ctrl_kw, a.rest_cap, a.ar)

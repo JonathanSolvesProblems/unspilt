@@ -117,7 +117,10 @@ def main() -> None:
     lo, hi = (int(x) for x in a.subjects.split("-")) if "-" in a.subjects else (int(a.subjects),) * 2
     for d in ("models", "streams", "results/reference"):
         (ROOT / d).mkdir(parents=True, exist_ok=True)
-    summary = {"config": {**vars(a), "controller": CTRL}, "subjects": {}}
+    # the data path relative to the repository: an absolute one carries the builder's folders
+    data = Path(a.data).resolve()
+    data_rel = data.relative_to(ROOT).as_posix() if data.is_relative_to(ROOT) else data.name
+    summary = {"config": {**vars(a), "data": data_rel, "controller": CTRL}, "subjects": {}}
     for s in range(lo, hi + 1):
         model, st, train_st = build(s, Path(a.data), a.win_ms, a.step_ms)
         model.save(ROOT / "models" / f"s{s}.ulda")

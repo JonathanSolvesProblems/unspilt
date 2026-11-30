@@ -1,6 +1,6 @@
 {
  "config": {
-  "data": "C:\\Users\\Jon_A\\OneDrive\\Desktop\\Projects\\Time5\\QNX\\data\\ninapro_db3",
+  "data": "data/ninapro_db3",
   "subjects": "1-11",
   "win_ms": 150,
   "step_ms": 50,
