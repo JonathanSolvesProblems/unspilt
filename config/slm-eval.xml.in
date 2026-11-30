@@ -1,9 +1,12 @@
 <!-- SLM configuration for one evaluation run (filled in by target/run_eval.sh).
      handd owns the hand at the highest priority; emgd feeds samples; the decoder runs
-     lowest and is restarted by SLM whenever it dies (or when handd kills it for hanging). -->
+     lowest and is restarted by SLM whenever it dies (or when handd kills it for hanging).
+     With UNSPILT_TYPES=1, each component starts in its security policy type
+     (config/unspilt.secpol); otherwise the @TYPE_*@ lines are left empty. -->
 <SLM:system>
   <SLM:component name="unspilt_hand">
     <SLM:command>@BASE@/bin/handd</SLM:command>
+    @TYPE_HAND@
     <SLM:args>-o @OUTPUT@ -D @DEADLINE@ -W @WATCHDOG@ -K @KILL@ -L @LOG@</SLM:args>
     <SLM:priority>60f</SLM:priority>
     <SLM:stderr iomode="a">@BASE@/logs/handd.err</SLM:stderr>
@@ -11,6 +14,7 @@
   </SLM:component>
   <SLM:component name="unspilt_emg">
     <SLM:command>@BASE@/bin/emgd</SLM:command>
+    @TYPE_EMG@
     <SLM:args>@EMGARGS@</SLM:args>
     <SLM:priority>50f</SLM:priority>
     <SLM:stderr iomode="a">@BASE@/logs/emgd.err</SLM:stderr>
@@ -18,6 +22,7 @@
   </SLM:component>
   <SLM:component name="unspilt_decoder">
     <SLM:command>@BASE@/bin/decoder</SLM:command>
+    @TYPE_DECODER@
     <SLM:args>-m @MODEL@ @FAULTARGS@</SLM:args>
     <SLM:priority>20r</SLM:priority>
     <SLM:depend>unspilt_emg</SLM:depend>

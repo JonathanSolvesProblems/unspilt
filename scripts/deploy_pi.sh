@@ -19,13 +19,13 @@ t=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
 stage=/data/home/$user/unspilt-stage
 ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web"
 scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* "$user@$pi:$stage/bin/"
-scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/unspilt.secpol "$user@$pi:$stage/config/"
-scp -q "${t[@]}" "$root"/target/start_live.sh "$user@$pi:$stage/"
+scp -q "${t[@]}" "$root"/config/slm-live.xml "$user@$pi:$stage/config/"
+scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/secpol_check.sh "$user@$pi:$stage/"
 scp -q -r "${t[@]}" "$root"/web/* "$user@$pi:$stage/web/"
 # One root step: install, then check the two buses the drivers use are there.
 ssh -t "${t[@]}" "$user@$pi" "su root -c 'mkdir -p /data/unspilt/logs /data/unspilt/calib && \
-  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh /data/unspilt/ && \
-  chmod +x /data/unspilt/start_live.sh /data/unspilt/bin/* && \
+  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh $stage/secpol_check.sh /data/unspilt/ && \
+  chmod +x /data/unspilt/*.sh /data/unspilt/bin/* && \
   ls -l /dev/io-spi/spi0/dev0 /dev/i2c1'"
 echo "Installed in /data/unspilt. Start it with:"
 echo "  ssh -t $user@$pi \"su root -c /data/unspilt/start_live.sh\""

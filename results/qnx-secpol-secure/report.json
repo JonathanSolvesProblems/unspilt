@@ -1,0 +1,128 @@
+{
+ "clean": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 4,
+    "median_latency_ms": 410.0,
+    "decisions": 1136,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  }
+ },
+ "faults": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 4,
+    "median_latency_ms": 410.0,
+    "decisions": 1121,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 13,
+    "2": 1,
+    "3": 3
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61549,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62999,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81370,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 4,
+     "fault_at": 82699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 98546,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 159
+    },
+    {
+     "attempt": 5,
+     "fault_at": 100699,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 113874,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 132
+    }
+   ]
+  }
+ },
+ "nowatchdog": {},
+ "raw": {},
+ "clean_totals": {
+  "attempts": 6,
+  "reached_first_try": 6,
+  "held_through_rest": 4,
+  "let_go_during_attempt": 1,
+  "moved_on_its_own_in_rest": 1,
+  "decisions": 1136,
+  "late_or_missing": 0,
+  "subjects": 1,
+  "decoder_kills": 0,
+  "identical_to_reference": 1
+ },
+ "faults_totals": {
+  "attempts": 6,
+  "reached_first_try": 6,
+  "held_through_rest": 4,
+  "let_go_during_attempt": 1,
+  "moved_on_its_own_in_rest": 1,
+  "decisions": 1121,
+  "late_or_missing": 40,
+  "subjects": 1,
+  "decoder_kills": 1
+ },
+ "faults_summary": {
+  "crash": {
+   "planted": 1,
+   "held": 1
+  },
+  "hang": {
+   "planted": 1,
+   "held": 1
+  },
+  "garbage": {
+   "planted": 1,
+   "held": 1
+  },
+  "late": {
+   "planted": 1,
+   "held": 1
+  }
+ }
+}

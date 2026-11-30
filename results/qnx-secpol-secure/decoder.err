@@ -1,0 +1,6 @@
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: hang at sample 62999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults

@@ -27,7 +27,18 @@ case $MODE in
   *) echo "unknown mode $MODE"; exit 2 ;;
 esac
 
+# Security policy types for each component, only on an image that runs a policy.
+if [ "${UNSPILT_TYPES:-0}" = 1 ]; then
+  T_HAND="<SLM:type>handd_t</SLM:type>"; T_EMG="<SLM:type>emgd_t</SLM:type>"
+  T_DEC="<SLM:type>decoder_t</SLM:type>"
+else
+  T_HAND=""; T_EMG=""; T_DEC=""
+fi
+
 sed -e "s|@BASE@|$BASE|g" \
+    -e "s|@TYPE_HAND@|$T_HAND|" \
+    -e "s|@TYPE_EMG@|$T_EMG|" \
+    -e "s|@TYPE_DECODER@|$T_DEC|" \
     -e "s|@OUTPUT@|${UNSPILT_OUTPUT:-sim}|" \
     -e "s|@DEADLINE@|${UNSPILT_DEADLINE_MS:-25}|" \
     -e "s|@WATCHDOG@|150|" \

@@ -69,6 +69,13 @@ default image has none) to `/data/unspilt` on the VM, replays each amputee in re
 under a private SLM instance, fetches the logs to `results/qnx/` and runs
 `host/score_qnx.py`. Each subject takes one to two minutes per mode.
 
+The security policy check uses a second image in `~/unspilt-image-sp`:
+
+```bash
+scripts/qemu_secpol.sh record    # --secpol=develop: replay typed, record the policy
+scripts/qemu_secpol.sh enforce   # --secpol=secure with the recording minus the decoder's bus grant
+```
+
 ### 3. Raspberry Pi 4 with sensors and a hand
 
 See [HARDWARE.md](HARDWARE.md). Uses QNX's Pi 4 quick start image
@@ -94,7 +101,7 @@ opens. `scripts/deploy_pi.sh <pi-ip>` builds and installs. Not yet run on the Pi
 | Pulses and kernel timers | 1 ms acquisition tick in emgd; 50 ms watchdog pulse in handd (`timer_create` with `SIGEV_PULSE`) |
 | Real-time scheduling | handd SCHED_FIFO 60, emgd 50, decoder 20; status and logger threads at 10 and 5; mutex priority inheritance on the status lock |
 | Microkernel isolation and SLM | decoder in its own process, restarted by SLM ([config/slm-eval.xml.in](config/slm-eval.xml.in)); handd kills a hung decoder |
-| Security policy | [config/unspilt.secpol](config/unspilt.secpol): the decoder has no path to the I2C bus |
+| Security policy | [config/secpol/](config/secpol/): recorded by `secpolgenerate`, enforced with `--secpol=secure`; each component starts in its own type from SLM; the decoder's type is refused the I2C bus ([target/secpol_check.sh](target/secpol_check.sh)) |
 | Hardware drivers | MCP3208 ADC over io-spi ([src/emgd/source_mcp3208.c](src/emgd/source_mcp3208.c)); PCA9685 over the I2C resource manager ([src/handd/hand_output.c](src/handd/hand_output.c)) |
 
 ## Results so far
@@ -152,6 +159,14 @@ with the hand acting on every decoder output as it arrives (no deadline, no grip
 With the watchdog off, the first hang never ends: the hand keeps its grip, but the decoder
 never decides again, so the hand stays in that grip for the rest of the recording. Acting
 on every output, the grip held through 5 of the 79 faults.
+
+**Under an enforced security policy** (a second QEMU image, `--secpol=secure`): the policy
+is the one QNX's `secpolgenerate` recorded while Unspilt ran, minus one grant, the
+decoder's connection to the I2C bus ([config/secpol/](config/secpol/)). The hand
+controller's type opens the bus; the decoder's type is refused with EPERM; amputee 1's
+replay is still identical to the reference, with all four planted faults held
+([results/qnx-secpol-secure/](results/qnx-secpol-secure/)). QEMU has no I2C hardware, so a
+stand-in driver serves `/dev/i2c1`.
 
 Decision timings come from my software in an emulator on a laptop, and say nothing about
 QNX's own performance. Not yet run on the Pi.

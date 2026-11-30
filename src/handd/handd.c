@@ -31,7 +31,7 @@
 #define PULSE_WATCHDOG (_PULSE_CODE_MINAVAIL + 1)
 
 hand_status_t   g_status;
-pthread_mutex_t g_status_lock = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t g_status_lock;   /* priority inheritance: set up first thing in main() */
 hand_log_t      g_log[LOG_RING];
 _Atomic uint32_t g_log_head, g_log_tail;
 
@@ -63,6 +63,17 @@ typedef union {
 
 int main(int argc, char **argv)
 {
+    /* The status lock is shared by the control loop (priority 60) and the /dev/hand and
+     * logger threads (10 and 5). With priority inheritance, a low thread holding it runs at
+     * 60 until it lets go, so the control loop never waits behind work in between. It is
+     * QNX's default for mutexes; stated here so the code says what the design relies on. */
+    {
+        pthread_mutexattr_t ma;
+        pthread_mutexattr_init(&ma);
+        pthread_mutexattr_setprotocol(&ma, PTHREAD_PRIO_INHERIT);
+        pthread_mutex_init(&g_status_lock, &ma);
+        pthread_mutexattr_destroy(&ma);
+    }
     const char *kind = "sim", *log_path = "/data/unspilt/hand.csv";
     int bus = 1, addr = 0x40, prio = 60, raw = 0;
     long deadline_ms = 25, watchdog_ms = 150, kill_ms = 400;

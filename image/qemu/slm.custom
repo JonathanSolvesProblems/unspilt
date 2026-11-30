@@ -1,0 +1,47 @@
+/* Unspilt, started by the system's own SLM at boot (mkqnximage --slm=yes): the hand
+   controller first, then the EMG resource manager replaying amputee 1 on a loop, the
+   decoder (restarted whenever it dies), and the web view on port 8080. Each runs in its
+   security policy type when the image has a policy (SLMTYPE_P is empty otherwise). */
+  <SLM:component name="unspilt_hand">
+    <SLM:depend state="stateless">root-fs</SLM:depend>
+    <SLM:command>/system/unspilt/bin/handd</SLM:command>
+    <SLM:args>-o sim -D 25 -W 150 -K 400 -L /data/unspilt/logs/hand.csv</SLM:args>
+    <SLM:priority>60f</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/handd.err</SLM:stderr>
+    <SLM:waitfor wait="pathname">/dev/hand</SLM:waitfor>
+    SLMTYPE_P(handd_t)
+  </SLM:component>
+
+  <SLM:component name="unspilt_emg">
+    <SLM:depend state="stateless">root-fs</SLM:depend>
+    <SLM:command>/system/unspilt/bin/emgd</SLM:command>
+    <SLM:args>-s /system/unspilt/streams/s1.unsp -l</SLM:args>
+    <SLM:priority>50f</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/emgd.err</SLM:stderr>
+    <SLM:waitfor wait="pathname">/dev/emg</SLM:waitfor>
+    SLMTYPE_P(emgd_t)
+  </SLM:component>
+
+  <SLM:component name="unspilt_decoder">
+    <SLM:depend>unspilt_emg</SLM:depend>
+    <SLM:depend>unspilt_hand</SLM:depend>
+    <SLM:command>/system/unspilt/bin/decoder</SLM:command>
+    <SLM:args>-m /system/unspilt/models/s1.ulda</SLM:args>
+    <SLM:priority>20r</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/decoder.err</SLM:stderr>
+    SLMTYPE_P(decoder_t)
+  </SLM:component>
+
+  <SLM:component name="unspilt_web">
+    <SLM:depend>unspilt_hand</SLM:depend>
+    <SLM:depend>network-init</SLM:depend>
+    <SLM:command>/system/unspilt/bin/unspilt-web</SLM:command>
+    <SLM:args>-p 8080 -r /system/unspilt/web</SLM:args>
+    <SLM:priority>10r</SLM:priority>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stderr iomode="a">/data/unspilt/logs/web.err</SLM:stderr>
+    SLMTYPE_P(unspilt_web_t)
+  </SLM:component>
