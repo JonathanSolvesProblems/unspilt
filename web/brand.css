@@ -40,7 +40,7 @@
 :root {
   color-scheme: light;
   --paper: #8e988e;        /* sage ground of the paintings */
-  --paper-lift: #a7b0a6;   /* the table band: one clear step lighter */
+  --paper-lift: #b3bbb2;   /* the table band: a clear step lighter */
   --chalk: #f1eee6;        /* the mug, the pad foam */
   --ink: #221d19;          /* iron in shadow */
   --ink-2: #332c27;        /* secondary text, still 4.5:1 on paper */

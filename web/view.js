@@ -221,7 +221,7 @@
     const eff = state.data.rows.map((r) => r[7].reduce((a, b) => a + b, 0) / r[7].length).sort((a, b) => a - b);
     state.effortNorm = Math.max(1, eff[Math.floor(eff.length * 0.95)]);
     buildRing(state.data.channels);
-    $("source").textContent = state.data.source || state.data.label || "Replay";
+    $("recording-note").textContent = `Playing: ${state.data.source || state.data.label}.`;
     $("scrub").max = String(state.data.rows.length - 1);
     stepTo(0);
   }
@@ -244,8 +244,15 @@
     paintRow(rows[i]);
   }
   function paintRow(row) {
-    const asked = GRIPS[row[6]];
-    $("asked").textContent = row[6] === 255 ? "" : asked === "rest" ? "Asked to relax." : `Asked for ${asked}.`;
+    const asked = row[6] === 255 ? null : GRIPS[row[6]];
+    const hand = GRIPS[row[2]] === "rest" ? "open" : GRIPS[row[2]];
+    let line = "";
+    if (asked === "rest") line = hand === "open" ? "Asked to relax." : `Asked to relax. The ${hand} grip stays.`;
+    else if (asked === hand) line = `Asked for ${asked}, and in it.`;
+    else if (asked === "open") line = `Asked for open. Still in ${hand}.`;
+    else if (asked) line = hand === "open" ? `Asked for ${asked}. Not closed yet.` : `Asked for ${asked}. Still in ${hand}.`;
+    $("asked").textContent = line;
+    $("asked").classList.toggle("off-target", !!asked && asked !== "rest" && asked !== hand);
     drawStrip(row[0]);
     drawTrace(row[0]);
     say(row[0]);
@@ -278,7 +285,7 @@
   /* ---------------- live ---------------- */
   function goLive() {
     state.live = true;
-    $("source").textContent = "Live from the hand, Raspberry Pi 4 on QNX 8.0";
+    $("recording-note").textContent = "Live from the hand: Raspberry Pi 4 on QNX 8.0.";
     ["play", "speed", "scrub"].forEach((id) => ($(id).hidden = true));
     $("recording").closest(".pick").hidden = true;
     let lastEnd = null;

@@ -30,6 +30,16 @@ scripts/fetch_ninapro.sh                 # Ninapro DB3, 11 subjects, about 3.9 G
 make test                                # C rule tests, fault-plan tests, C == Python on every decision
 ```
 
+### See it without anything installed
+
+The view plays recorded runs in a browser. Locally:
+
+```bash
+python3 -m http.server 8765 --directory web    # then open http://localhost:8765/
+```
+
+On the Pi, `unspilt-web` serves the same page and it follows the live hand.
+
 ### 2. QNX in QEMU
 
 Status: written, not yet run (the QNX SDP is being installed). This section will carry
