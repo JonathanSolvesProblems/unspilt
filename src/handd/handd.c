@@ -59,7 +59,7 @@ typedef union {
     struct _io_connect connect;
     unspilt_decision_t decision;
     unspilt_show_t     show;
-} msg_t;
+} hand_msg_t;   /* not msg_t: the QNX headers already define that name */
 
 int main(int argc, char **argv)
 {
@@ -101,6 +101,7 @@ int main(int argc, char **argv)
 
     g_status.start_ns = now_ns();
     g_status.last_rx_ns = g_status.start_ns;
+    g_status.last_alive_ns = g_status.start_ns;
     g_status.grip = ctrl.grip;
     g_status.last_cls = -1;
     g_status.decoder_pid = -1;
@@ -140,7 +141,7 @@ int main(int argc, char **argv)
     uint32_t last_end = 0;
     int have_end = 0, kill_sent = 0, calibrating = 0;
     for (;;) {
-        msg_t msg;
+        hand_msg_t msg;
         struct _msg_info info;
         int rcvid = MsgReceive(att->chid, &msg, sizeof msg, &info);
         if (rcvid == -1) {
@@ -152,7 +153,8 @@ int main(int argc, char **argv)
                 ConnectDetach(msg.pulse.scoid);
             } else if (msg.pulse.code == PULSE_WATCHDOG) {
                 pthread_mutex_lock(&g_status_lock);
-                const uint64_t silent = t - g_status.last_rx_ns;
+                const uint64_t silent = t - g_status.last_rx_ns;      /* no decisions */
+                const uint64_t unresponsive = t - g_status.last_alive_ns;   /* no messages at all */
                 int pid = g_status.decoder_pid;
                 if (silent > watchdog_ns && !g_status.holding_alone) {
                     g_status.holding_alone = 1;
@@ -161,15 +163,18 @@ int main(int argc, char **argv)
                     log_push(&row);
                 }
                 pthread_mutex_unlock(&g_status_lock);
-                if (silent > kill_ns && pid > 0 && !kill_sent) {
-                    /* Hung decoder: it will never exit by itself. Kill it; SLM restarts it. */
-                    kill(pid, SIGKILL);
+                if (unresponsive > kill_ns && pid > 0 && !kill_sent) {
+                    /* Hung decoder: no decisions and no alive messages. It will never exit
+                     * by itself, so kill it and let SLM restart it. A decoder that is only
+                     * starved of samples keeps saying so and is left alone. */
                     kill_sent = 1;
-                    pthread_mutex_lock(&g_status_lock);
-                    g_status.decoder_kills++;
-                    pthread_mutex_unlock(&g_status_lock);
-                    hand_log_t row = { .cls = -1, .grip = ctrl.grip, .rx_ns = t, .kind = 2 };
-                    log_push(&row);
+                    if (kill(pid, SIGKILL) == 0) {   /* not if it already crashed */
+                        pthread_mutex_lock(&g_status_lock);
+                        g_status.decoder_kills++;
+                        pthread_mutex_unlock(&g_status_lock);
+                        hand_log_t row = { .cls = -1, .grip = ctrl.grip, .rx_ns = t, .kind = 2 };
+                        log_push(&row);
+                    }
                 }
             }
             continue;
@@ -187,6 +192,7 @@ int main(int argc, char **argv)
             g_status.decoder_pid = info.pid;
             g_status.decoder_hellos++;
             g_status.last_rx_ns = t;
+            g_status.last_alive_ns = t;
             pthread_mutex_unlock(&g_status_lock);
             kill_sent = 0;
             have_end = 0;   /* a restarted decoder starts a new sequence */
@@ -195,7 +201,22 @@ int main(int argc, char **argv)
             MsgReply(rcvid, EOK, NULL, 0);
             continue;
         }
-        if (msg.type == UNSPILT_MSG_SHOW && info.msglen >= sizeof(unspilt_show_t)) {
+        if (msg.type == UNSPILT_MSG_ALIVE) {
+            /* The decoder runs but has no samples. Only the registered decoder counts. */
+            pthread_mutex_lock(&g_status_lock);
+            const int from_decoder = info.pid == g_status.decoder_pid;
+            if (from_decoder) {
+                g_status.last_alive_ns = t;
+            }
+            pthread_mutex_unlock(&g_status_lock);
+            if (from_decoder) {
+                MsgReply(rcvid, EOK, NULL, 0);
+            } else {
+                MsgError(rcvid, EPERM);
+            }
+            continue;
+        }
+        if (msg.type == UNSPILT_MSG_SHOW && info.msglen >= (ssize_t)sizeof(unspilt_show_t)) {
             pthread_mutex_lock(&g_status_lock);
             const int from_decoder = info.pid == g_status.decoder_pid;
             pthread_mutex_unlock(&g_status_lock);
@@ -215,12 +236,15 @@ int main(int argc, char **argv)
             MsgReply(rcvid, EOK, NULL, 0);
             continue;
         }
-        if (msg.type != UNSPILT_MSG_DECISION || info.msglen < sizeof(unspilt_decision_t)) {
+        if (msg.type != UNSPILT_MSG_DECISION || info.msglen < (ssize_t)sizeof(unspilt_decision_t)) {
             MsgError(rcvid, EBADMSG);
             continue;
         }
         if (calibrating) {
             /* The hand is showing calibration prompts: decisions do not move it. */
+            pthread_mutex_lock(&g_status_lock);
+            g_status.last_alive_ns = t;
+            pthread_mutex_unlock(&g_status_lock);
             unspilt_decision_reply_t r = { .grip = ctrl.grip, .changed = 0, .on_time = 0 };
             MsgReply(rcvid, EOK, &r, sizeof r);
             continue;
@@ -269,6 +293,7 @@ int main(int argc, char **argv)
         g_status.late += !on_time;
         g_status.moves += changed;
         g_status.last_rx_ns = t;
+        g_status.last_alive_ns = t;
         g_status.holding_alone = 0;
         if (on_time && d->cls >= 0 && d->cls < GRIP_COUNT) {
             /* about 10 s time constant at 20 decisions per second */

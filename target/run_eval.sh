@@ -39,7 +39,9 @@ sed -e "s|@BASE@|$BASE|g" \
     $BASE/config/slm-eval.xml.in > /tmp/slm-unspilt-$S.xml
 
 # A private SLM instance (its own /dev path), allowed to restart the decoder often.
-slm -n /dev/slm-unspilt -R 120/min /tmp/slm-unspilt-$S.xml &
+# The mkqnximage QEMU image has no slm; qemu_eval.sh copies the SDP's into $BASE/bin.
+SLM=$(command -v slm || echo $BASE/bin/slm)
+$SLM -n /dev/slm-unspilt -R 120/min /tmp/slm-unspilt-$S.xml &
 SLM_PID=$!
 trap 'kill $SLM_PID 2>/dev/null' EXIT
 

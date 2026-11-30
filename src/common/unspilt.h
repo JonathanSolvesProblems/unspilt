@@ -46,6 +46,11 @@ typedef struct {
 /* calibrate -> handd: show a grip on the hand (grip -1 ends calibration). handd refuses
  * it from the decoder's process, and ignores decoder decisions while calibrating. */
 #define UNSPILT_MSG_SHOW      0x5503
+/* decoder -> handd, a bare uint16_t: "running, but no samples to decide on". Sent when the
+ * decoder has sent nothing for UNSPILT_ALIVE_MS (sensor stream paused, finished or
+ * stalled). handd still holds on its own, but kills only a decoder that stops answering. */
+#define UNSPILT_MSG_ALIVE     0x5504
+#define UNSPILT_ALIVE_MS      50
 
 typedef struct {
     uint16_t type;           /* UNSPILT_MSG_SHOW */

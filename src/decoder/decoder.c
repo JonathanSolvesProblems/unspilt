@@ -5,7 +5,9 @@
  * the stream, so a restarted decoder lands back on the same grid) computes the features,
  * runs the LDA, and MsgSend()s the decision to handd over the channel handd registered
  * with name_attach(). It never touches the hand directly, and the security policy gives
- * it no way to.
+ * it no way to. When it has sent nothing for UNSPILT_ALIVE_MS (no samples: the stream is
+ * paused, finished or stalled) it tells handd it is alive, so handd can tell a starved
+ * decoder from a hung one.
  *
  * Faults, for the pre-registered fault runs. --faults plan.txt lists one fault per line,
  * keyed to the stream position where it fires (so a restarted decoder neither repeats
@@ -134,10 +136,24 @@ int main(int argc, char **argv)
     uint64_t contiguous = 0, last_index = UINT64_MAX;
     uint8_t pending_event = 0;
     const double vpl = info.volts_per_lsb;
+    const uint64_t alive_ns = UNSPILT_ALIVE_MS * 1000000ull;
+    uint64_t last_sent_ns = now_ns();
 
     for (;;) {
+        if (now_ns() - last_sent_ns >= alive_ns) {
+            uint16_t alive = UNSPILT_MSG_ALIVE;
+            if (MsgSend(coid, &alive, sizeof alive, NULL, 0) == -1) {
+                fprintf(stderr, "decoder: handd went away (%s); reconnecting\n", strerror(errno));
+                name_close(coid);
+                coid = connect_hand();
+                if (coid == -1) {
+                    return 1;
+                }
+            }
+            last_sent_ns = now_ns();
+        }
         struct pollfd p = { .fd = fd, .events = POLLIN };
-        if (poll(&p, 1, 500) < 0 && errno != EINTR) {
+        if (poll(&p, 1, UNSPILT_ALIVE_MS) < 0 && errno != EINTR) {
             perror("poll");
             return 1;
         }
@@ -205,6 +221,7 @@ int main(int argc, char **argv)
                         return 1;
                     }
                 }
+                last_sent_ns = now_ns();
             }
         }
     }

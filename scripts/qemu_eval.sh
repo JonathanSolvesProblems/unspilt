@@ -23,6 +23,8 @@ scp_t=(scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null)
 
 "${ssh_t[@]}" "mkdir -p /data/unspilt/bin /data/unspilt/models /data/unspilt/streams /data/unspilt/faults /data/unspilt/config /data/unspilt/logs"
 "${scp_t[@]}" "$root"/build/qnx-x86_64/* root@"$ip":/data/unspilt/bin/
+# The default mkqnximage image has no slm; the SDP's runs there with the image's libraries.
+"${scp_t[@]}" "$QNX_TARGET/x86_64/usr/sbin/slm" root@"$ip":/data/unspilt/bin/
 "${scp_t[@]}" "$root"/target/run_eval.sh root@"$ip":/data/unspilt/
 "${scp_t[@]}" "$root"/config/slm-eval.xml.in root@"$ip":/data/unspilt/config/
 for s in "${subjects[@]}"; do

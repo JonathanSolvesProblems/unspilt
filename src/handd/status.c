@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <sys/iofunc.h>   /* before dispatch.h, so the resmgr callbacks take iofunc_ocb_t * */
 #include <sys/dispatch.h>
-#include <sys/iofunc.h>
 
 #include "handd.h"
 #include "unspilt.h"

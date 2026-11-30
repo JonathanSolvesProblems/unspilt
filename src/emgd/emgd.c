@@ -27,8 +27,10 @@ struct emg_attr;
 #define IOFUNC_OCB_T  struct emg_ocb
 #define IOFUNC_ATTR_T struct emg_attr
 
-#include <sys/dispatch.h>
+/* iofunc.h first: it sets RESMGR_OCB_T and RESMGR_HANDLE_T from the two types above, so
+ * the resmgr callbacks below take struct emg_ocb * directly. */
 #include <sys/iofunc.h>
+#include <sys/dispatch.h>
 #include <sys/neutrino.h>
 #include <sys/siginfo.h>
 
@@ -89,14 +91,16 @@ static void ocb_free(IOFUNC_OCB_T *ocb)
     free(ocb);
 }
 
-static iofunc_funcs_t g_ocb_funcs = { _IOFUNC_NFUNCS, ocb_calloc, ocb_free };
+static iofunc_funcs_t g_ocb_funcs = {
+    .nfuncs = _IOFUNC_NFUNCS, .ocb_calloc = ocb_calloc, .ocb_free = ocb_free,
+};
 static iofunc_mount_t g_mount = { .funcs = &g_ocb_funcs };
 
 /* ---------- I/O handlers ---------- */
 
 static int io_read(resmgr_context_t *ctp, io_read_t *msg, struct emg_ocb *ocb)
 {
-    int status = iofunc_read_verify(ctp, msg, ocb, NULL);
+    int status = iofunc_read_verify(ctp, msg, &ocb->hdr, NULL);
     if (status != EOK) {
         return status;
     }
@@ -134,12 +138,12 @@ static int io_notify(resmgr_context_t *ctp, io_notify_t *msg, struct emg_ocb *oc
 static int io_close_ocb(resmgr_context_t *ctp, void *reserved, struct emg_ocb *ocb)
 {
     iofunc_notify_remove(ctp, ocb->hdr.attr->notify);
-    return iofunc_close_ocb_default(ctp, reserved, ocb);
+    return iofunc_close_ocb_default(ctp, reserved, &ocb->hdr);
 }
 
 static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, struct emg_ocb *ocb)
 {
-    int status = iofunc_devctl_default(ctp, msg, ocb);
+    int status = iofunc_devctl_default(ctp, msg, &ocb->hdr);
     if (status != _RESMGR_DEFAULT) {
         return status;
     }

@@ -26,8 +26,9 @@ typedef struct {
     int      calibrating;     /* 1 while calibrate is showing prompts on the hand */
     double   conf_ema;        /* slow average of decision confidence (fit drift) */
     uint64_t start_ns;
-    uint64_t last_rx_ns;
-    uint64_t max_age_ns;      /* oldest decision accepted on time, since start */
+    uint64_t last_rx_ns;      /* last decision (or hello) */
+    uint64_t last_alive_ns;   /* last message of any kind from the decoder */
+    uint64_t max_age_ns;     /* oldest decision accepted on time, since start */
     const char *output;
 } hand_status_t;
 
