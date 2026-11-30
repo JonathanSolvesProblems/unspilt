@@ -52,7 +52,7 @@
     const defs = el("defs", {}, ring);
     const f = el("filter", { id: "soft", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
     el("feGaussianBlur", { stdDeviation: 7 }, f);
-    const cx = 170, cy = 125, rx = 118, ry = 86;
+    const cx = 170, cy = 125, rx = 100, ry = 100;
     el("ellipse", { cx, cy, rx, ry, class: "forearm" }, ring);
     pads = [];
     for (let i = 0; i < n; i++) {
@@ -63,11 +63,6 @@
       const warm = el("circle", { cx: (cx + rx * 0.62 * ox).toFixed(1), cy: (cy + ry * 0.62 * oy).toFixed(1),
                                    r: 0, class: "warmth", filter: "url(#soft)", opacity: 0 }, ring);
       const g = el("g", { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)})` }, ring);
-      LEADS[i % LEADS.length].forEach((c, k) => {
-        el("line", { x1: (ox * (16 + k * 5)).toFixed(1), y1: (oy * (16 + k * 5)).toFixed(1),
-                     x2: (ox * (20 + k * 5)).toFixed(1), y2: (oy * (20 + k * 5)).toFixed(1),
-                     stroke: css(c), "stroke-width": 6 }, g);
-      });
       el("circle", { r: 13, class: "pad-foam" }, g);
       el("circle", { r: 13, class: "pad-rim" }, g);
       for (let d = 0; d < 10; d++) {   // the Red Dot print
@@ -75,7 +70,7 @@
         el("circle", { cx: (9 * Math.cos(b)).toFixed(1), cy: (9 * Math.sin(b)).toFixed(1), r: 0.9, class: "pad-print" }, g);
       }
       el("circle", { r: 3.2, class: "pad-snap" }, g);
-      const num = el("text", { x: (ox * 34).toFixed(1), y: (oy * 34 + 4).toFixed(1), "text-anchor": "middle", class: "pad-num" }, g);
+      const num = el("text", { x: (ox * 28).toFixed(1), y: (oy * 28 + 5).toFixed(1), "text-anchor": "middle", class: "pad-num" }, g);
       num.textContent = String(i + 1);
       pads.push(warm);
     }
@@ -126,6 +121,10 @@
     stripHand.setAttribute("viewBox", `0 0 ${W} 44`);
     const x = (t) => W - ((now - t) / WINDOW_MS) * W;
     const h = state.history.filter((d) => now - d.t <= WINDOW_MS);
+    for (const [row, hh] of [[rowMuscle, 40], [stripDec, 44], [stripHand, 44]]) {
+      for (let k = 1; k < 6; k++) el("line", { x1: (W * k) / 6, x2: (W * k) / 6, y1: 2, y2: hh - 2, class: "grid" }, row);
+      el("line", { x1: W - 0.5, x2: W - 0.5, y1: 0, y2: hh, class: "now-edge" }, row);
+    }
     // muscles: the envelope of the arm's signal, mirrored about the row's middle
     if (h.length > 1) {
       let top = "", bot = "";
@@ -173,9 +172,10 @@
 
   /* ---------------- the narrator ---------------- */
   const painting = $("painting"), level = $("level");
-  function showGrip(g) {
+  function showGrip(g, at) {
     if (g === state.grip) return;
     state.grip = g;
+    state.gripSince = at != null ? at : null;
     $("grip-name").textContent = g;
     painting.classList.add("swap");
     painting.src = ART[g] || ART.open;
@@ -194,7 +194,12 @@
     } else if (state.backAfter != null && nowMs - state.backAt < 2500) {
       s = `Decoder back after ${nf.format(Math.round(state.backAfter))} ms. Nothing moved.`;
     } else {
-      s = held ? `Holding the ${state.grip} grip.` : "Open. Nothing held.";
+      const last = state.history[state.history.length - 1];
+      const since = state.gripSince != null ? (nowMs - state.gripSince) / 1000 : null;
+      const sure = last ? Math.round(last.conf * 100) : null;
+      const heldFor = since != null ? `Held for ${since.toFixed(1)} s.` : "Holding.";
+      s = held ? `${heldFor} The decoder is ${sure}% sure of ${GRIPS[last.cls] === "rest" ? "rest" : GRIPS[last.cls]}.`
+               : `Open for ${since != null ? since.toFixed(1) + " s" : "now"}. Nothing held.`;
     }
     $("say").textContent = s;
   }
@@ -218,7 +223,7 @@
     while (state.history.length && d.t - state.history[0].t > WINDOW_MS + 500) state.history.shift();
     state.counts.decisions += 1;
     if (!d.onTime) state.counts.late += 1;
-    showGrip(d.grip);
+    showGrip(d.grip, d.t);
   }
 
   /* ---------------- replay ---------------- */
@@ -258,7 +263,11 @@
     state.idx = i;
     state.vt = rows[i][0];
     state.quietSince = null;
-    showGrip(state.history[state.history.length - 1].grip);
+    const g = state.history[state.history.length - 1].grip;
+    let k = i;
+    while (k > 0 && (GRIPS[rows[k - 1][2]] === "rest" ? "open" : GRIPS[rows[k - 1][2]]) === g) k--;
+    state.grip = null;
+    showGrip(g, rows[k][0]);
     drawPads(rows[i][7]);
     paintRow(rows[i]);
   }
