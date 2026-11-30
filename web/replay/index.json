@@ -1,48 +1,60 @@
 {
  "recordings": [
   {
-   "file": "s3-reference",
-   "title": "Amputee 3, held-out grips"
+   "file": "s1-faults",
+   "title": "Amputee 1 on QNX, with planted decoder failures"
   },
   {
-   "file": "s1-reference",
-   "title": "Amputee 1, held-out grips"
+   "file": "s2-faults",
+   "title": "Amputee 2 on QNX, with planted decoder failures"
   },
   {
-   "file": "s2-reference",
-   "title": "Amputee 2, held-out grips"
+   "file": "s3-faults",
+   "title": "Amputee 3 on QNX, with planted decoder failures"
   },
   {
-   "file": "s4-reference",
-   "title": "Amputee 4, held-out grips"
+   "file": "s4-faults",
+   "title": "Amputee 4 on QNX, with planted decoder failures"
   },
   {
-   "file": "s5-reference",
-   "title": "Amputee 5, held-out grips"
+   "file": "s5-faults",
+   "title": "Amputee 5 on QNX, with planted decoder failures"
   },
   {
-   "file": "s6-reference",
-   "title": "Amputee 6, held-out grips"
+   "file": "s6-faults",
+   "title": "Amputee 6 on QNX, with planted decoder failures"
   },
   {
-   "file": "s7-reference",
-   "title": "Amputee 7, held-out grips"
+   "file": "s7-faults",
+   "title": "Amputee 7 on QNX, with planted decoder failures"
   },
   {
-   "file": "s8-reference",
-   "title": "Amputee 8, held-out grips"
+   "file": "s8-faults",
+   "title": "Amputee 8 on QNX, with planted decoder failures"
   },
   {
-   "file": "s9-reference",
-   "title": "Amputee 9, held-out grips"
+   "file": "s9-faults",
+   "title": "Amputee 9 on QNX, with planted decoder failures"
   },
   {
-   "file": "s10-reference",
-   "title": "Amputee 10, held-out grips"
+   "file": "s10-faults",
+   "title": "Amputee 10 on QNX, with planted decoder failures"
   },
   {
-   "file": "s11-reference",
-   "title": "Amputee 11, held-out grips"
+   "file": "s11-faults",
+   "title": "Amputee 11 on QNX, with planted decoder failures"
+  },
+  {
+   "file": "s1-clean",
+   "title": "Amputee 1 on QNX, no failures"
+  },
+  {
+   "file": "s1-raw",
+   "title": "Amputee 1, acting on every decision (comparison)"
+  },
+  {
+   "file": "s1-nowatchdog",
+   "title": "Amputee 1, watchdog off (comparison)"
   }
  ]
 }

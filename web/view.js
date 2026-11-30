@@ -36,11 +36,39 @@
   /* ---------------- state ---------------- */
   const state = {
     data: null, idx: 0, playing: false, speed: 1, vt: 0, last: 0, live: false,
-    history: [],               // {t, cls, conf, onTime, grip, effort}
-    grip: "power", quietSince: null, backAfter: null, backAt: 0,
-    norm: [], effortNorm: 1,
+    history: [],               // {t, cls, conf, onTime, grip, changed, effort}
+    grip: "power", quietSince: null, backAfter: null, backAt: 0, backFrom: null, backCause: null,
+    norm: [], effortNorm: 1, events: [],
     counts: { decisions: 0, late: 0, quiet: 0 },
   };
+
+  /* ---------------- the recording's own clocks: the arm, the prompt, the decoder's life ---------------- */
+  // emg[i] is the muscle level over the 50 ms that end at (i + 1) * emg_step_ms
+  function emgAt(t) {
+    const d = state.data;
+    if (!d || !d.emg || !d.emg.length) return null;
+    return d.emg[Math.min(d.emg.length - 1, Math.max(0, Math.floor(t / d.emg_step_ms) - 1))];
+  }
+  function askedAt(t) {
+    const a = state.data && state.data.asked;
+    if (!a || !a.length) return 255;
+    let lo = 0, hi = a.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (a[m][0] <= t) lo = m; else hi = m - 1; }
+    return a[lo][1];
+  }
+  // What happened to the decoder between two moments: killed by the hand controller, and/or
+  // started again by SLM. A start with no kill before it means the decoder died by itself.
+  function causeIn(t0, t1) {
+    let killed = false, started = false;
+    for (const e of state.events) {
+      if (e.t_stream > t0 && e.t_stream <= t1) {
+        if (e.kind === "killed") killed = true; else started = true;
+      }
+    }
+    return killed || started ? { killed, started } : null;
+  }
+  function restartsBy(t) { return state.events.filter((e) => e.kind === "decoder_start" && e.t_stream <= t).length; }
+  const endOf = () => (state.data ? state.data.end_ms || state.data.rows[state.data.rows.length - 1][0] : 0);
 
   /* ---------------- the forearm, in cross-section ---------------- */
   const ring = $("ring");
@@ -125,10 +153,18 @@
       for (let k = 1; k < 6; k++) el("line", { x1: (W * k) / 6, x2: (W * k) / 6, y1: 2, y2: hh - 2, class: "grid" }, row);
       el("line", { x1: W - 0.5, x2: W - 0.5, y1: 0, y2: hh, class: "now-edge" }, row);
     }
-    // muscles: the envelope of the arm's signal, mirrored about the row's middle
-    if (h.length > 1) {
+    // muscles: the envelope of the arm's signal, mirrored about the row's middle. A replay
+    // has the arm on its own clock, so it keeps moving while the decoder is silent.
+    const arm = state.data && state.data.emg
+      ? (() => {
+          const st = state.data.emg_step_ms, pts = [];
+          for (let t = Math.max(st, Math.ceil((now - WINDOW_MS) / st) * st); t <= now; t += st) pts.push({ t, effort: effortOf(emgAt(t)) });
+          return pts;
+        })()
+      : h;
+    if (arm.length > 1) {
       let top = "", bot = "";
-      h.forEach((p, i) => {
+      arm.forEach((p, i) => {
         const xx = Math.max(0, x(p.t)).toFixed(1), a = 1 + p.effort * 18;
         top += (i ? "L" : "M") + xx + " " + (20 - a).toFixed(1);
         bot = "L" + xx + " " + (20 + a).toFixed(1) + bot;
@@ -151,15 +187,25 @@
                    class: "tick" + (d.cls <= 0 ? " rest" : "") + (d.onTime ? "" : " late") }, stripDec);
       prev = d;
     }
-    // hand: a flat bar per run of one grip, its name written above it
-    if (state.quietSince != null && h.length) {
-      const x0 = x(h[h.length - 1].t);
+    if (state.quietSince != null) {
+      const x0 = h.length ? x(h[h.length - 1].t) : 0;   // silent for the whole window
       el("rect", { x: x0, y: 6, width: Math.max(0, W - x0 - 3), height: 32, class: "quiet-gap" }, stripDec);
     }
+    // the decoder's life: a notch where the hand controller killed it or SLM started it again
+    for (const e of state.events) {
+      if (e.t_stream > now || now - e.t_stream > WINDOW_MS) continue;
+      const ex = x(e.t_stream);
+      el("path", { d: `M${(ex - 4).toFixed(1)} 0 L${(ex + 4).toFixed(1)} 0 L${ex.toFixed(1)} 6 Z`,
+                   class: "life-mark" + (e.kind === "killed" ? " killed" : "") }, stripDec);
+    }
+    // hand: a flat bar per run of one grip, its name written above it. The grip held when the
+    // window opens carries in from the left, so a hand holding through a long silence still shows.
+    const carried = state.history.filter((d) => now - d.t > WINDOW_MS).pop();
+    const hb = carried ? [{ t: now - WINDOW_MS, grip: carried.grip }, ...h] : h;
     let runStart = 0;
-    for (let i = 1; i <= h.length; i++) {
-      if (i === h.length || h[i].grip !== h[runStart].grip) {
-        const g = h[runStart].grip, x0 = Math.max(0, x(h[runStart].t)), x1 = i === h.length ? W : x(h[i].t);
+    for (let i = 1; i <= hb.length; i++) {
+      if (i === hb.length || hb[i].grip !== hb[runStart].grip) {
+        const g = hb[runStart].grip, x0 = Math.max(0, x(hb[runStart].t)), x1 = i === hb.length ? W : x(hb[i].t);
         el("rect", { x: x0, y: 26, width: Math.max(0, x1 - x0 - 2), height: 12, class: "bar" + (g === "open" ? " open" : "") }, stripHand);
         if (x1 - x0 > 46) {
           const t = el("text", { x: x0 + 2, y: 19, class: "bar-label" }, stripHand);
@@ -189,25 +235,44 @@
     let s;
     if (state.quietSince != null) {
       const q = nf.format(Math.round(nowMs - state.quietSince));
-      s = held ? `Holding on its own. The decoder has been quiet for ${q} ms.`
-               : `Staying open. The decoder has been quiet for ${q} ms.`;
+      const c = causeIn(state.quietSince, nowMs);
+      s = held ? `Holding on its own for ${q} ms. ` : `Open on its own for ${q} ms. `;
+      if (c && c.killed && c.started) s += "Hung decoder killed and restarted.";
+      else if (c && c.killed) s += "Hung decoder killed.";
+      else if (c) s += "Decoder crashed; SLM restarted it.";
+      else if (!state.live && nowMs - state.quietSince > 2000) s += "Decoder hung, and nothing restarts it.";
+      else s += "The decoder is quiet.";
     } else if (state.backAfter != null && nowMs - state.backAt < 2500) {
-      s = `Decoder back after ${nf.format(Math.round(state.backAfter))} ms. Nothing moved.`;
+      const still = state.backFrom === state.grip ? " The hand never moved." : "";
+      s = `${state.backCause ? "New decoder" : "Decoder"} answering after ${nf.format(Math.round(state.backAfter))} ms.${still}`;
     } else {
       const last = state.history[state.history.length - 1];
       const since = state.gripSince != null ? (nowMs - state.gripSince) / 1000 : null;
       const sure = last ? Math.round(last.conf * 100) : null;
       const heldFor = since != null ? `Held for ${since.toFixed(1)} s.` : "Holding.";
-      s = held ? `${heldFor} The decoder is ${sure}% sure of ${GRIPS[last.cls] === "rest" ? "rest" : GRIPS[last.cls]}.`
+      const said = last ? GRIPS[last.cls] || "nothing" : "nothing";
+      const actsOnAll = !!state.data && state.data.mode === "raw";
+      if (last && !last.onTime && last.changed) {
+        s = `A late decision moved the hand to ${state.grip}.`;
+      } else if (last && !last.onTime) {
+        s = actsOnAll ? `A late decision. This comparison acts on it anyway.`
+                      : `A late decision, ignored. ${held ? `Still holding ${state.grip}.` : "Still open."}`;
+      } else if (last && said === "nothing" && last.conf >= 0.6) {
+        s = `The decoder sent a grip that doesn’t exist. Ignored.`;
+      } else if (!actsOnAll && held && last && said !== state.grip && said !== "open" && said !== "rest" && last.conf >= 0.6) {
+        s = `${heldFor} Decoder says ${said} (${sure}%); only “open” lets go.`;
+      } else s = held ? `${heldFor} The decoder is ${sure}% sure of ${said}.`
                : `Open for ${since != null ? since.toFixed(1) + " s" : "now"}. Nothing held.`;
     }
     $("say").textContent = s;
   }
-  function tally() {
+  function tally(nowMs) {
     const c = state.counts;
     if (!c.decisions) { $("tally").textContent = "No decisions yet."; return; }
     let s = `${nf.format(c.decisions)} decisions so far, ${c.late ? nf.format(c.late) + " too late" : "none late"}`;
     if (c.quiet) s += `, held on its own ${nf.format(c.quiet)} ${c.quiet === 1 ? "time" : "times"}`;
+    const r = nowMs != null && !state.live ? restartsBy(nowMs) : 0;
+    if (r) s += `, decoder restarted ${nf.format(r)} ${r === 1 ? "time" : "times"}`;
     $("tally").textContent = s + ".";
   }
 
@@ -217,6 +282,8 @@
       state.counts.quiet += 1;
       state.backAfter = d.t - prev.t;
       state.backAt = nowMs;
+      state.backFrom = prev.grip;
+      state.backCause = causeIn(prev.t, d.t);
     }
     state.quietSince = null;
     state.history.push(d);
@@ -227,32 +294,40 @@
   }
 
   /* ---------------- replay ---------------- */
-  const rowToDecision = (row) => ({ t: row[0], cls: row[3], conf: row[4] / 100, onTime: !!row[5],
-                                    grip: GRIPS[row[2]] === "rest" ? "open" : (GRIPS[row[2]] || "open"),
-                                    effort: effortOf(row[7]) });
+  const gripOf = (row) => (GRIPS[row[2]] === "rest" ? "open" : (GRIPS[row[2]] || "open"));
+  const rowToDecision = (row, prev) => ({ t: row[0], cls: row[3], conf: row[4] / 100, onTime: !!row[5],
+                                          grip: gripOf(row), changed: !!prev && gripOf(prev) !== gripOf(row),
+                                          effort: effortOf(emgAt(row[0])) });
   async function loadRecording(name) {
     state.data = await (await fetch(`replay/${name}.json`)).json();
+    const d = state.data;
     state.idx = 0; state.history = []; state.vt = 0;
     state.counts = { decisions: 0, late: 0, quiet: 0 };
+    // the first start is the run's own; later ones are restarts
+    state.events = (d.events || []).filter((e) => e.t_stream != null && e.t_wall > 0).sort((a, b) => a.t_stream - b.t_stream);
     // each channel's ceiling: its own 95th percentile across the recording
     state.fixedNorm = true;
-    state.norm = Array.from({ length: state.data.channels }, (_, c) => {
-      const v = state.data.rows.map((r) => r[7][c]).sort((a, b) => a - b);
+    state.norm = Array.from({ length: d.channels }, (_, c) => {
+      const v = d.emg.map((r) => r[c]).sort((a, b) => a - b);
       return Math.max(1, v[Math.floor(v.length * 0.95)]);
     });
-    const eff = state.data.rows.map((r) => r[7].reduce((a, b) => a + b, 0) / r[7].length).sort((a, b) => a - b);
+    const eff = d.emg.map((r) => r.reduce((a, b) => a + b, 0) / r.length).sort((a, b) => a - b);
     state.effortNorm = Math.max(1, eff[Math.floor(eff.length * 0.95)]);
-    buildRing(state.data.channels);
-    $("recording-note").textContent = `Playing: ${state.data.source || state.data.label}.`;
-    $("scrub").max = String(state.data.rows.length - 1);
-    stepTo(0);
+    buildRing(d.channels);
+    $("recording-note").textContent = `Playing: ${d.source || d.label}.`;
+    $("scrub").max = String(endOf());
+    seekTo(0);
   }
-  function stepTo(i) {
+  // Jump to a moment in the recording: replay every decision up to it, then stand there.
+  function seekTo(t) {
     const rows = state.data.rows;
+    t = Math.max(rows[0][0], Math.min(t, endOf()));
+    let i = 0;
+    while (i < rows.length - 1 && rows[i + 1][0] <= t) i++;
     state.history = [];
     state.counts = { decisions: 0, late: 0, quiet: 0 };
     for (let k = 0; k <= i; k++) {
-      const d = rowToDecision(rows[k]);
+      const d = rowToDecision(rows[k], rows[k - 1]);
       const prev = state.history[state.history.length - 1];
       if (prev && d.t - prev.t > 2.5 * STEP_MS) state.counts.quiet += 1;
       state.counts.decisions += 1;
@@ -261,20 +336,29 @@
       if (state.history.length > WINDOW_MS / STEP_MS + 20) state.history.shift();
     }
     state.idx = i;
-    state.vt = rows[i][0];
-    state.quietSince = null;
+    state.vt = t;
+    state.backAfter = null;
     const g = state.history[state.history.length - 1].grip;
     let k = i;
-    while (k > 0 && (GRIPS[rows[k - 1][2]] === "rest" ? "open" : GRIPS[rows[k - 1][2]]) === g) k--;
+    while (k > 0 && gripOf(rows[k - 1]) === g) k--;
     state.grip = null;
     showGrip(g, rows[k][0]);
-    drawPads(rows[i][7]);
-    paintRow(rows[i]);
+    setQuiet();
+    drawPads(emgAt(t));
+    paintRow(rows[i], t);
+  }
+  // Quiet: no decision for more than two and a half steps, and more are coming (or the
+  // recording still has seconds to run, as when a hung decoder is never restarted).
+  function setQuiet() {
+    const rows = state.data.rows, lastT = rows[state.idx][0];
+    const more = state.idx < rows.length - 1 || endOf() - lastT > 1000;
+    state.quietSince = state.vt - lastT > 2.5 * STEP_MS && more ? lastT : null;
   }
   function paintRow(row, now) {
     now = now == null ? row[0] : now;
-    const asked = row[6] === 255 ? null : GRIPS[row[6]];
-    const hand = GRIPS[row[2]] === "rest" ? "open" : GRIPS[row[2]];
+    const a = askedAt(now);
+    const asked = a === 255 ? null : GRIPS[a];
+    const hand = gripOf(row);
     let line = "";
     if (asked === "rest") line = hand === "open" ? "Asked to relax." : `Asked to relax. The ${hand} grip stays.`;
     else if (asked === hand) line = `Asked for ${asked}, and in it.`;
@@ -285,25 +369,24 @@
     drawStrip(now);
     drawTrace(now);
     say(now);
-    tally();
-    $("scrub").value = String(state.idx);
+    tally(now);
+    $("scrub").value = String(Math.round(now));
   }
   // Replays run on a clock (stream time), not row by row, so a quiet spell, when the
-  // decoder sent nothing, plays out at its real length.
+  // decoder sent nothing, plays out at its real length, with the arm still moving.
   function tick(ts) {
     if (state.playing && state.data) {
-      const rows = state.data.rows;
-      state.vt += (state.last ? ts - state.last : 0) * state.speed;
+      const rows = state.data.rows, end = endOf();
+      state.vt = Math.min(end, state.vt + (state.last ? ts - state.last : 0) * state.speed);
       while (state.idx < rows.length - 1 && rows[state.idx + 1][0] <= state.vt) {
         state.idx += 1;
-        const d = rowToDecision(rows[state.idx]);
+        const d = rowToDecision(rows[state.idx], rows[state.idx - 1]);
         decision(d, d.t);
-        drawPads(rows[state.idx][7]);
       }
-      const lastT = rows[state.idx][0];
-      state.quietSince = state.vt - lastT > 2.5 * STEP_MS && state.idx < rows.length - 1 ? lastT : null;
+      drawPads(emgAt(state.vt));
+      setQuiet();
       paintRow(rows[state.idx], state.vt);
-      if (state.idx >= rows.length - 1) setPlaying(false);
+      if (state.vt >= end) setPlaying(false);
     }
     state.last = ts;
     requestAnimationFrame(tick);
@@ -349,14 +432,14 @@
 
   /* ---------------- controls ---------------- */
   $("play").addEventListener("click", () => {
-    if (state.data && state.idx >= state.data.rows.length - 1) stepTo(0);
+    if (state.data && state.vt >= endOf()) seekTo(0);
     setPlaying(!state.playing);
   });
   $("speed").addEventListener("click", () => {
     state.speed = state.speed === 1 ? 4 : state.speed === 4 ? 0.25 : 1;
     $("speed").textContent = "Speed " + (state.speed === 0.25 ? "¼×" : `${state.speed}×`);
   });
-  $("scrub").addEventListener("input", (e) => { setPlaying(false); stepTo(Number(e.target.value)); });
+  $("scrub").addEventListener("input", (e) => { setPlaying(false); seekTo(Number(e.target.value)); });
   $("recording").addEventListener("change", (e) => { setPlaying(false); loadRecording(e.target.value); });
   $("theme").addEventListener("click", () => {
     const root = document.documentElement;
@@ -396,12 +479,7 @@
     sel.value = want;
     await loadRecording(want);
     const at = Number(q.get("t") || 0);
-    if (at) {
-      const rows = state.data.rows;
-      let i = 0;
-      while (i < rows.length - 1 && rows[i + 1][0] <= at) i++;
-      stepTo(i);
-    }
+    if (at) seekTo(at);
     if (q.get("play") === "1") setPlaying(true);
     requestAnimationFrame(tick);
   }

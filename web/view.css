@@ -130,10 +130,13 @@
   font-size: var(--name);
   color: var(--on-table-ink);
 }
-.say {
+/* the narration and the prompt under it: the prompt follows however many lines the narration takes */
+.words {
   position: absolute;
   left: 0;
   top: calc(var(--paint) * 0.405 + var(--s-5));
+}
+.say {
   margin: 0;
   max-width: 26ch;
   font-size: var(--t-3);
@@ -143,10 +146,7 @@
   text-wrap: balance;
 }
 .asked {
-  position: absolute;
-  left: 0;
-  top: calc(var(--paint) * 0.405 + var(--s-5) + var(--t-3) * 2.5);
-  margin: 0;
+  margin: calc(var(--t-3) * 0.15) 0 0;
   font-size: var(--t-2);
   color: var(--on-table-ink-2);
 }
@@ -190,6 +190,9 @@
 .bar-label { font: 600 13px var(--font-ui); fill: var(--ink); }
 .quiet-gap { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .quiet-label { font: 600 13px var(--font-ui); fill: var(--ink); }
+/* the decoder's life: outlined where SLM started it again, filled where the hand controller killed it */
+.life-mark { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.life-mark.killed { fill: var(--ink); }
 .tl-axis p { margin: 2px 0 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
 .tally { margin: var(--s-3) 0 0 calc(84px + var(--s-3)); font-size: 15px; color: var(--ink); }
 
@@ -230,7 +233,7 @@
   .now { margin-top: calc(var(--paint) * 0.92); }
   .level { display: none; }
   .scene { padding-top: 0; --top: 0px; }
-  .grip-name, .say, .asked { position: static; }
+  .grip-name, .words, .say, .asked { position: static; }
   .grip-name { --size: 60px; color: var(--ink); }
   .say { margin-top: var(--s-2); font-size: 20px; max-width: 24ch; color: var(--ink); }
   .asked { margin-top: var(--s-2); font-size: 16px; color: var(--ink-2); }

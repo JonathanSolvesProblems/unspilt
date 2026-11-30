@@ -32,10 +32,14 @@ make test                                # C rule tests, fault-plan tests, C == 
 
 ### See it without anything installed
 
-The view plays recorded runs in a browser. Locally:
+The view plays the QNX runs in a browser: every amputee with the planted failures, and
+amputee 1 with no failures, with the watchdog off, and acting on every decision. It says
+when the decoder crashed, hung, was killed or came back, and what the hand did meanwhile.
+Locally:
 
 ```bash
 python3 -m http.server 8765 --directory web    # then open http://localhost:8765/
+.venv/bin/python host/build_replays.py         # rebuilds web/replay/ from results/qnx/
 ```
 
 On the Pi, `unspilt-web` serves the same page and it follows the live hand.
