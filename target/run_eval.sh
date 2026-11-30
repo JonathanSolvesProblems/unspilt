@@ -1,0 +1,52 @@
+#!/bin/sh
+# Run one evaluation on the QNX target: replay one amputee's held-out stream through
+# emgd -> decoder -> handd under a private SLM instance, in real time, and leave the
+# hand's decision log in $BASE/logs.
+#
+#   run_eval.sh s3 clean        no faults
+#   run_eval.sh s3 faults       with the pre-registered fault plan $BASE/faults/s3.txt
+#   run_eval.sh s3 nowatchdog   faults, with handd's hang watchdog disabled (ablation)
+set -e
+BASE=${UNSPILT_BASE:-/data/unspilt}
+S=$1
+MODE=${2:-clean}
+[ -n "$S" ] || { echo "usage: $0 sN [clean|faults|nowatchdog]"; exit 2; }
+mkdir -p $BASE/logs
+LOG=$BASE/logs/$S-$MODE.csv
+rm -f $BASE/faults.fired $LOG
+
+FAULTARGS=""
+KILL=400
+case $MODE in
+  clean) ;;
+  faults) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired" ;;
+  nowatchdog) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired"; KILL=86400000 ;;
+  *) echo "unknown mode $MODE"; exit 2 ;;
+esac
+
+sed -e "s|@BASE@|$BASE|g" \
+    -e "s|@OUTPUT@|${UNSPILT_OUTPUT:-sim}|" \
+    -e "s|@DEADLINE@|${UNSPILT_DEADLINE_MS:-25}|" \
+    -e "s|@WATCHDOG@|150|" \
+    -e "s|@KILL@|$KILL|" \
+    -e "s|@LOG@|$LOG|" \
+    -e "s|@EMGARGS@|-s $BASE/streams/$S.unsp -P|" \
+    -e "s|@MODEL@|$BASE/models/$S.ulda|" \
+    -e "s|@FAULTARGS@|$FAULTARGS|" \
+    $BASE/config/slm-eval.xml.in > /tmp/slm-unspilt-$S.xml
+
+# A private SLM instance (its own /dev path), allowed to restart the decoder often.
+slm -n /dev/slm-unspilt -R 120/min /tmp/slm-unspilt-$S.xml &
+SLM_PID=$!
+trap 'kill $SLM_PID 2>/dev/null' EXIT
+
+$BASE/bin/emgctl wait-decoder 20
+$BASE/bin/emgctl start
+$BASE/bin/emgctl wait-finished 600
+sleep 1
+cat /dev/hand > $BASE/logs/$S-$MODE.status.json
+$BASE/bin/emgctl info > $BASE/logs/$S-$MODE.emg.json
+kill $SLM_PID
+wait $SLM_PID 2>/dev/null || true
+trap - EXIT
+echo "$S $MODE done: $(cat $BASE/logs/$S-$MODE.status.json)"

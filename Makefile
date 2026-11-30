@@ -41,7 +41,7 @@ test: host
 QCC_V_x86_64   := gcc_ntox86_64
 QCC_V_aarch64le := gcc_ntoaarch64le
 QCC            := qcc -V$(QCC_V_$(ARCH))
-QNX_BINS       := emgd decoder handd offline_replay
+QNX_BINS       := emgd decoder handd offline_replay emgctl
 
 qnx: $(addprefix $(QNX_OUT)/,$(QNX_BINS))
 
@@ -56,6 +56,10 @@ $(QNX_OUT)/decoder: src/decoder/*.c src/decoder/*.h $(COMMON) src/common/*.h
 $(QNX_OUT)/handd: src/handd/*.c src/handd/*.h $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)
 	$(QCC) $(CFLAGS) $(INC) -Isrc/handd -o $@ src/handd/*.c $(COMMON) -lm
+
+$(QNX_OUT)/emgctl: src/tools/emgctl.c src/common/emg_dcmd.h
+	@mkdir -p $(QNX_OUT)
+	$(QCC) $(CFLAGS) $(INC) -o $@ src/tools/emgctl.c
 
 $(QNX_OUT)/offline_replay: src/tools/offline_replay.c $(COMMON) src/common/*.h
 	@mkdir -p $(QNX_OUT)
