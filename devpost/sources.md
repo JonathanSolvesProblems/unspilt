@@ -25,4 +25,4 @@ published source, or the file in this repository that measured it.
 | C equals Python on every decision | `make test` (scripts/check_equivalence.sh) |
 | Pre-registered faults and their expected outcomes | `faults/expected.json`, committed in 4b08906 before any fault run |
 | Tuning choices, made on training repetitions only | `results/tuning.json` (host/tune.py) |
-| QNX runs: decisions identical to the reference, decision age on QNX, faults held | `results/qnx/report.json` (pending the first QNX run) |
+| QNX runs: decisions identical to the reference, faults held, hand-alone times, both ablations | `results/qnx/report.json` and its `*_totals` / `*_summary` keys (host/score_qnx.py; runs of Nov 30, QEMU x86_64, `scripts/qemu_eval.sh`) |

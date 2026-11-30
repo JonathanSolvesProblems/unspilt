@@ -114,7 +114,43 @@ speed: a median 514 ms from the start of the movement to the grip.
 
 The C code on the device reproduces the Python reference on all 25,000 decisions, and the
 decoder trained on the device from a calibration stream reproduces the scikit-learn model
-on every decision (`make test`). QNX runs on QEMU and the Pi: not yet.
+on every decision (`make test`).
+
+### On QNX 8.0 (QEMU, Nov 30)
+
+All 11 recordings replayed in real time through `/dev/emg`, the decoder and the hand
+controller, each as its own process ([results/qnx/report.json](results/qnx/report.json),
+scored by [host/score_qnx.py](host/score_qnx.py)):
+
+- **Clean:** 24,400 decisions, identical to the Python reference on every one, in all 11
+  runs. Same 77, 6, 13 and 93 as the table above. None missed the 25 ms deadline.
+- **79 planned decoder faults**, one 0.5 s into every grip that held in the reference
+  ([faults/](faults/), written before the first run). The grip held through all 79, and the
+  grip results are the same 77, 6, 13 and 93 as without faults:
+
+| Fault | Grip held |
+|---|---|
+| Crash (SIGSEGV), SLM restarts the decoder | 20 of 20 |
+| Hang, the hand controller kills it, SLM restarts it | 20 of 20 |
+| Garbage: 20 decisions of random grips at full confidence | 20 of 20 |
+| Late: 10 decisions sent 200 ms late, all ignored | 19 of 19 |
+
+Two more runs with the same 79 faults: one with the hand controller's watchdog off, one
+with the hand acting on every decoder output as it arrives (no deadline, no grip rules):
+
+| | Unspilt | Watchdog off | Acting on every decoder output |
+|---|---|---|---|
+| Held from grip to the end of the rest after it | 77 | 25 | 3 |
+| Let go during the attempt | 6 | 5 | 116 |
+| Right grip on the first try | 93 | 40 | 71 |
+| Decisions made | 24,097 | 8,588 | 24,088 |
+
+With the watchdog off, the first hang never ends: the hand keeps its grip, but the decoder
+never decides again, so the hand stays in that grip for the rest of the recording. Acting
+on every output, the grip held through 5 of the 79 faults.
+
+Decision timings come from my software in an emulator on a laptop, and say nothing about
+QNX's own performance. Not yet run on the Pi.
 
 ## Data
 

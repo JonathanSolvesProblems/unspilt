@@ -52,7 +52,8 @@ def check_faults(s: str, rows: np.ndarray, expected: list) -> list:
             if e["kind"] in ("crash", "hang"):
                 alone_ms = float(rx[after[0]] - rx[before[-1]])
             elif e["kind"] == "late":
-                late_after = np.flatnonzero((end >= e["fault_at"]) & (on_time == 0))
+                # only this fault's late decisions: a later fault in the same run has its own
+                late_after = np.flatnonzero(win & (on_time == 0))
                 if late_after.size:
                     nxt = after[after > late_after[-1]]
                     alone_ms = float(rx[nxt[0]] - rx[before[-1]]) if nxt.size else None
@@ -88,6 +89,17 @@ def main() -> None:
             entry["faults"] = check_faults(s, rows, expected.get(s, []))
         report[mode][s] = entry
         print(s, mode, json.dumps({k: v for k, v in entry.items() if k != "faults"}))
+    keys = ("attempts", "reached_first_try", "held_through_rest", "let_go_during_attempt",
+            "moved_on_its_own_in_rest", "decisions", "late_or_missing")
+    for mode in ("clean", "faults", "nowatchdog", "raw"):
+        if report[mode]:
+            tot = {k: sum(v["metrics"][k] for v in report[mode].values()) for k in keys}
+            tot["subjects"] = len(report[mode])
+            tot["decoder_kills"] = sum(v["events"][2] for v in report[mode].values())
+            if mode == "clean":
+                tot["identical_to_reference"] = sum(v["identical_to_reference"] for v in report[mode].values())
+            report[mode + "_totals"] = tot
+            print(mode, "totals", json.dumps(tot))
     for mode in ("faults", "nowatchdog", "raw"):
         fl = [f for v in report[mode].values() for f in v.get("faults", [])]
         if fl:

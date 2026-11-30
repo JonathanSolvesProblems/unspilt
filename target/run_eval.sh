@@ -11,7 +11,7 @@ set -e
 BASE=${UNSPILT_BASE:-/data/unspilt}
 S=$1
 MODE=${2:-clean}
-[ -n "$S" ] || { echo "usage: $0 sN [clean|faults|nowatchdog]"; exit 2; }
+[ -n "$S" ] || { echo "usage: $0 sN [clean|faults|nowatchdog|raw]"; exit 2; }
 mkdir -p $BASE/logs
 LOG=$BASE/logs/$S-$MODE.csv
 rm -f $BASE/faults.fired $LOG
