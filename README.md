@@ -69,6 +69,21 @@ default image has none) to `/data/unspilt` on the VM, replays each amputee in re
 under a private SLM instance, fetches the logs to `results/qnx/` and runs
 `host/score_qnx.py`. Each subject takes one to two minutes per mode.
 
+To see it run on its own, build an image that boots straight into Unspilt: the image's
+own SLM starts the hand controller, the EMG resource manager replaying amputee 1 on a
+loop, the decoder and the web view on port 8080
+([image/qemu/slm.custom](image/qemu/slm.custom)).
+
+```bash
+scripts/qemu_boot.sh plain                    # image in ~/unspilt-boot, no security policy
+ssh root@$(cd ~/unspilt-boot && mkqnximage --getip)
+cat /dev/hand                                 # the hand's status, live
+slay -s SEGV decoder                          # a crash: SLM restarts it, the grip holds
+slay -s STOP decoder                          # a hang: the hand controller kills it after 400 ms
+```
+
+The live view is at `http://<that address>:8080/` from the machine running QEMU.
+
 The security policy check uses a second image in `~/unspilt-image-sp`:
 
 ```bash
@@ -166,7 +181,9 @@ decoder's connection to the I2C bus ([config/secpol/](config/secpol/)). The hand
 controller's type opens the bus; the decoder's type is refused with EPERM; amputee 1's
 replay is still identical to the reference, with all four planted faults held
 ([results/qnx-secpol-secure/](results/qnx-secpol-secure/)). QEMU has no I2C hardware, so a
-stand-in driver serves `/dev/i2c1`.
+stand-in driver serves `/dev/i2c1`. The image that boots straight into Unspilt passes the
+same check under its own enforced policy, with the web view working and a hand-triggered
+crash and hang recovered ([results/qnx-boot-enforce/](results/qnx-boot-enforce/)).
 
 Decision timings come from my software in an emulator on a laptop, and say nothing about
 QNX's own performance. Not yet run on the Pi.

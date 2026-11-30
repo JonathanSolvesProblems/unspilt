@@ -24,5 +24,20 @@ Result with the enforced policy (results/qnx-secpol-secure/): `handd_t` opens th
 with all four planted faults held. QEMU has no I2C hardware, so `secprobe` stands in for the
 bus driver at `/dev/i2c1`. Reproduce with `scripts/qemu_secpol.sh record`, then `enforce`.
 
+A second check (`scripts/qemu_secpol.sh tune`): booting with the enforced policy as
+secpolgenerate's base, a fresh full run (boot, SSH, copies, the typed replay with faults,
+the bus check) produced no rule the enforced policy lacks
+([results/qnx-secpol-tune/policy-updates.txt](../../results/qnx-secpol-tune/policy-updates.txt)).
+
+The image that boots straight into Unspilt (`scripts/qemu_boot.sh`) has its own pair,
+recorded and enforced the same way, because its system starts from SLM rather than a
+script: [boot-recorded.secpol](boot-recorded.secpol) and
+[boot-enforced.secpol](boot-enforced.secpol). The recording run includes what a browser
+does to the web view (its type, `unspilt_web_t`, may connect to `handd_t`, `emgd_t`, the
+network stack and the file system), a crash and a hang of the decoder, and the bus check.
+Under the enforced policy: the page and the live stream work, the hand controller kills
+the hung decoder and SLM restarts it, and `decoder_t` is refused the bus
+([results/qnx-boot-enforce/](../../results/qnx-boot-enforce/)).
+
 Not yet on the Raspberry Pi: its quick start image runs without a policy, and its own
 driver types would be recorded the same way.

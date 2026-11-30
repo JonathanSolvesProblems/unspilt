@@ -1,0 +1,3 @@
+no I2C hardware: secprobe serves /dev/i2c1 as type i2c_t
+handd_t (pid 1536024): open /dev/i2c1: ok
+decoder_t (pid 1548312): open /dev/i2c1: refused, Operation not permitted (errno 1)

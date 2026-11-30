@@ -1,0 +1,3 @@
+decoder: model /system/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /system/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /system/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 0 planned faults

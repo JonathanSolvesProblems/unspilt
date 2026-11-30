@@ -1,0 +1,3 @@
+data: {"t":33620,"hand":{"grip":"open","grip_index":1,"last_cls":"point","last_conf":0.492,"last_end_sample":61599,"decisions":613,"late":0,"moves":6,"silences":0,"decoder_kills":0,"decoder_starts":1,"decoder_pid":217108,"holding_alone":false,"ms_since_decision":5,"calibrating":false,"confidence_avg":0.678,"recalibrate_suggested":false,"uptime_ms":30847,"output":"sim"},"emg_uv":[3.1,4.2,3.0,4.5,2.2,2.2,2.2,1.9,3.3,2.9,2.7,2.8]}
+
+data: {"t":33670,"hand":{"grip":"open","grip_index":1,"last_cls":"point","last_conf":0.658,"last_end_sample":61699,"decisions":614,"late":0,"moves":6

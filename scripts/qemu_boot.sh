@@ -80,11 +80,18 @@ ssh_t=(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLev
 sleep 20
 "${ssh_t[@]}" "cat /dev/hand"; echo
 curl -s -m 5 "http://$ip:8080/live" && echo " <- web view at http://$ip:8080/"
+# what a browser does: the page, its script, and the live stream (which opens /dev/hand)
+curl -s -m 5 -o /dev/null -w "page %{http_code}, " "http://$ip:8080/" || true
+curl -s -m 5 -o /dev/null -w "view.js %{http_code}\n" "http://$ip:8080/view.js" || true
+events="$(timeout 4 curl -s -N "http://$ip:8080/events" | head -c 600 || true)"
+echo "events: ${events:0:240}"
 [ "$step" = plain ] && exit 0
 
 # The exercise: a crash, then a hang, then the bus check, each logged on the target.
 out="$root/results/qnx-boot-$step"
 mkdir -p "$out"
+printf '%s\n' "$events" > "$out/events-sample.txt"
+grep -q '"grip"' "$out/events-sample.txt" || echo "WARNING: the live stream carried no hand status"
 "${ssh_t[@]}" "cat /dev/hand > /data/unspilt/logs/status-before.json; \
   slay -s SEGV decoder; sleep 5; slay -s STOP decoder; sleep 5; \
   cat /dev/hand > /data/unspilt/logs/status-after.json; \
