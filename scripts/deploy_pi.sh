@@ -1,17 +1,32 @@
 #!/usr/bin/env bash
-# Build for the Raspberry Pi 4 (aarch64le) and copy everything to the QNX quick start
-# image over ssh.   scripts/deploy_pi.sh <pi-ip-address>
+# Build for the Raspberry Pi 4 (aarch64le) and install on QNX's Pi 4 quick start image
+# (package com.qnx.qnx800.quickstart.rpi4, flashed to the SD card).
+#
+#   scripts/deploy_pi.sh <pi-ip-address>
+#
+# The quick start image allows SSH as qnxuser only (root login is disabled), so the files
+# are staged in qnxuser's home and installed to /data/unspilt with one `su root -c`, which
+# asks for the root password on the Pi. Copying your SSH key first saves typing qnxuser's:
+#   ssh-copy-id qnxuser@<pi-ip-address>
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 pi="${1:?usage: deploy_pi.sh <pi-ip>}"
+user="${PI_USER:-qnxuser}"
 # shellcheck disable=SC1091
 source "${QNX_SDP:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 make -C "$root" qnx ARCH=aarch64le
-t=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null)
-ssh "${t[@]}" root@"$pi" "mkdir -p /data/unspilt/bin /data/unspilt/config /data/unspilt/web /data/unspilt/logs /data/unspilt/calib"
-scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* root@"$pi":/data/unspilt/bin/
-scp -q "${t[@]}" "$root"/config/slm-live.xml root@"$pi":/data/unspilt/config/
-scp -q "${t[@]}" "$root"/target/start_live.sh root@"$pi":/data/unspilt/
-[ -d "$root/web" ] && scp -q -r "${t[@]}" "$root"/web/* root@"$pi":/data/unspilt/web/
-ssh "${t[@]}" root@"$pi" "chmod +x /data/unspilt/start_live.sh /data/unspilt/bin/*; ls /dev/io-spi/spi0/dev0 /dev/i2c1"
-echo "deployed. On the Pi: /data/unspilt/start_live.sh   then open http://$pi:8080/"
+t=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+stage=/data/home/$user/unspilt-stage
+ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web"
+scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* "$user@$pi:$stage/bin/"
+scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/unspilt.secpol "$user@$pi:$stage/config/"
+scp -q "${t[@]}" "$root"/target/start_live.sh "$user@$pi:$stage/"
+scp -q -r "${t[@]}" "$root"/web/* "$user@$pi:$stage/web/"
+# One root step: install, then check the two buses the drivers use are there.
+ssh -t "${t[@]}" "$user@$pi" "su root -c 'mkdir -p /data/unspilt/logs /data/unspilt/calib && \
+  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh /data/unspilt/ && \
+  chmod +x /data/unspilt/start_live.sh /data/unspilt/bin/* && \
+  ls -l /dev/io-spi/spi0/dev0 /dev/i2c1'"
+echo "Installed in /data/unspilt. Start it with:"
+echo "  ssh -t $user@$pi \"su root -c /data/unspilt/start_live.sh\""
+echo "then open http://$pi:8080/"

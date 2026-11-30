@@ -42,19 +42,34 @@ On the Pi, `unspilt-web` serves the same page and it follows the live hand.
 
 ### 2. QNX in QEMU
 
-Status: written, not yet run (the QNX SDP is being installed). This section will carry
-the exact commands from the first clean run.
+Needs QEMU with KVM and libvirt's `virbr0` bridge on the host
+(`sudo apt install qemu-system-x86 libvirt-daemon-system bridge-utils`), and the SDP base
+package `com.qnx.qnx800` (nothing else). The first `mkqnximage --run` asks for sudo once to
+let QEMU use `virbr0` (it makes `qemu-bridge-helper` setuid and adds `allow virbr0` to
+`/etc/qemu/bridge.conf`).
 
 ```bash
 source ~/qnx800/qnxsdp-env.sh
-mkdir ~/unspilt-image && cd ~/unspilt-image
-mkqnximage --type=qemu --ssh-ident=$HOME/.ssh/id_ed25519.pub --run=-h
-cd - && scripts/qemu_eval.sh             # builds, deploys, replays all 11 subjects, scores
+[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+mkdir -p ~/unspilt-image && cd ~/unspilt-image
+mkqnximage --type=qemu --ssh-ident=$HOME/.ssh/id_ed25519.pub --hostname=unspilt \
+           --data-size=1024 --run=-h      # builds the image and boots it in the background
+mkqnximage --getip                        # the VM's address on virbr0
+cd -                                      # back to this repository
+make qnx ARCH=x86_64 && make qnx ARCH=aarch64le     # qcc, -Wall -Wextra -Werror
+MODES="clean faults nowatchdog raw" scripts/qemu_eval.sh   # deploy, replay 11 subjects, score
 ```
+
+`qemu_eval.sh` copies the binaries, models, streams, fault plans and the SDP's `slm` (the
+default image has none) to `/data/unspilt` on the VM, replays each amputee in real time
+under a private SLM instance, fetches the logs to `results/qnx/` and runs
+`host/score_qnx.py`. Each subject takes one to two minutes per mode.
 
 ### 3. Raspberry Pi 4 with sensors and a hand
 
-See [HARDWARE.md](HARDWARE.md). Not yet run.
+See [HARDWARE.md](HARDWARE.md). Uses QNX's Pi 4 quick start image
+(`com.qnx.qnx800.quickstart.rpi4`), which already starts the SPI and I2C drivers the code
+opens. `scripts/deploy_pi.sh <pi-ip>` builds and installs. Not yet run on the Pi.
 
 ## How it is built
 

@@ -46,10 +46,16 @@ This is a research demo, not a medical device.
 
 ## What happens when it arrives (I write all of this before then)
 
+0. Update the Pi's firmware first, as QNX's guide asks: boot Raspberry Pi OS from the spare
+   card once and run its firmware update. Then put the QNX card in.
 1. Flash the QNX 8.0 Pi 4 quick start image (`com.qnx.qnx800.quickstart.rpi4` from the QNX
-   Software Center) with Raspberry Pi Imager, add your Wi-Fi to `wpa_supplicant.conf` on the
-   boot partition, boot it with keyboard and screen once.
+   Software Center, which installs it under `~/qnx80x/images`) with Raspberry Pi Imager
+   ("Use custom", then "No" to OS customisation). Add your Wi-Fi to `wpa_supplicant.conf` on
+   the boot partition before ejecting. Log in over SSH as `qnxuser`; root is `su root -c`.
 2. Wire per `docs/wiring.md`: MCP3208 on SPI0 CE0; PCA9685 on I2C1 (address 0x40);
    sensors to ADC channels 0 to 7 around the forearm; servos on PCA9685 channels 0 to 5.
-3. Run `scripts/deploy_pi.sh`: copies the binaries and the boot script, starts the system.
+   The quick start image already starts both buses at boot (`/dev/io-spi/spi0/dev0`,
+   `/dev/i2c1`), and it has `slm`.
+3. Run `scripts/deploy_pi.sh <pi-ip>`: builds for aarch64le, stages the files as qnxuser,
+   installs them to `/data/unspilt` with one `su root -c` (it asks for the root password).
 4. Ten-minute calibration: the hand shows each grip, you hold it for 3 seconds, twice.
