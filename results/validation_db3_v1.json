@@ -1,0 +1,2824 @@
+{
+ "config": {
+  "data": "C:\\Users\\Jon_A\\OneDrive\\Desktop\\Projects\\Time5\\QNX\\data\\ninapro_db3",
+  "subjects": "1-11",
+  "win_ms": 150,
+  "step_ms": 50,
+  "k_close": 2,
+  "k_open": 4,
+  "theta_close": 0.6,
+  "theta_open": 0.7,
+  "ar": false,
+  "rest_cap": 1.0,
+  "out": "results/validation_db3_v1.json"
+ },
+ "subjects": [
+  {
+   "subject": 1,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "point"
+   ],
+   "train_windows": 1906,
+   "window_accuracy": 0.7609286760092031,
+   "hold": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 4,
+    "median_latency_ms": 132.25
+   },
+   "raw": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 5,
+    "moved_on_its_own_in_rest": 6,
+    "held_through_rest": 0,
+    "median_latency_ms": 41.25
+   },
+   "decode_seconds_host": 6.3961108000949025,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1587.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 37.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 161.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 11.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 97.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 47.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 509.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 209.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 25,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 95.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 45.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 9,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 103.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 3.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 2,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 2888,
+   "window_accuracy": 0.6570498594466637,
+   "hold": {
+    "attempts": 12,
+    "reached": 7,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 5,
+    "median_latency_ms": 333.5
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 2,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 209.75
+   },
+   "decode_seconds_host": 5.264964699978009,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 397.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 247.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 9,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 333.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 183.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 239.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 189.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 8,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 230.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 1190.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 251.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 8,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 74.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 24.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 74.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 24.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 3,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 857.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 8,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 862.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 112.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 443.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 93.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 507.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 3,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 1986,
+   "window_accuracy": 0.902801798685576,
+   "hold": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 7,
+    "median_latency_ms": 174.0
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 10,
+    "moved_on_its_own_in_rest": 5,
+    "held_through_rest": 2,
+    "median_latency_ms": 99.5
+   },
+   "decode_seconds_host": 7.115645800018683,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 757.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 557.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 3,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 810.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 360.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 291.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 9,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 12.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 396.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 346.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 174.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 124.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 99.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 49.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 358.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 308.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 26.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 74.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 24.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 146.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 46.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 125.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 75.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    }
+   ]
+  },
+  {
+   "subject": 4,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3557,
+   "window_accuracy": 0.49950504850524646,
+   "hold": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 7,
+    "median_latency_ms": 965.0
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 10,
+    "held_through_rest": 0,
+    "median_latency_ms": 172.75
+   },
+   "decode_seconds_host": 6.164452299941331,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1266.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 166.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1529.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 179.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 8,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1131.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 1081.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 52.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 2.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 409.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 30.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 3,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 973.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 323.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 9,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 142.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 42.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 270.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 11,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 965.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 615.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 53.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 3.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 79.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 29.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 5,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3182,
+   "window_accuracy": 0.6217959599388898,
+   "hold": {
+    "attempts": 12,
+    "reached": 8,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 6,
+    "median_latency_ms": 95.5
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 10,
+    "moved_on_its_own_in_rest": 8,
+    "held_through_rest": 2,
+    "median_latency_ms": 51.75
+   },
+   "decode_seconds_host": 4.753852100111544,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 690.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 90.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 196.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 46.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 84.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 34.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 82.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 32.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 513.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 238.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 38.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 3262.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 82.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 32.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 995.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 117.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 11,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 76.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 26.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 107.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 57.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 6,
+   "channels": 10,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3543,
+   "window_accuracy": 0.4696758798965997,
+   "hold": {
+    "attempts": 12,
+    "reached": 11,
+    "reached_first_try": 11,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 9,
+    "median_latency_ms": 282.5
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 10,
+    "held_through_rest": 0,
+    "median_latency_ms": 28.25
+   },
+   "decode_seconds_host": 7.022218799917027,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 282.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 32.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 413.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 13.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 63.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 13.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 95.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 45.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 299.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 249.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 18,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 554.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 154.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 24,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 2129.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 29.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 27,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 146.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 15,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1814.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 14.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 17,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 77.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 27.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 14,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 71.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 21.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 72.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 22.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 7,
+   "channels": 10,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3477,
+   "window_accuracy": 0.20118343195266272,
+   "hold": {
+    "attempts": 12,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 4,
+    "median_latency_ms": 1182.0
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 189.25
+   },
+   "decode_seconds_host": 3.3706273999996483,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 2.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 21,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 33.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 20,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 473.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 20,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 5189.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 1639.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 23,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 114.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 17,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 190.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 25,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 538.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 14,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 188.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 23,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 30.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 21,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 864.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 464.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 20,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 919.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 69.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 12,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1444.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 344.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 15,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 8,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3043,
+   "window_accuracy": 0.40617407460340144,
+   "hold": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 8,
+    "median_latency_ms": 296.5
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 10,
+    "held_through_rest": 0,
+    "median_latency_ms": 143.0
+   },
+   "decode_seconds_host": 5.056903999997303,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 337.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 187.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 3,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 453.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 303.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 141.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 41.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 32,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 183.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 83.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1277.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 1027.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 16,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1135.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 185.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 15,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 255.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 5.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1305.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 5.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 195.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 582.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 195.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 45.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 201.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 101.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 9,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 2866,
+   "window_accuracy": 0.7246357074765082,
+   "hold": {
+    "attempts": 12,
+    "reached": 8,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 7,
+    "median_latency_ms": 246.5
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 11,
+    "moved_on_its_own_in_rest": 7,
+    "held_through_rest": 1,
+    "median_latency_ms": 159.75
+   },
+   "decode_seconds_host": 5.930235899984837,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1392.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 492.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 1000.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 850.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 177.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 77.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 269.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 123.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 23.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 315.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 165.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 20.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 11,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 578.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 528.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 188.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 154.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 73.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 23.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 59.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 9.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 10,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 3376,
+   "window_accuracy": 0.41872632148655964,
+   "hold": {
+    "attempts": 12,
+    "reached": 7,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 3,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 4,
+    "median_latency_ms": 115.0
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 11,
+    "held_through_rest": 0,
+    "median_latency_ms": 78.75
+   },
+   "decode_seconds_host": 8.502721299882978,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 442.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 92.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 12,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 1372.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 664.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 14.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 139.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 7,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 360.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 115.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 65.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 5,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 21.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 14,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": true,
+      "latency_ms": 50.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 0.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 77.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 27.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 948.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 898.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 97.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 47.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 2416.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    }
+   ]
+  },
+  {
+   "subject": 11,
+   "channels": 12,
+   "grips_scored": [
+    "rest",
+    "open",
+    "power",
+    "tripod",
+    "pinch",
+    "lateral",
+    "point"
+   ],
+   "train_windows": 2965,
+   "window_accuracy": 0.5599547511312217,
+   "hold": {
+    "attempts": 12,
+    "reached": 8,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 5,
+    "median_latency_ms": 189.25
+   },
+   "raw": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 8,
+    "moved_on_its_own_in_rest": 8,
+    "held_through_rest": 3,
+    "median_latency_ms": 109.75
+   },
+   "decode_seconds_host": 10.963038000045344,
+   "attempts": [
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 680.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 480.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 1,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "open",
+     "hold": {
+      "reached": true,
+      "latency_ms": 216.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 66.0,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 10,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 56.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 6.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "power",
+     "hold": {
+      "reached": true,
+      "latency_ms": 557.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 107.0,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": true,
+      "latency_ms": 238.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 38.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "tripod",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 235.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 16,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 369.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 6,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "pinch",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 181.5,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 9,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 83.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 33.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     }
+    },
+    {
+     "grip": "lateral",
+     "hold": {
+      "reached": true,
+      "latency_ms": 90.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": true
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 40.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": true,
+      "latency_ms": 162.5,
+      "wrong_first": false,
+      "let_go": false,
+      "rest_self_moves": 2,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 112.5,
+      "wrong_first": false,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    },
+    {
+     "grip": "point",
+     "hold": {
+      "reached": false,
+      "latency_ms": null,
+      "wrong_first": true,
+      "let_go": false,
+      "rest_self_moves": 0,
+      "held_through_rest": false
+     },
+     "raw": {
+      "reached": true,
+      "latency_ms": 149.0,
+      "wrong_first": true,
+      "let_go": true,
+      "rest_self_moves": 4,
+      "held_through_rest": false
+     }
+    }
+   ]
+  }
+ ],
+ "total": {
+  "hold": {
+   "attempts": 126,
+   "reached": 87,
+   "reached_first_try": 87,
+   "let_go_during_attempt": 16,
+   "moved_on_its_own_in_rest": 8,
+   "held_through_rest": 66,
+   "median_latency_ms": 238.5
+  },
+  "raw": {
+   "attempts": 126,
+   "reached": 126,
+   "reached_first_try": 69,
+   "let_go_during_attempt": 116,
+   "moved_on_its_own_in_rest": 99,
+   "held_through_rest": 8
+  },
+  "mean_window_accuracy": 0.5656755917393211
+ }
+}

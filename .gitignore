@@ -1,0 +1,16 @@
+# Datasets are downloaded by scripts/fetch_ninapro.sh, never committed
+data/
+# Scratch: fetched web pages, notes, intermediate files
+tmp/
+.venv/
+__pycache__/
+*.pyc
+build/
+build-*/
+*.o
+*.a
+# QNX SDP and images live outside the repo
+qnx800/
+*.img
+*.ifs
+results/tmp_*
