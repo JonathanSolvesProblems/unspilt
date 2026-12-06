@@ -168,9 +168,13 @@ scored by [host/score_qnx.py](host/score_qnx.py)):
 | Fault | Grip held |
 |---|---|
 | Crash (SIGSEGV), SLM restarts the decoder | 20 of 20 |
-| Hang, the hand controller kills it, SLM restarts it | 20 of 20 |
+| Hang, the hand controller kills it after 400 ms, SLM restarts it | 20 of 20 |
 | Garbage: 20 decisions of random grips at full confidence | 20 of 20 |
 | Late: 10 decisions sent 200 ms late, all ignored | 19 of 19 |
+
+Restart times are left out on purpose: they would time SLM, which is QNX middleware, and
+the QNX Everywhere licence (section 4.6(i)) excludes performance evaluations of QNX-provided
+software.
 
 Two more runs with the same 79 faults: one with the hand controller's watchdog off, one
 with the hand acting on every decoder output as it arrives (no deadline, no grip rules):
@@ -185,6 +189,11 @@ with the hand acting on every decoder output as it arrives (no deadline, no grip
 With the watchdog off, the first hang never ends: the hand keeps its grip, but the decoder
 never decides again, so the hand stays in that grip for the rest of the recording. Acting
 on every output, the grip held through 5 of the 79 faults.
+
+**On the Raspberry Pi 4 (Dec 6)**, QNX 8.0 quick start image: the same 44 runs
+([scripts/pi_eval.sh](scripts/pi_eval.sh), [results/pi/report.json](results/pi/report.json))
+give the same grip results in every mode, and the clean runs match the Python reference
+decision for decision in all 11.
 
 **Under an enforced security policy** (a second QEMU image, `--secpol=secure`): the policy
 is the one QNX's `secpolgenerate` recorded while Unspilt ran, minus one grant, the

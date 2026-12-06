@@ -179,7 +179,9 @@
         el("rect", { x: x0 + 3, y: 6, width: Math.max(0, x1 - x0 - 6), height: 32, class: "quiet-gap" }, stripDec);
         if (x1 - x0 > 90) {
           const lab = el("text", { x: (x0 + x1) / 2, y: 27, "text-anchor": "middle", class: "quiet-label" }, stripDec);
-          lab.textContent = `quiet ${nf.format(Math.round(d.t - prev.t))} ms`;
+          // No durations here or in say(): a quiet spell's length is mostly SLM's restart time,
+          // and the QNX licence (4.6(i)) excludes timing QNX-provided software.
+          lab.textContent = "quiet";
         }
       }
       const cx = x(d.t), hgt = 6 + 30 * Math.max(0, Math.min(1, d.conf));
@@ -234,9 +236,8 @@
     const held = state.grip !== "open";
     let s;
     if (state.quietSince != null) {
-      const q = nf.format(Math.round(nowMs - state.quietSince));
       const c = causeIn(state.quietSince, nowMs);
-      s = held ? `Holding on its own for ${q} ms. ` : `Open on its own for ${q} ms. `;
+      s = held ? "Holding on its own. " : "Open on its own. ";
       if (c && c.killed && c.started) s += "Hung decoder killed and restarted.";
       else if (c && c.killed) s += "Hung decoder killed.";
       else if (c) s += "Decoder crashed; SLM restarted it.";
@@ -244,7 +245,7 @@
       else s += "The decoder is quiet.";
     } else if (state.backAfter != null && nowMs - state.backAt < 2500) {
       const still = state.backFrom === state.grip ? " The hand never moved." : "";
-      s = `${state.backCause ? "New decoder" : "Decoder"} answering after ${nf.format(Math.round(state.backAfter))} ms.${still}`;
+      s = `${state.backCause ? "New decoder" : "Decoder"} answering again.${still}`;
     } else {
       const last = state.history[state.history.length - 1];
       const since = state.gripSince != null ? (nowMs - state.gripSince) / 1000 : null;
@@ -434,6 +435,15 @@
       if (h && h.calibrating) $("say").textContent = `Make a ${h.grip} grip with your arm and hold it.`;
       else say(now);
       $("asked").textContent = h && h.recalibrate_suggested ? "The fit is drifting. A two-minute calibration will help." : "";
+      // The wearer's cue (handd -V): said on screen while the motor on the strap buzzes.
+      if (h && h.cues != null) {
+        if (state.cues != null && h.cues > state.cues) {
+          state.cueAt = now;
+          state.cueText = h.holding_alone ? " One buzz tells the wearer." : " Three buzzes ask for a recalibration.";
+        }
+        state.cues = h.cues;
+      }
+      if (state.cueAt != null && now - state.cueAt < 2500 && !(h && h.calibrating)) $("say").textContent += state.cueText;
       tally();
     };
   }

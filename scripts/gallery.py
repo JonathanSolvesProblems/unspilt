@@ -142,9 +142,8 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         f"against {n['raw_held']} when the hand acts on every output."))
 
     # 4. the failures, one row per kind
+    # No restart times: they would time SLM (QNX middleware), which licence 4.6(i) excludes.
     fs = n["faults"]
-    def ms(v):
-        return "" if v is None else (f'{v / 1000:.2f}<span class="unit">s</span>' if v >= 1000 else f'{v:.0f}<span class="unit">ms</span>')
     rows = [
         ("crash", "the decoder dies; SLM starts a new one", fs["crash"]),
         ("hang", "the hand controller kills it; SLM restarts it", fs["hang"]),
@@ -153,14 +152,15 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     ]
     trs = "".join(
         f'<tr><td class="k">{k}</td><td class="d">{html.escape(d)}</td><td class="num h">{v["held"]} of {v["planted"]}</td>'
-        f'<td class="num a">{ms(v["median_alone_ms"])}</td></tr>' for k, d, v in rows)
+        f'</tr>' for k, d, v in rows)
     s.append(("4-failures", page(
         "Pre-registered fault plan · Ninapro DB3 · QNX 8.0",
         f"{n['planted']} failures planted before the first run and the grip held through all of them",
-        f"""<table><thead><tr><th>failure</th><th></th><th>grip held</th><th>hand alone, median</th></tr></thead>
+        f"""<table><thead><tr><th>failure</th><th></th><th>grip held</th></tr></thead>
         <tbody>{trs}</tbody></table>""",
         "faults/expected.json · results/qnx/report.json",
-        """table { position: absolute; left: 72px; right: 72px; top: 330px; border-collapse: collapse; font-size: 30px; }
+        """table { position: absolute; left: 72px; width: calc(100% - 144px); top: 330px; border-collapse: collapse; font-size: 30px; }
+           th:last-child, .h { text-align: right; }
            th { text-align: left; font-weight: 500; font-size: 19px; color: var(--ink-2); padding: 0 0 14px; }
            td { padding: 26px 0; border-top: 1px solid var(--rule); vertical-align: baseline; }
            .k { font-family: var(--font-display); font-weight: 700; font-size: 40px; width: 200px; }
