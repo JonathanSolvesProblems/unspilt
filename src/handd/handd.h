@@ -29,11 +29,19 @@ typedef struct {
     uint64_t last_rx_ns;      /* last decision (or hello) */
     uint64_t last_alive_ns;   /* last message of any kind from the decoder */
     uint64_t max_age_ns;     /* oldest decision accepted on time, since start */
+    uint64_t cues;            /* times the wearer's cue fired (cue.c) */
     const char *output;
 } hand_status_t;
 
 extern hand_status_t   g_status;
 extern pthread_mutex_t g_status_lock;
+
+/* The fit has drifted: after a minute of decisions (at 20 a second), the slow confidence
+ * average is under one half. /dev/hand reports it and the cue buzzes for it. */
+static inline int hand_recal_suggested(const hand_status_t *s)
+{
+    return s->decisions > 600 && s->conf_ema < 0.5;
+}
 
 /* One decision as handled, for the log. Single producer (control thread), single
  * consumer (logger thread). */
@@ -55,6 +63,7 @@ extern _Atomic uint32_t  g_log_head, g_log_tail;
 void log_push(const hand_log_t *row);
 void *logger_thread(void *path);
 void *status_thread(void *arg);
+void *cue_thread(void *gpio_pin);   /* arg: (intptr_t) GPIO number, or -1 to count only */
 
 uint64_t now_ns(void);
 

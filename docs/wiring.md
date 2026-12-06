@@ -62,10 +62,13 @@ Clean the skin with rubbing alcohol first; bundle the cables with the strap ties
 
 ## PCA9685 servo board on I2C1 (address 0x40) -> `/dev/i2c1`
 
+For the hand on its own (no sensors yet), skip the breadboard: four female-to-female
+jumpers go straight from the Pi's header to the board's header row.
+
 | PCA9685 pin | Goes to |
 |---|---|
-| VCC | 3.3 V rail (logic only) |
-| GND | GND rail |
+| VCC | 3.3 V rail, or Pi pin 1 (3V3) directly (logic only) |
+| GND | GND rail, or Pi pin 6 directly |
 | SDA | Pi pin 3 (GPIO2, SDA1) |
 | SCL | Pi pin 5 (GPIO3, SCL1) |
 | V+ / GND screw terminal | On the bench: the 5 V 6 A supply (through the barrel adapter). Electrodes on skin: the 4 x AA NiMH holder's red lead to V+, black to GND. Never the Pi's 5 V pin. |
@@ -75,6 +78,23 @@ starting together do not pull the supply down.
 
 Servo channels: 0 thumb flex, 1 index, 2 middle, 3 ring, 4 little, 5 thumb rotation.
 Plug each servo with the brown or black wire towards the board's edge (GND row).
+
+## Vibration motor (the wearer's cue) on GPIO17
+
+handd buzzes it once when the hand starts holding on its own, and three times when it
+suggests recalibrating (`-V 17`, already in `config/slm-live.xml` and
+`target/start_replay.sh`). The module has its own MOS driver, so the Pi pin only switches it.
+It buzzes only when the hand has had no decision for 150 ms (the watchdog), as when the
+decoder hangs. A crash that SLM repairs faster than that, or the decoder's start-up, does
+not buzz: the new decoder's hello restarts the count, and the grip never changed.
+
+| Module pin | Goes to |
+|---|---|
+| VCC (or +) | Pi pin 2 (5 V) |
+| GND (or -) | Pi pin 14 (GND) |
+| IN (or S, SIG) | Pi pin 11 (GPIO17) |
+
+Tape it to the inside of the forearm strap, where the wearer feels it and nobody hears it.
 
 ## First check on the Pi
 

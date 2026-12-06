@@ -25,7 +25,7 @@ static int format_status(char *buf, size_t len)
         "\"silences\":%llu,\"decoder_kills\":%llu,\"decoder_starts\":%llu,\"decoder_pid\":%d,"
         "\"holding_alone\":%s,\"ms_since_decision\":%llu,\"max_age_us\":%llu,"
         "\"calibrating\":%s,\"confidence_avg\":%.3f,\"recalibrate_suggested\":%s,"
-        "\"uptime_ms\":%llu,\"output\":\"%s\"}\n",
+        "\"cues\":%llu,\"uptime_ms\":%llu,\"output\":\"%s\"}\n",
         unspilt_grip_names[s.grip], s.grip,
         s.last_cls >= 0 && s.last_cls < GRIP_COUNT ? unspilt_grip_names[s.last_cls] : "none",
         s.last_conf, s.last_end_sample, (unsigned long long)s.decisions,
@@ -35,7 +35,7 @@ static int format_status(char *buf, size_t len)
         (unsigned long long)((t - s.last_rx_ns) / 1000000ull),
         (unsigned long long)(s.max_age_ns / 1000ull),
         s.calibrating ? "true" : "false", s.conf_ema,
-        (s.decisions > 600 && s.conf_ema < 0.5) ? "true" : "false",
+        hand_recal_suggested(&s) ? "true" : "false", (unsigned long long)s.cues,
         (unsigned long long)((t - s.start_ns) / 1000000ull), s.output);
 }
 

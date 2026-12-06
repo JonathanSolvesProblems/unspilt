@@ -10,7 +10,10 @@
  * directly; a hung one never exits on its own).
  *
  *   handd [-o sim|pca9685] [-b i2c_bus] [-a addr] [-D deadline_ms] [-W watchdog_ms]
- *         [-K kill_ms] [-L log.csv] [-p priority]
+ *         [-K kill_ms] [-L log.csv] [-p priority] [-G grips.conf] [-V gpio|sim]
+ *
+ * -V turns on the wearer's cue (cue.c): a vibration motor on that GPIO buzzes when the hand
+ * starts holding on its own and when recalibration is suggested; "sim" counts cues only.
  */
 #include <errno.h>
 #include <signal.h>
@@ -75,12 +78,16 @@ int main(int argc, char **argv)
         pthread_mutexattr_destroy(&ma);
     }
     const char *kind = "sim", *log_path = "/data/unspilt/hand.csv", *grips_path = NULL;
-    int bus = 1, addr = 0x40, prio = 60, raw = 0;
+    int bus = 1, addr = 0x40, prio = 60, raw = 0, cue = 0, cue_pin = -1;
     long deadline_ms = 25, watchdog_ms = 150, kill_ms = 400;
     int opt;
-    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:G:X")) != -1) {
+    while ((opt = getopt(argc, argv, "o:b:a:D:W:K:L:p:G:V:X")) != -1) {
         switch (opt) {
         case 'o': kind = optarg; break;
+        case 'V':
+            cue = 1;
+            cue_pin = strcmp(optarg, "sim") == 0 ? -1 : atoi(optarg);
+            break;
         case 'G': grips_path = optarg; break;
         case 'b': bus = atoi(optarg); break;
         case 'a': addr = (int)strtol(optarg, NULL, 0); break;
@@ -91,7 +98,7 @@ int main(int argc, char **argv)
         case 'p': prio = atoi(optarg); break;
         case 'X': raw = 1; break;   /* ablation: act on every decision, no deadline, no grip rules */
         default:
-            fprintf(stderr, "usage: %s [-o sim|pca9685] [-b bus] [-a addr] [-D ms] [-W ms] [-K ms] [-L log] [-G grips.conf]\n", argv[0]);
+            fprintf(stderr, "usage: %s [-o sim|pca9685] [-b bus] [-a addr] [-D ms] [-W ms] [-K ms] [-L log] [-G grips.conf] [-V gpio|sim]\n", argv[0]);
             return 2;
         }
     }
@@ -146,6 +153,12 @@ int main(int argc, char **argv)
     sp.sched_priority = 10;
     pthread_attr_setschedparam(&pa, &sp);
     pthread_create(&st, &pa, status_thread, NULL);
+    if (cue) {
+        pthread_t ct;
+        sp.sched_priority = 8;
+        pthread_attr_setschedparam(&pa, &sp);
+        pthread_create(&ct, &pa, cue_thread, (void *)(intptr_t)cue_pin);
+    }
 
     struct sched_param me = { .sched_priority = prio };
     pthread_setschedparam(pthread_self(), SCHED_FIFO, &me);
