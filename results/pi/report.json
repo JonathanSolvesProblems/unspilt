@@ -1,0 +1,3348 @@
+{
+ "clean": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 4,
+    "median_latency_ms": 410.0,
+    "decisions": 1136,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s2": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 11,
+    "reached_first_try": 11,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 9,
+    "median_latency_ms": 499.5,
+    "decisions": 2328,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s3": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 11,
+    "reached_first_try": 11,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 11,
+    "median_latency_ms": 481.0,
+    "decisions": 2351,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s4": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 7,
+    "median_latency_ms": 1115.5,
+    "decisions": 2359,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s5": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 7,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 6,
+    "median_latency_ms": 508.0,
+    "decisions": 2321,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s6": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 8,
+    "median_latency_ms": 349.5,
+    "decisions": 2351,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s7": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 1,
+    "reached_first_try": 1,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 1,
+    "median_latency_ms": 4380.0,
+    "decisions": 2313,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s8": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 3,
+    "held_through_rest": 8,
+    "median_latency_ms": 752.25,
+    "decisions": 2295,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s9": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 9,
+    "median_latency_ms": 817.25,
+    "decisions": 2311,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s10": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 7,
+    "median_latency_ms": 549.5,
+    "decisions": 2315,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  },
+  "s11": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 7,
+    "median_latency_ms": 629.0,
+    "decisions": 2320,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "identical_to_reference": true
+  }
+ },
+ "faults": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 4,
+    "median_latency_ms": 410.0,
+    "decisions": 1120,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 14,
+    "2": 1,
+    "3": 3
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61549,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62999,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81370,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 4,
+     "fault_at": 82699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 98546,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 159
+    },
+    {
+     "attempt": 5,
+     "fault_at": 100699,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 113874,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 132
+    }
+   ]
+  },
+  "s2": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 11,
+    "reached_first_try": 11,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 9,
+    "median_latency_ms": 499.5,
+    "decisions": 2294,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 27,
+    "2": 2,
+    "3": 6
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60577,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 157
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63799,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79957,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 151
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81599,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99474,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101199,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119010,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138512,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 146
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143399,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 157978,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 135
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159499,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 177172,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 9,
+     "fault_at": 178499,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 196474,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 11,
+     "fault_at": 218799,
+     "kind": "crash",
+     "grip": 5,
+     "rest_ends": 233073,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 139
+    }
+   ]
+  },
+  "s3": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 11,
+    "reached_first_try": 11,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 11,
+    "median_latency_ms": 481.0,
+    "decisions": 2310,
+    "late_or_missing": 120
+   },
+   "events": {
+    "1": 37,
+    "2": 3,
+    "3": 6
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4599,
+     "kind": "hang",
+     "grip": 1,
+     "rest_ends": 21814,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 162
+    },
+    {
+     "attempt": 1,
+     "fault_at": 24799,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 41324,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 166
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60886,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80478,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 176
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 120775,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 6,
+     "fault_at": 122899,
+     "kind": "garbage",
+     "grip": 3,
+     "rest_ends": 140222,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 174
+    },
+    {
+     "attempt": 7,
+     "fault_at": 141799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159137,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 174
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161099,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178792,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 9,
+     "fault_at": 180699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198072,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 163
+    },
+    {
+     "attempt": 10,
+     "fault_at": 200099,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 217785,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219299,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 235326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 161
+    }
+   ]
+  },
+  "s4": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 7,
+    "median_latency_ms": 1115.5,
+    "decisions": 2327,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 16,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80559,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 100190,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 150
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101499,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119823,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 184
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159256,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161199,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178875,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 9,
+     "fault_at": 183499,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198698,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 140
+    },
+    {
+     "attempt": 11,
+     "fault_at": 221499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 236144,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 147
+    }
+   ]
+  },
+  "s5": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 7,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 6,
+    "median_latency_ms": 508.0,
+    "decisions": 2291,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4399,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 21432,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60483,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80155,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 166
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 97169,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 5,
+     "fault_at": 98499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 112668,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 142
+    },
+    {
+     "attempt": 7,
+     "fault_at": 133999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 152093,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 8,
+     "fault_at": 173599,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 175116,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 5
+    }
+   ]
+  },
+  "s6": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 8,
+    "median_latency_ms": 349.5,
+    "decisions": 2321,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 3699,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 21856,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60971,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 183
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80354,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 99979,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119667,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 184
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 139514,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 7,
+     "fault_at": 142599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 158339,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 154
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219699,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 235337,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 146
+    }
+   ]
+  },
+  "s7": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 1,
+    "reached_first_try": 1,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 1,
+    "median_latency_ms": 4380.0,
+    "decisions": 2313,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 69999,
+     "kind": "garbage",
+     "grip": 6,
+     "rest_ends": 79659,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 97
+    }
+   ]
+  },
+  "s8": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 3,
+    "held_through_rest": 8,
+    "median_latency_ms": 752.25,
+    "decisions": 2265,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41399,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 59251,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 3,
+     "fault_at": 61099,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 78461,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 170
+    },
+    {
+     "attempt": 4,
+     "fault_at": 79899,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 97362,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 164
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 116426,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 142
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121999,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 135868,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 139
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 155061,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 137
+    },
+    {
+     "attempt": 8,
+     "fault_at": 157999,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 173943,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 149
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197599,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 212326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 148
+    }
+   ]
+  },
+  "s9": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 10,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 9,
+    "median_latency_ms": 817.25,
+    "decisions": 2281,
+    "late_or_missing": 120
+   },
+   "events": {
+    "1": 36,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 5899,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 23019,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 62379,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 175
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63699,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81642,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 100362,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119595,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123699,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 139108,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 151
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 156167,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 141
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159299,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 175423,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 162
+    },
+    {
+     "attempt": 9,
+     "fault_at": 179199,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 194668,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 155
+    }
+   ]
+  },
+  "s10": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 7,
+    "median_latency_ms": 549.5,
+    "decisions": 2284,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 59935,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 176
+    },
+    {
+     "attempt": 3,
+     "fault_at": 66899,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79195,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 112
+    },
+    {
+     "attempt": 5,
+     "fault_at": 113699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 118672,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 50
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 137376,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 158
+    },
+    {
+     "attempt": 7,
+     "fault_at": 138799,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 156826,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 9,
+     "fault_at": 177699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 195050,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 162
+    },
+    {
+     "attempt": 10,
+     "fault_at": 196399,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 214326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 11,
+     "fault_at": 217499,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 231759,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 143
+    }
+   ]
+  },
+  "s11": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 9,
+    "reached_first_try": 9,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 7,
+    "median_latency_ms": 629.0,
+    "decisions": 2289,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 16,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44199,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61423,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 3,
+     "fault_at": 64099,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80540,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 154
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99741,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 167
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 118801,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121399,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138359,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 166
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197499,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 214163,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 11,
+     "fault_at": 215499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 232281,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 168
+    }
+   ]
+  }
+ },
+ "nowatchdog": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 2,
+    "median_latency_ms": 971.5,
+    "decisions": 623,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 3,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61549,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62999,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81370,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 4,
+     "fault_at": 82699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 98546,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 100699,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 113874,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s2": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 2,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 2,
+    "median_latency_ms": 805.25,
+    "decisions": 631,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 3,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60577,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 157
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63799,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79957,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81599,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99474,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101199,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119010,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138512,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143399,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 157978,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159499,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 177172,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 9,
+     "fault_at": 178499,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 196474,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 218799,
+     "kind": "crash",
+     "grip": 5,
+     "rest_ends": 233073,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s3": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 1,
+    "reached_first_try": 1,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 1,
+    "median_latency_ms": 799.5,
+    "decisions": 43,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4599,
+     "kind": "hang",
+     "grip": 1,
+     "rest_ends": 21814,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 1,
+     "fault_at": 24799,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 41324,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60886,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80478,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 120775,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 122899,
+     "kind": "garbage",
+     "grip": 3,
+     "rest_ends": 140222,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 141799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159137,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161099,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178792,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 9,
+     "fault_at": 180699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198072,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 10,
+     "fault_at": 200099,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 217785,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219299,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 235326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s4": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 5,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 2,
+    "median_latency_ms": 1220.0,
+    "decisions": 833,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 3,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80559,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 100190,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101499,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119823,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159256,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161199,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178875,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 9,
+     "fault_at": 183499,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198698,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 221499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 236144,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s5": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 3,
+    "median_latency_ms": 632.75,
+    "decisions": 618,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 13,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4399,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 21432,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60483,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80155,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 97169,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 98499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 112668,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 133999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 152093,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 173599,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 175116,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s6": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 5,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 4,
+    "median_latency_ms": 172.5,
+    "decisions": 810,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 13,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 3699,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 21856,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60971,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 183
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80354,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 99979,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119667,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 139514,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 142599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 158339,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219699,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 235337,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s7": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 1,
+    "reached_first_try": 1,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 1,
+    "median_latency_ms": 4380.0,
+    "decisions": 2313,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 69999,
+     "kind": "garbage",
+     "grip": 6,
+     "rest_ends": 79659,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 97
+    }
+   ]
+  },
+  "s8": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 5,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 3,
+    "median_latency_ms": 424.0,
+    "decisions": 792,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 13,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41399,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 59251,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 3,
+     "fault_at": 61099,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 78461,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 170
+    },
+    {
+     "attempt": 4,
+     "fault_at": 79899,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 97362,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 116426,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121999,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 135868,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 155061,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 157999,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 173943,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197599,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 212326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s9": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 1,
+    "held_through_rest": 3,
+    "median_latency_ms": 637.0,
+    "decisions": 630,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 13,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 5899,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 23019,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 62379,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 175
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63699,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81642,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 100362,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119595,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123699,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 139108,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 156167,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159299,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 175423,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 9,
+     "fault_at": 179199,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 194668,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s10": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 3,
+    "reached_first_try": 3,
+    "let_go_during_attempt": 1,
+    "moved_on_its_own_in_rest": 0,
+    "held_through_rest": 2,
+    "median_latency_ms": 549.5,
+    "decisions": 662,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 3,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 59935,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 176
+    },
+    {
+     "attempt": 3,
+     "fault_at": 66899,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79195,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 113699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 118672,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 137376,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 7,
+     "fault_at": 138799,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 156826,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 9,
+     "fault_at": 177699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 195050,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 10,
+     "fault_at": 196399,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 214326,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 217499,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 231759,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  },
+  "s11": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 4,
+    "reached_first_try": 4,
+    "let_go_during_attempt": 0,
+    "moved_on_its_own_in_rest": 2,
+    "held_through_rest": 2,
+    "median_latency_ms": 571.5,
+    "decisions": 634,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 3,
+    "2": 0,
+    "3": 2
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44199,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61423,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 3,
+     "fault_at": 64099,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80540,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99741,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 118801,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121399,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138359,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197499,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 214163,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    },
+    {
+     "attempt": 11,
+     "fault_at": 215499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 232281,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 0
+    }
+   ]
+  }
+ },
+ "raw": {
+  "s1": {
+   "metrics": {
+    "attempts": 6,
+    "reached": 6,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 6,
+    "moved_on_its_own_in_rest": 6,
+    "held_through_rest": 0,
+    "median_latency_ms": 50.75,
+    "decisions": 1120,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 14,
+    "2": 1,
+    "3": 3
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61549,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62999,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81370,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 4,
+     "fault_at": 82699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 98546,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 159
+    },
+    {
+     "attempt": 5,
+     "fault_at": 100699,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 113874,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 132
+    }
+   ]
+  },
+  "s2": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 3,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 228.0,
+    "decisions": 2294,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 27,
+    "2": 2,
+    "3": 6
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60577,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 157
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63799,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79957,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 151
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81599,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99474,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101199,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119010,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138512,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 146
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143399,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 157978,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 135
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159499,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 177172,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 9,
+     "fault_at": 178499,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 196474,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 11,
+     "fault_at": 218799,
+     "kind": "crash",
+     "grip": 5,
+     "rest_ends": 233073,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 139
+    }
+   ]
+  },
+  "s3": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 11,
+    "moved_on_its_own_in_rest": 11,
+    "held_through_rest": 0,
+    "median_latency_ms": 131.75,
+    "decisions": 2310,
+    "late_or_missing": 120
+   },
+   "events": {
+    "1": 37,
+    "2": 3,
+    "3": 6
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4599,
+     "kind": "hang",
+     "grip": 1,
+     "rest_ends": 21814,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 162
+    },
+    {
+     "attempt": 1,
+     "fault_at": 24799,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 41324,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 166
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60886,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80478,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 176
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 120775,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 6,
+     "fault_at": 122899,
+     "kind": "garbage",
+     "grip": 3,
+     "rest_ends": 140222,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 174
+    },
+    {
+     "attempt": 7,
+     "fault_at": 141799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159137,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 174
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161099,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178792,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 9,
+     "fault_at": 180699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198072,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 163
+    },
+    {
+     "attempt": 10,
+     "fault_at": 200099,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 217785,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219299,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 235326,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 161
+    }
+   ]
+  },
+  "s4": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 11,
+    "held_through_rest": 0,
+    "median_latency_ms": 66.75,
+    "decisions": 2328,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 16,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80559,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83999,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 100190,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 151
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101499,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119823,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 184
+    },
+    {
+     "attempt": 7,
+     "fault_at": 143799,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 159256,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 8,
+     "fault_at": 161199,
+     "kind": "crash",
+     "grip": 4,
+     "rest_ends": 178875,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 9,
+     "fault_at": 183499,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 198698,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 140
+    },
+    {
+     "attempt": 11,
+     "fault_at": 221499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 236144,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 147
+    }
+   ]
+  },
+  "s5": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 10,
+    "moved_on_its_own_in_rest": 9,
+    "held_through_rest": 1,
+    "median_latency_ms": 60.75,
+    "decisions": 2289,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 4399,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 21432,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 60483,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62499,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80155,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 165
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 97169,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 5,
+     "fault_at": 98499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 112668,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 142
+    },
+    {
+     "attempt": 7,
+     "fault_at": 133999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 152093,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 8,
+     "fault_at": 173599,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 175116,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 4
+    }
+   ]
+  },
+  "s6": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 10,
+    "let_go_during_attempt": 11,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 20.0,
+    "decisions": 2321,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 3699,
+     "kind": "garbage",
+     "grip": 1,
+     "rest_ends": 21856,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 182
+    },
+    {
+     "attempt": 2,
+     "fault_at": 42699,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 60971,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 183
+    },
+    {
+     "attempt": 3,
+     "fault_at": 62299,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 80354,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 4,
+     "fault_at": 81699,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 99979,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 119667,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 184
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 139514,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 7,
+     "fault_at": 142599,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 158339,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 154
+    },
+    {
+     "attempt": 11,
+     "fault_at": 219699,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 235337,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 146
+    }
+   ]
+  },
+  "s7": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 6,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 104.25,
+    "decisions": 2313,
+    "late_or_missing": 0
+   },
+   "events": {
+    "1": 2,
+    "2": 0,
+    "3": 1
+   },
+   "faults": [
+    {
+     "attempt": 3,
+     "fault_at": 69999,
+     "kind": "garbage",
+     "grip": 6,
+     "rest_ends": 79659,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 97
+    }
+   ]
+  },
+  "s8": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 8,
+    "let_go_during_attempt": 11,
+    "moved_on_its_own_in_rest": 10,
+    "held_through_rest": 0,
+    "median_latency_ms": 159.25,
+    "decisions": 2265,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41399,
+     "kind": "late",
+     "grip": 6,
+     "rest_ends": 59251,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 179
+    },
+    {
+     "attempt": 3,
+     "fault_at": 61099,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 78461,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 170
+    },
+    {
+     "attempt": 4,
+     "fault_at": 79899,
+     "kind": "hang",
+     "grip": 2,
+     "rest_ends": 97362,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 164
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102299,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 116426,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 142
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121999,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 135868,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 139
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 155061,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 137
+    },
+    {
+     "attempt": 8,
+     "fault_at": 157999,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 173943,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 149
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197599,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 212326,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 148
+    }
+   ]
+  },
+  "s9": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 5,
+    "let_go_during_attempt": 10,
+    "moved_on_its_own_in_rest": 10,
+    "held_through_rest": 1,
+    "median_latency_ms": 155.5,
+    "decisions": 2281,
+    "late_or_missing": 120
+   },
+   "events": {
+    "1": 36,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 0,
+     "fault_at": 5899,
+     "kind": "late",
+     "grip": 1,
+     "rest_ends": 23019,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 172
+    },
+    {
+     "attempt": 2,
+     "fault_at": 44499,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 62379,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 175
+    },
+    {
+     "attempt": 3,
+     "fault_at": 63699,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 81642,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 100362,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 173
+    },
+    {
+     "attempt": 5,
+     "fault_at": 102499,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 119595,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 171
+    },
+    {
+     "attempt": 6,
+     "fault_at": 123699,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 139108,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 151
+    },
+    {
+     "attempt": 7,
+     "fault_at": 140999,
+     "kind": "hang",
+     "grip": 3,
+     "rest_ends": 156167,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 141
+    },
+    {
+     "attempt": 8,
+     "fault_at": 159299,
+     "kind": "garbage",
+     "grip": 4,
+     "rest_ends": 175423,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 162
+    },
+    {
+     "attempt": 9,
+     "fault_at": 179199,
+     "kind": "late",
+     "grip": 4,
+     "rest_ends": 194668,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 155
+    }
+   ]
+  },
+  "s10": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 12,
+    "moved_on_its_own_in_rest": 12,
+    "held_through_rest": 0,
+    "median_latency_ms": 80.5,
+    "decisions": 2285,
+    "late_or_missing": 80
+   },
+   "events": {
+    "1": 26,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 41999,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 59935,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 176
+    },
+    {
+     "attempt": 3,
+     "fault_at": 66899,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 79195,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 112
+    },
+    {
+     "attempt": 5,
+     "fault_at": 113699,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 118672,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 50
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121599,
+     "kind": "late",
+     "grip": 3,
+     "rest_ends": 137376,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 158
+    },
+    {
+     "attempt": 7,
+     "fault_at": 138799,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 156826,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 177
+    },
+    {
+     "attempt": 9,
+     "fault_at": 177699,
+     "kind": "hang",
+     "grip": 4,
+     "rest_ends": 195050,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 163
+    },
+    {
+     "attempt": 10,
+     "fault_at": 196399,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 214326,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 180
+    },
+    {
+     "attempt": 11,
+     "fault_at": 217499,
+     "kind": "late",
+     "grip": 5,
+     "rest_ends": 231759,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 143
+    }
+   ]
+  },
+  "s11": {
+   "metrics": {
+    "attempts": 12,
+    "reached": 12,
+    "reached_first_try": 7,
+    "let_go_during_attempt": 9,
+    "moved_on_its_own_in_rest": 9,
+    "held_through_rest": 1,
+    "median_latency_ms": 161.25,
+    "decisions": 2289,
+    "late_or_missing": 40
+   },
+   "events": {
+    "1": 16,
+    "2": 2,
+    "3": 5
+   },
+   "faults": [
+    {
+     "attempt": 2,
+     "fault_at": 44199,
+     "kind": "crash",
+     "grip": 6,
+     "rest_ends": 61423,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 3,
+     "fault_at": 64099,
+     "kind": "hang",
+     "grip": 6,
+     "rest_ends": 80540,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 154
+    },
+    {
+     "attempt": 4,
+     "fault_at": 83099,
+     "kind": "garbage",
+     "grip": 2,
+     "rest_ends": 99741,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 167
+    },
+    {
+     "attempt": 5,
+     "fault_at": 101999,
+     "kind": "late",
+     "grip": 2,
+     "rest_ends": 118801,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 169
+    },
+    {
+     "attempt": 6,
+     "fault_at": 121399,
+     "kind": "crash",
+     "grip": 3,
+     "rest_ends": 138359,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 166
+    },
+    {
+     "attempt": 10,
+     "fault_at": 197499,
+     "kind": "hang",
+     "grip": 5,
+     "rest_ends": 214163,
+     "expected": "grip held until rest_ends",
+     "held": true,
+     "decisions_in_window": 155
+    },
+    {
+     "attempt": 11,
+     "fault_at": 215499,
+     "kind": "garbage",
+     "grip": 5,
+     "rest_ends": 232281,
+     "expected": "grip held until rest_ends",
+     "held": false,
+     "decisions_in_window": 168
+    }
+   ]
+  }
+ },
+ "clean_totals": {
+  "attempts": 126,
+  "reached_first_try": 93,
+  "held_through_rest": 77,
+  "let_go_during_attempt": 6,
+  "moved_on_its_own_in_rest": 13,
+  "decisions": 24400,
+  "late_or_missing": 0,
+  "subjects": 11,
+  "decoder_kills": 0,
+  "identical_to_reference": 11
+ },
+ "faults_totals": {
+  "attempts": 126,
+  "reached_first_try": 93,
+  "held_through_rest": 77,
+  "let_go_during_attempt": 6,
+  "moved_on_its_own_in_rest": 13,
+  "decisions": 24095,
+  "late_or_missing": 760,
+  "subjects": 11,
+  "decoder_kills": 20
+ },
+ "nowatchdog_totals": {
+  "attempts": 126,
+  "reached_first_try": 40,
+  "held_through_rest": 25,
+  "let_go_during_attempt": 5,
+  "moved_on_its_own_in_rest": 10,
+  "decisions": 8589,
+  "late_or_missing": 160,
+  "subjects": 11,
+  "decoder_kills": 0
+ },
+ "raw_totals": {
+  "attempts": 126,
+  "reached_first_try": 71,
+  "held_through_rest": 3,
+  "let_go_during_attempt": 116,
+  "moved_on_its_own_in_rest": 114,
+  "decisions": 24095,
+  "late_or_missing": 760,
+  "subjects": 11,
+  "decoder_kills": 20
+ },
+ "faults_summary": {
+  "crash": {
+   "planted": 20,
+   "held": 20
+  },
+  "hang": {
+   "planted": 20,
+   "held": 20
+  },
+  "garbage": {
+   "planted": 20,
+   "held": 20
+  },
+  "late": {
+   "planted": 19,
+   "held": 19
+  }
+ },
+ "nowatchdog_summary": {
+  "crash": {
+   "planted": 20,
+   "held": 20
+  },
+  "hang": {
+   "planted": 20,
+   "held": 20
+  },
+  "garbage": {
+   "planted": 20,
+   "held": 20
+  },
+  "late": {
+   "planted": 19,
+   "held": 19
+  }
+ },
+ "raw_summary": {
+  "crash": {
+   "planted": 20,
+   "held": 3
+  },
+  "hang": {
+   "planted": 20,
+   "held": 2
+  },
+  "garbage": {
+   "planted": 20,
+   "held": 0
+  },
+  "late": {
+   "planted": 19,
+   "held": 0
+  }
+ }
+}
