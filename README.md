@@ -122,7 +122,7 @@ rebuild. Not yet run on the Pi.
 | Security policy | [config/secpol/](config/secpol/): recorded by `secpolgenerate`, enforced with `--secpol=secure`; each component starts in its own type from SLM; the decoder's type is refused the I2C bus ([target/secpol_check.sh](target/secpol_check.sh)) |
 | Startup and boot | [scripts/qemu_boot.sh](scripts/qemu_boot.sh): mkqnximage snippets ([image/qemu/](image/qemu/)) make the system's own SLM start Unspilt at boot, typed, under its enforced policy |
 | System logging | handd posts each decoder silence, kill and restart to slog2 (`slog2info -b unspilt_hand`) from its lowest-priority thread ([src/handd/status.c](src/handd/status.c)) |
-| Hardware drivers | MCP3208 ADC over io-spi ([src/emgd/source_mcp3208.c](src/emgd/source_mcp3208.c)); PCA9685 over the I2C resource manager ([src/handd/hand_output.c](src/handd/hand_output.c)) |
+| Hardware drivers | MCP3008 or MCP3208 ADC over io-spi, raw or envelope sensors ([src/emgd/source_mcp3208.c](src/emgd/source_mcp3208.c)); PCA9685 over the I2C resource manager ([src/handd/hand_output.c](src/handd/hand_output.c)) |
 
 ## Results so far
 

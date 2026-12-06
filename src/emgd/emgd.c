@@ -12,7 +12,7 @@
  * so the sample path takes no locks.
  *
  *   emgd -s stream.unsp [-l] [-P]        replay a stream (-l loop, -P start paused)
- *   emgd -a [-b bus] [-d dev] [-c ch] [-r rate]   live MCP3208 on SPI
+ *   emgd -a [-A 3208|3008] [-E] [-b bus] [-d dev] [-c ch] [-r rate]   live ADC on SPI
  */
 #include <errno.h>
 #include <stdint.h>
@@ -218,7 +218,8 @@ static void usage(const char *p)
 {
     fprintf(stderr,
             "usage: %s -s stream.unsp [-l] [-P]\n"
-            "       %s -a [-b spi_bus] [-d spi_dev] [-c channels] [-r rate_hz]\n", p, p);
+            "       %s -a [-A 3208|3008] [-E] [-b spi_bus] [-d spi_dev] [-c channels] [-r rate_hz]\n"
+            "  -E  the sensors output an envelope (Muscle Sensor V3 type): keep the level\n", p, p);
     exit(2);
 }
 
@@ -228,8 +229,18 @@ int main(int argc, char **argv)
     int live = 0, loop = 0, paused = 0, bus = 0, dev = 0, prio = 50;
     uint32_t n_ch = 8, rate = 1000;
     int opt;
-    while ((opt = getopt(argc, argv, "s:laPb:d:c:r:p:")) != -1) {
+    while ((opt = getopt(argc, argv, "s:laPA:Eb:d:c:r:p:")) != -1) {
         switch (opt) {
+        case 'E': setenv("UNSPILT_EMG_ENVELOPE", "1", 1); break;
+        case 'A':  /* which ADC: 3208 (12-bit, default) or 3008 (10-bit, same pins) */
+            if (strcmp(optarg, "3008") == 0) {
+                setenv("UNSPILT_MCP3008", "1", 1);
+            } else if (strcmp(optarg, "3208") == 0) {
+                unsetenv("UNSPILT_MCP3008");
+            } else {
+                usage(argv[0]);
+            }
+            break;
         case 's': stream = optarg; break;
         case 'l': loop = 1; break;
         case 'a': live = 1; break;
@@ -247,7 +258,8 @@ int main(int argc, char **argv)
     }
     if (stream ? emg_source_replay_open(&g_src, stream, loop) != 0
                : emg_source_mcp3208_open(&g_src, bus, dev, n_ch, rate, 3.3) != 0) {
-        fprintf(stderr, "emgd: cannot open the %s source\n", stream ? stream : "MCP3208");
+        fprintf(stderr, "emgd: cannot open the %s source\n",
+                stream ? stream : getenv("UNSPILT_MCP3008") ? "MCP3008" : "MCP3208");
         return 1;
     }
 

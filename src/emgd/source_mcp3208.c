@@ -1,9 +1,11 @@
 /* Live source: 8 EMG sensors on an MCP3208 (12-bit) or MCP3008 (10-bit) ADC, on the
  * Raspberry Pi's SPI bus through QNX's io-spi (/dev/io-spi/spiB/devD).
  *
- * Each frame reads every channel once (one 3-byte exchange per channel). The sensors'
- * outputs sit on a DC bias (OYMotion: 1.5 V), which a slow per-channel average removes,
- * so the decoder sees the same zero-mean signal shape as the recordings it learned from.
+ * Each frame reads every channel once (one 3-byte exchange per channel). Two kinds of sensor:
+ *  - raw EMG on a DC bias (OYMotion: 1.5 V): a slow per-channel average removes the bias, so
+ *    the decoder sees the same zero-mean signal shape as the recordings it learned from;
+ *  - envelope sensors (Muscle Sensor V3 type, UNSPILT_EMG_ENVELOPE set, emgd -E): the level
+ *    itself is the signal, so nothing is removed. A 1 s average would erase a held grip.
  * SPI calls follow QNX's hardware-component-samples (Apache-2.0), common/rpi_spi. */
 #include "emg_source.h"
 #include "emg_dcmd.h"
@@ -24,6 +26,7 @@
 typedef struct {
     int fd;
     int bits;                       /* 12 for MCP3208, 10 for MCP3008 */
+    int envelope;                   /* sensors output an envelope: keep the level */
     int32_t dc[UNSPILT_MAX_CH];     /* bias estimate, in counts << DC_SHIFT */
     int primed;
     struct {
@@ -69,12 +72,16 @@ static int mcp_read(emg_source_t *src, uint64_t index, unspilt_frame_t *out)
         if (mcp_read_channel(m, (int)c, &v) != 0) {
             return -1;
         }
-        if (!m->primed) {
-            m->dc[c] = v << DC_SHIFT;
+        int centred = v;
+        if (!m->envelope) {
+            if (!m->primed) {
+                m->dc[c] = v << DC_SHIFT;
+            }
+            m->dc[c] += v - (m->dc[c] >> DC_SHIFT);
+            centred = v - (m->dc[c] >> DC_SHIFT);
         }
-        m->dc[c] += v - (m->dc[c] >> DC_SHIFT);
-        int centred = v - (m->dc[c] >> DC_SHIFT);
-        out->ch[c] = (int16_t)(centred * (m->bits == 12 ? 8 : 32));  /* scale to about +-16k */
+        /* scale to about +-16k (raw) or 0 to 32k (envelope); both fit int16 */
+        out->ch[c] = (int16_t)(centred * (m->bits == 12 ? 8 : 32));
     }
     m->primed = 1;
     return 0;
@@ -100,6 +107,7 @@ int emg_source_mcp3208_open(emg_source_t *src, int spi_bus, int spi_dev, uint32_
         return -1;
     }
     m->bits = getenv("UNSPILT_MCP3008") ? 10 : 12;
+    m->envelope = getenv("UNSPILT_EMG_ENVELOPE") != NULL;
     m->fd = open(path, O_RDWR);
     if (m->fd < 0) {
         perror(path);

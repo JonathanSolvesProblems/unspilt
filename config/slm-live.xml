@@ -12,7 +12,7 @@
   </SLM:component>
   <SLM:component name="unspilt_emg">
     <SLM:command>/data/unspilt/bin/emgd</SLM:command>
-    <SLM:args>-a -b 0 -d 0 -c 8 -r 1000</SLM:args>
+    <SLM:args>-a -A 3008 -E -b 0 -d 0 -c 8 -r 1000</SLM:args>
     <SLM:priority>50f</SLM:priority>
     <SLM:repair>restart</SLM:repair>
     <SLM:stderr iomode="a">/data/unspilt/logs/emgd.err</SLM:stderr>
