@@ -15,6 +15,10 @@ qnx800/
 *.ifs
 results/tmp_*
 streams/
+# Demo video raw footage and terminal recordings, recorded as the build happens
+broll/
+*.webm
+*.edit-plan.json
 
 # design working files: keep provenance and notes, not every variant
 .design/brand/art/*.png
