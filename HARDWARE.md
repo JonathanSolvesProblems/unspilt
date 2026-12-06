@@ -98,14 +98,20 @@ they arrive in time.
    card once and run its firmware update. Then put the QNX card in.
 1. Flash the QNX 8.0 Pi 4 quick start image (`com.qnx.qnx800.quickstart.rpi4` from the QNX
    Software Center, which installs it under `~/qnx80x/images`) with Raspberry Pi Imager
-   ("Use custom", then "No" to OS customisation). Add your Wi-Fi to `wpa_supplicant.conf` on
-   the boot partition before ejecting. Log in over SSH as `qnxuser`; root is `su root -c`.
+   ("Use custom", then "No" to OS customisation). Log in over SSH as `qnxuser` (password
+   `qnxuser`); qnxuser is in the sudo group. From Windows' own ssh add `-m hmac-sha2-256`.
+   Use Ethernet: on this Pi (4B rev 1.5) the image's Wi-Fi joins the network but its
+   transmissions fail (driver log: 515 `WLC event 20`, TX failures; authentication
+   time-outs at -35 dBm), so it never gets an address. Done Dec 6: QNX 8.0 boots on the
+   4 GB Pi and sees all 4 GB; `/dev/io-spi/spi0/dev0`, `/dev/i2c1` and `/dev/gpio` are there.
 2. Wire per `docs/wiring.md`: MCP3008 on SPI0 CE0; PCA9685 on I2C1 (address 0x40);
    sensors to ADC channels 0 to 7 around the forearm; servos on PCA9685 channels 0 to 5.
    The quick start image already starts both buses at boot (`/dev/io-spi/spi0/dev0`,
    `/dev/i2c1`), and it has `slm`.
 3. Run `scripts/deploy_pi.sh <pi-ip>`: builds for aarch64le, stages the files as qnxuser,
-   installs them to `/data/unspilt` with one `su root -c` (it asks for the root password).
+   installs them to `/data/unspilt` with one `sudo` (it asks for qnxuser's password).
+   `scripts/pi_eval.sh <pi-ip>` runs the full amputee evaluation on the Pi, as
+   `qemu_eval.sh` does in QEMU. `sudo /data/unspilt/start_replay.sh s3` starts the main demo.
 4. The hand on its own, before any sensor, on the 5 V 6 A supply: `handtest cycle` shows
    every grip in turn. Then for each finger, `handtest sweep <servo>` steps it from 1000 to
    2000 us; note where it is straight and where fully curled, copy `config/grips.conf` to
