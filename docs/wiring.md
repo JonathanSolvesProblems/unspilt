@@ -79,8 +79,11 @@ jumpers go straight from the Pi's header to the board's header row.
 | SCL | Pi pin 5 (GPIO3, SCL1) |
 | V+ / GND screw terminal | On the bench: the 5 V 6 A supply (through the barrel adapter). Electrodes on skin: the 4 x AA NiMH holder's red lead to V+, black to GND. Never the Pi's 5 V pin. |
 
-Put a 1000 uF electrolytic across the V+ / GND terminal (long leg to V+) so six servos
-starting together do not pull the supply down.
+The ACEIRMC boards come with a 1000 uF capacitor already soldered on (the black can beside
+the 6-pin end), so six servos starting together do not pull the supply down. Only a board
+without one needs a 1000 uF electrolytic from the kit across the V+ / GND terminal (long
+leg to V+). Only the end with that capacitor has pins; the far end carries the same six
+names on bare holes.
 
 Servo channels: 0 thumb flex, 1 index, 2 middle, 3 ring, 4 little, 5 thumb rotation.
 Plug each servo with the brown or black wire towards the board's edge (GND row).

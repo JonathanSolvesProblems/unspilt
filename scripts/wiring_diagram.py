@@ -191,9 +191,8 @@ rect(1115, 250, 425, 385, "#24406b", rx=10)
 pca_y = [295 + i * 54 for i in range(6)]
 header(1144, pca_y, ["GND", "OE", "SCL", "SDA", "VCC", "V+"], "PCA9685",
        {"OE": ("leave empty", PLUM, 700), "V+": ("leave empty (servo power)", PLUM, 700)})
-rect(1494, pca_y[0] - 22, 32, pca_y[-1] - pca_y[0] + 44, PLASTIC, rx=3, opacity=0.35)
-for y in pca_y:
-    rect(1503, y - 7, 14, 14, GOLD, rx=2, opacity=0.35)
+for y in pca_y:                                     # the far end: the same names, bare holes
+    circle(1510, y, 7, "#1a2f50", GOLD, 2, opacity=0.6)
 rect(1330, 380, 60, 60, "#151515", rx=4)                                    # the PCA9685 chip
 rect(1370, 236, 92, 36, "#2f7d4a", rx=4)                                    # screw terminal
 for sx in (1393, 1439):
@@ -205,7 +204,8 @@ for k in range(16):                                                         # se
     sx = 1180 + k * 20 + (k // 4) * 10
     for j, c in enumerate(("#e2c044", "#c0392b", "#2a2724")):
         rect(sx, 594 + j * 12, 9, 9, c, rx=1)
-text(975, 662, "The same six pins repeat on the far side. Either side works.", 14, MUTED)
+text(975, 662, "Use the end with pins, beside the big capacitor. The far end is bare holes.",
+     14, MUTED)
 
 text(975, 700, "Vibration module", 17, PLUM, 700)
 rect(1115, 715, 380, 150, "#353a44", rx=10)
@@ -245,8 +245,8 @@ text(48, 1000, "Nothing from the Pi goes to V+. OE stays empty.", 18, PLUM, 700)
 # the close-up
 rect(40, 130, 920, 820, PANEL, rx=14)
 text(60, 170, "The board's 6-pin end, close up", 22, INK, 700)
-text(60, 200, "Seen from above, screw terminal at the top. If your board prints a different "
-     "order, its names win.", 15, MUTED)
+text(60, 200, "Seen from above, screw terminal at the top: GND is the pin nearest the big "
+     "capacitor, V+ the one nearest the servo plugs.", 15, MUTED)
 rect(560, 220, 380, 680, "url(#cut)", rx=10)
 big_y = [270 + i * 110 for i in range(6)]
 rect(548, 222, 40, 646, PLASTIC, rx=4)
@@ -272,24 +272,29 @@ for y, name in zip(big_y, NAMES):
 # which end of the board
 rect(980, 130, 580, 330, PANEL, rx=14)
 text(1000, 170, "Which end", 22, INK, 700)
-text(1000, 200, "Either short end works: both carry the same six pins.", 15, MUTED)
-s, bx0, by0 = 6, 1090, 250
+text(1000, 200, "The end with pins, beside the big capacitor. The far end has the", 15, MUTED)
+text(1000, 222, "same six names on bare holes: leave it alone.", 15, MUTED)
+s, bx0, by0 = 6, 1090, 270
 rect(bx0, by0, 62.5 * s, 25.4 * s, "#24406b", rx=6)
 rect(1245, by0 - 12, 60, 26, "#2f7d4a", rx=3)                                # screw terminal
 for sx in (1260, 1290):
     circle(sx, by0 + 1, 7, METAL, "#8d8a84", 1)
 text(1312, by0 - 2, "screw terminal (servo supply)", 13, MUTED)
-rect(1250, 300, 40, 40, "#151515", rx=3)                                      # the chip
+circle(1170, by0 + 30, 22, "#151515", "#8d8a84", 1.5)                         # 1000 uF capacitor
+circle(1170, by0 + 30, 9, "#2a2724")
+text(1100, by0 - 2, "capacitor", 13, MUTED)
+rect(1250, by0 + 50, 40, 40, "#151515", rx=3)                                 # the chip
 for k in range(16):
     sx = 1132 + k * 17 + (k // 4) * 8
     for j, c in enumerate(("#e2c044", "#c0392b", "#2a2724")):
-        rect(sx, 362 + j * 10, 7, 7, c, rx=1)
-for hx, px in ((bx0 + 2, bx0 - 12), (bx0 + 62.5 * s - 12, bx0 + 62.5 * s)):
-    rect(hx, 282, 10, 92, PLASTIC, rx=2)
-    for i in range(6):
-        rect(px, 286 + i * 15.2, 12, 4, GOLD, rx=1)
-rect(bx0 - 22, 272, 42, 112, "none", rx=6, stroke=PLUM, sw=2.5)
-text(bx0 - 22, 428, "the close-up shows this end", 14, PLUM, 700)
+        rect(sx, by0 + 112 + j * 10, 7, 7, c, rx=1)
+rect(bx0 + 2, by0 + 32, 10, 92, PLASTIC, rx=2)                                # pins: this end
+for i in range(6):
+    rect(bx0 - 12, by0 + 36 + i * 15.2, 12, 4, GOLD, rx=1)
+for i in range(6):                                                            # holes: far end
+    circle(bx0 + 62.5 * s - 9, by0 + 38 + i * 15.2, 4, "#1a2f50", GOLD, 1.5)
+rect(bx0 - 22, by0 + 22, 42, 112, "none", rx=6, stroke=PLUM, sw=2.5)
+text(bx0 - 22, by0 + 172, "the close-up shows this end", 14, PLUM, 700)
 
 # the checklist
 rect(980, 480, 580, 470, PANEL, rx=14)

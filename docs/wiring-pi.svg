@@ -188,13 +188,12 @@
 <rect x="1137.0" y="558.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
 <text x="1170.0" y="571.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">V+</text>
 <text x="1222.0" y="571.0" font-size="15" font-weight="700" fill="#d08ac6" text-anchor="start">leave empty (servo power)</text>
-<rect x="1494.0" y="273.0" width="32.0" height="314.0" rx="3" fill="#141210" opacity="0.35"/>
-<rect x="1503.0" y="288.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
-<rect x="1503.0" y="342.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
-<rect x="1503.0" y="396.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
-<rect x="1503.0" y="450.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
-<rect x="1503.0" y="504.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
-<rect x="1503.0" y="558.0" width="14.0" height="14.0" rx="2" fill="#c8a650" opacity="0.35"/>
+<circle cx="1510.0" cy="295.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
+<circle cx="1510.0" cy="349.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
+<circle cx="1510.0" cy="403.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
+<circle cx="1510.0" cy="457.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
+<circle cx="1510.0" cy="511.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
+<circle cx="1510.0" cy="565.0" r="7" fill="#1a2f50" stroke="#c8a650" stroke-width="2" opacity="0.6"/>
 <rect x="1330.0" y="380.0" width="60.0" height="60.0" rx="4" fill="#151515"/>
 <rect x="1370.0" y="236.0" width="92.0" height="36.0" rx="4" fill="#2f7d4a"/>
 <circle cx="1393.0" cy="254.0" r="10" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1.5"/>
@@ -250,7 +249,7 @@
 <rect x="1510.0" y="594.0" width="9.0" height="9.0" rx="1" fill="#e2c044"/>
 <rect x="1510.0" y="606.0" width="9.0" height="9.0" rx="1" fill="#c0392b"/>
 <rect x="1510.0" y="618.0" width="9.0" height="9.0" rx="1" fill="#2a2724"/>
-<text x="975.0" y="662.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">The same six pins repeat on the far side. Either side works.</text>
+<text x="975.0" y="662.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">Use the end with pins, beside the big capacitor. The far end is bare holes.</text>
 <text x="975.0" y="700.0" font-size="17" font-weight="700" fill="#d08ac6" text-anchor="start">Vibration module</text>
 <rect x="1115.0" y="715.0" width="380.0" height="150.0" rx="10" fill="#353a44"/>
 <rect x="1128.0" y="728.0" width="32.0" height="124.0" rx="3" fill="#141210"/>

@@ -6,7 +6,7 @@
 <text x="48.0" y="1000.0" font-size="18" font-weight="700" fill="#d08ac6" text-anchor="start">Nothing from the Pi goes to V+. OE stays empty.</text>
 <rect x="40.0" y="130.0" width="920.0" height="820.0" rx="14" fill="#26231f"/>
 <text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">The board's 6-pin end, close up</text>
-<text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Seen from above, screw terminal at the top. If your board prints a different order, its names win.</text>
+<text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Seen from above, screw terminal at the top: GND is the pin nearest the big capacitor, V+ the one nearest the servo plugs.</text>
 <rect x="560.0" y="220.0" width="380.0" height="680.0" rx="10" fill="url(#cut)"/>
 <rect x="548.0" y="222.0" width="40.0" height="646.0" rx="4" fill="#141210"/>
 <rect x="448.0" y="264.0" width="100.0" height="12.0" rx="2" fill="#c8a650"/>
@@ -55,77 +55,80 @@
 <text x="90.0" y="842.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">servo power: never the Pi</text>
 <rect x="980.0" y="130.0" width="580.0" height="330.0" rx="14" fill="#26231f"/>
 <text x="1000.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">Which end</text>
-<text x="1000.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Either short end works: both carry the same six pins.</text>
-<rect x="1090.0" y="250.0" width="375.0" height="152.4" rx="6" fill="#24406b"/>
-<rect x="1245.0" y="238.0" width="60.0" height="26.0" rx="3" fill="#2f7d4a"/>
-<circle cx="1260.0" cy="251.0" r="7" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1"/>
-<circle cx="1290.0" cy="251.0" r="7" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1"/>
-<text x="1312.0" y="248.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">screw terminal (servo supply)</text>
-<rect x="1250.0" y="300.0" width="40.0" height="40.0" rx="3" fill="#151515"/>
-<rect x="1132.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1132.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1132.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1149.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1149.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1149.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1166.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1166.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1166.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1183.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1183.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1183.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1208.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1208.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1208.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1225.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1225.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1225.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1242.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1242.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1242.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1259.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1259.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1259.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1284.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1284.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1284.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1301.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1301.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1301.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1318.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1318.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1318.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1335.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1335.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1335.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1360.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1360.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1360.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1377.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1377.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1377.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1394.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1394.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1394.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1411.0" y="362.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
-<rect x="1411.0" y="372.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
-<rect x="1411.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
-<rect x="1092.0" y="282.0" width="10.0" height="92.0" rx="2" fill="#141210"/>
-<rect x="1078.0" y="286.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1078.0" y="301.2" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1078.0" y="316.4" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1078.0" y="331.6" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1078.0" y="346.8" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1078.0" y="362.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1453.0" y="282.0" width="10.0" height="92.0" rx="2" fill="#141210"/>
-<rect x="1465.0" y="286.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1465.0" y="301.2" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1465.0" y="316.4" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1465.0" y="331.6" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1465.0" y="346.8" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1465.0" y="362.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
-<rect x="1068.0" y="272.0" width="42.0" height="112.0" rx="6" fill="none" stroke="#d08ac6" stroke-width="2.5"/>
-<text x="1068.0" y="428.0" font-size="14" font-weight="700" fill="#d08ac6" text-anchor="start">the close-up shows this end</text>
+<text x="1000.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">The end with pins, beside the big capacitor. The far end has the</text>
+<text x="1000.0" y="222.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">same six names on bare holes: leave it alone.</text>
+<rect x="1090.0" y="270.0" width="375.0" height="152.4" rx="6" fill="#24406b"/>
+<rect x="1245.0" y="258.0" width="60.0" height="26.0" rx="3" fill="#2f7d4a"/>
+<circle cx="1260.0" cy="271.0" r="7" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1"/>
+<circle cx="1290.0" cy="271.0" r="7" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1"/>
+<text x="1312.0" y="268.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">screw terminal (servo supply)</text>
+<circle cx="1170.0" cy="300.0" r="22" fill="#151515" stroke="#8d8a84" stroke-width="1.5"/>
+<circle cx="1170.0" cy="300.0" r="9" fill="#2a2724"/>
+<text x="1100.0" y="268.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">capacitor</text>
+<rect x="1250.0" y="320.0" width="40.0" height="40.0" rx="3" fill="#151515"/>
+<rect x="1132.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1132.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1132.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1149.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1149.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1149.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1166.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1166.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1166.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1183.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1183.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1183.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1208.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1208.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1208.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1225.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1225.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1225.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1242.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1242.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1242.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1259.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1259.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1259.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1284.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1284.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1284.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1301.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1301.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1301.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1318.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1318.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1318.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1335.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1335.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1335.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1360.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1360.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1360.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1377.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1377.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1377.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1394.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1394.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1394.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1411.0" y="382.0" width="7.0" height="7.0" rx="1" fill="#e2c044"/>
+<rect x="1411.0" y="392.0" width="7.0" height="7.0" rx="1" fill="#c0392b"/>
+<rect x="1411.0" y="402.0" width="7.0" height="7.0" rx="1" fill="#2a2724"/>
+<rect x="1092.0" y="302.0" width="10.0" height="92.0" rx="2" fill="#141210"/>
+<rect x="1078.0" y="306.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<rect x="1078.0" y="321.2" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<rect x="1078.0" y="336.4" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<rect x="1078.0" y="351.6" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<rect x="1078.0" y="366.8" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<rect x="1078.0" y="382.0" width="12.0" height="4.0" rx="1" fill="#c8a650"/>
+<circle cx="1456.0" cy="308.0" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<circle cx="1456.0" cy="323.2" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<circle cx="1456.0" cy="338.4" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<circle cx="1456.0" cy="353.6" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<circle cx="1456.0" cy="368.8" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<circle cx="1456.0" cy="384.0" r="4" fill="#1a2f50" stroke="#c8a650" stroke-width="1.5"/>
+<rect x="1068.0" y="292.0" width="42.0" height="112.0" rx="6" fill="none" stroke="#d08ac6" stroke-width="2.5"/>
+<text x="1068.0" y="442.0" font-size="14" font-weight="700" fill="#d08ac6" text-anchor="start">the close-up shows this end</text>
 <rect x="980.0" y="480.0" width="580.0" height="470.0" rx="14" fill="#26231f"/>
 <text x="1000.0" y="520.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">Check before power</text>
 <rect x="1000.0" y="550.0" width="22.0" height="22.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
