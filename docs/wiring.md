@@ -65,6 +65,10 @@ Clean the skin with rubbing alcohol first; bundle the cables with the strap ties
 For the hand on its own (no sensors yet), skip the breadboard: four female-to-female
 jumpers go straight from the Pi's header to the board's header row.
 
+![The Pi-side jumpers: PCA9685 and vibration module](wiring-pi.svg)
+
+(Drawn by `scripts/wiring_diagram.py` from the tables below.)
+
 | PCA9685 pin | Goes to |
 |---|---|
 | VCC | 3.3 V rail, or Pi pin 1 (3V3) directly (logic only) |
