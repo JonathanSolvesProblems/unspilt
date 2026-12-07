@@ -67,6 +67,8 @@ jumpers go straight from the Pi's header to the board's header row.
 
 ![The Pi-side jumpers: PCA9685 and vibration module](wiring-pi.svg)
 
+![The PCA9685 end of the four jumpers, close up](wiring-pca9685.svg)
+
 (Drawn by `scripts/wiring_diagram.py` from the tables below.)
 
 | PCA9685 pin | Goes to |

@@ -220,3 +220,93 @@ text(975, 892, "The pin order varies between modules: go by the names.", 14, MUT
 add("</svg>")
 OUT.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
 print(OUT)
+
+
+# ---- docs/wiring-pca9685.svg: the board end of the four jumpers, close up ----------------
+OUT_PCA = OUT.with_name("wiring-pca9685.svg")
+MEANING = {"GND": "ground", "OE": "output enable", "SCL": "I2C clock", "SDA": "I2C data",
+           "VCC": "logic power, 3.3 V", "V+": "servo power"}
+PI_SAYS = {1: "the Pi's 3.3 V", 3: "the Pi's I2C data", 5: "the Pi's I2C clock",
+           6: "the Pi's ground"}
+NAMES = ["GND", "OE", "SCL", "SDA", "VCC", "V+"]
+
+svg.clear()
+add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+    f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
+add('<defs><linearGradient id="cut" x1="0" y1="0" x2="1" y2="0">'
+    '<stop offset="0.6" stop-color="#24406b" stop-opacity="1"/>'
+    '<stop offset="1" stop-color="#24406b" stop-opacity="0"/></linearGradient></defs>')
+rect(0, 0, W, H, BG)
+text(48, 66, "Unspilt: the PCA9685 end of the four jumpers", 30, INK, 700)
+text(48, 98, "The Pi ends are on. Follow each wire from its Pi pin to its free end, then push "
+     "that end onto the pin named here.", 16, MUTED)
+text(48, 1000, "Nothing from the Pi goes to V+. OE stays empty.", 18, PLUM, 700)
+
+# the close-up
+rect(40, 130, 920, 820, PANEL, rx=14)
+text(60, 170, "The board's 6-pin end, close up", 22, INK, 700)
+text(60, 200, "Seen from above, screw terminal at the top. If your board prints a different "
+     "order, its names win.", 15, MUTED)
+rect(560, 220, 380, 680, "url(#cut)", rx=10)
+big_y = [270 + i * 110 for i in range(6)]
+rect(548, 222, 40, 646, PLASTIC, rx=4)
+for y, name in zip(big_y, NAMES):
+    rect(448, y - 6, 100, 12, GOLD, rx=2)                                     # right-angle pin
+    text(612, y + 11, name, 32, "#f1eee6", 700)
+    text(712, y + 9, MEANING[name], 16, "#b8c4d8")
+    n = FROM_PI.get(("PCA9685", name))
+    if n is None:
+        add(f'<rect x="70" y="{y - 34}" width="270" height="68" rx="10" fill="none" '
+            f'stroke="{PLUM}" stroke-width="2" stroke-dasharray="8 6"/>')
+        text(90, y - 4, "nothing here", 22, PLUM, 700)
+        text(90, y + 22, "servo power: never the Pi" if name == "V+" else "leave the pin bare",
+             16, MUTED)
+        continue
+    col = WIRE[PI[n][0]]
+    line(340, y, 446, y, col, 8)                                              # the wire
+    rect(440, y - 22, 90, 44, "#151413", rx=4, stroke=col, sw=2)              # jumper housing
+    rect(70, y - 34, 270, 68, BG, rx=10, stroke=col, sw=3)
+    text(90, y - 4, f"from Pi pin {n}", 24, col, 700)
+    text(90, y + 22, PI_SAYS[n], 16, INK)
+
+# which end of the board
+rect(980, 130, 580, 330, PANEL, rx=14)
+text(1000, 170, "Which end", 22, INK, 700)
+text(1000, 200, "Either short end works: both carry the same six pins.", 15, MUTED)
+s, bx0, by0 = 6, 1090, 250
+rect(bx0, by0, 62.5 * s, 25.4 * s, "#24406b", rx=6)
+rect(1245, by0 - 12, 60, 26, "#2f7d4a", rx=3)                                # screw terminal
+for sx in (1260, 1290):
+    circle(sx, by0 + 1, 7, METAL, "#8d8a84", 1)
+text(1312, by0 - 2, "screw terminal (servo supply)", 13, MUTED)
+rect(1250, 300, 40, 40, "#151515", rx=3)                                      # the chip
+for k in range(16):
+    sx = 1132 + k * 17 + (k // 4) * 8
+    for j, c in enumerate(("#e2c044", "#c0392b", "#2a2724")):
+        rect(sx, 362 + j * 10, 7, 7, c, rx=1)
+for hx, px in ((bx0 + 2, bx0 - 12), (bx0 + 62.5 * s - 12, bx0 + 62.5 * s)):
+    rect(hx, 282, 10, 92, PLASTIC, rx=2)
+    for i in range(6):
+        rect(px, 286 + i * 15.2, 12, 4, GOLD, rx=1)
+rect(bx0 - 22, 272, 42, 112, "none", rx=6, stroke=PLUM, sw=2.5)
+text(bx0 - 22, 428, "the close-up shows this end", 14, PLUM, 700)
+
+# the checklist
+rect(980, 480, 580, 470, PANEL, rx=14)
+text(1000, 520, "Check before power", 22, INK, 700)
+rows = [(f"Pi pin {n}", WIRE[PI[n][0]], f"→  {p}")
+        for n, p in ((1, "VCC"), (3, "SDA"), (5, "SCL"), (6, "GND"))]
+rows += [("OE", PLUM, "nothing"), ("V+", PLUM, "nothing from the Pi")]
+for i, (a, col, b) in enumerate(rows):
+    y = 568 + i * 44
+    rect(1000, y - 18, 22, 22, "none", rx=4, stroke=INK, sw=2)
+    text(1038, y, a, 20, col, 700)
+    text(1140, y, b, 20, INK)
+for i, s_ in enumerate(["On the Pi, pins 1, 3 and 5 sit in a line on the inner",
+                        "row, and pin 6 is across from 5 on the edge row."]):
+    text(1000, 856 + i * 22, s_, 15, MUTED)
+text(1000, 916, "Then: servo supply on first, then the Pi.", 16, INK, 700)
+
+add("</svg>")
+OUT_PCA.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
+print(OUT_PCA)
