@@ -7,7 +7,8 @@
 #
 # Kill the decoder at any moment (`slay decoder`) to show the hand holding on its own: SLM
 # restarts it, and the wearer's cue (vibration motor on GPIO $UNSPILT_CUE, default 17)
-# buzzes once. Stop everything with `slay slm`.
+# buzzes once. Stop it with stop_demo.sh, never `slay slm`: that also stops the board's
+# boot SLM, and sshd and Wi-Fi with it.
 BASE=/data/unspilt
 S=${1:-s3}
 OUT=${2:-pca9685}
@@ -55,4 +56,5 @@ cat > /tmp/slm-unspilt-replay.xml <<EOF
 EOF
 
 SLM=$(command -v slm || echo /proc/boot/slm)
+echo $$ > /tmp/unspilt-slm.pid   # exec keeps this PID: stop_demo.sh stops this SLM only
 exec $SLM -n /dev/slm-unspilt -R 30/min /tmp/slm-unspilt-replay.xml

@@ -111,7 +111,9 @@ they arrive in time.
 3. Run `scripts/deploy_pi.sh <pi-ip>`: builds for aarch64le, stages the files as qnxuser,
    installs them to `/data/unspilt` with one `sudo` (it asks for qnxuser's password).
    `scripts/pi_eval.sh <pi-ip>` runs the full amputee evaluation on the Pi, as
-   `qemu_eval.sh` does in QEMU. `sudo /data/unspilt/start_replay.sh s3` starts the main demo.
+   `qemu_eval.sh` does in QEMU. `sudo /data/unspilt/start_replay.sh s3` starts the main demo;
+   `sudo /data/unspilt/stop_demo.sh` stops it and opens the hand. Never `slay slm`: the
+   board's boot SLM runs sshd and Wi-Fi, and that stops it too.
 4. The hand on its own, before any sensor, on the 5 V 6 A supply: `handtest cycle` shows
    every grip in turn. Then for each finger, `handtest sweep <servo>` steps it from 1000 to
    2000 us; note where it is straight and where fully curled, copy `config/grips.conf` to

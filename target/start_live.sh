@@ -20,4 +20,6 @@ if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
   sleep 1
 fi
 
+# Stop with stop_demo.sh, never `slay slm` (that also stops the board's boot SLM and sshd).
+echo $$ > /tmp/unspilt-slm.pid   # exec keeps this PID: stop_demo.sh stops this SLM only
 exec slm -n /dev/slm-unspilt -R 30/min $BASE/config/slm-live.xml

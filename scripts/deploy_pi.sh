@@ -21,7 +21,7 @@ stage=/data/home/$user/unspilt-stage
 ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web $stage/models $stage/streams"
 scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* "$user@$pi:$stage/bin/"
 scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/grips.conf "$user@$pi:$stage/config/"
-scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/start_replay.sh "$root"/target/demo_kill.py "$root"/target/secpol_check.sh "$user@$pi:$stage/"
+scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/start_replay.sh "$root"/target/stop_demo.sh "$root"/target/demo_kill.py "$root"/target/secpol_check.sh "$user@$pi:$stage/"
 scp -q -r "${t[@]}" "$root"/web/* "$user@$pi:$stage/web/"
 # The replay demo (start_replay.sh): the amputees' models, and the streams for DEMO_SUBJECTS.
 scp -q "${t[@]}" "$root"/models/*.ulda "$user@$pi:$stage/models/"
@@ -30,7 +30,7 @@ for s in ${DEMO_SUBJECTS:-s3}; do
 done
 # One root step: install, then check the two buses the drivers use are there.
 install="mkdir -p /data/unspilt/logs /data/unspilt/calib /data/unspilt/models /data/unspilt/streams && \
-  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh $stage/start_replay.sh $stage/demo_kill.py $stage/secpol_check.sh /data/unspilt/ && \
+  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh $stage/start_replay.sh $stage/stop_demo.sh $stage/demo_kill.py $stage/secpol_check.sh /data/unspilt/ && \
   cp $stage/models/* /data/unspilt/models/ && cp $stage/streams/* /data/unspilt/streams/ && \
   chmod +x /data/unspilt/*.sh /data/unspilt/bin/* && \
   ls -l /dev/io-spi/spi0 /dev/i2c1"
@@ -43,4 +43,5 @@ echo "Installed in /data/unspilt. Start the replay demo (an amputee's recording 
 echo "  ssh -t $user@$pi \"sudo /data/unspilt/start_replay.sh s3\""
 echo "or the live sensors:"
 echo "  ssh -t $user@$pi \"sudo /data/unspilt/start_live.sh\""
-echo "then open http://$pi:8080/"
+echo "then open http://$pi:8080/. Stop it with (never slay slm, which takes sshd down too):"
+echo "  ssh -t $user@$pi \"sudo /data/unspilt/stop_demo.sh\""
