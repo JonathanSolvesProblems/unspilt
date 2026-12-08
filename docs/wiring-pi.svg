@@ -3,7 +3,7 @@
 <rect x="0.0" y="0.0" width="1600.0" height="1040.0" rx="0" fill="#1d1b18"/>
 <text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: the Pi-side wiring</text>
 <text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Seven female-to-female jumpers. The colours here are a key only: any jumper colour works.</text>
-<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Wire with the Pi off and its USB-C unplugged. Then power up: the servo supply first, then the Pi, Ethernet plugged in.</text>
+<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Wire with the Pi off and its USB-C unplugged. First power-up: the Pi alone, Ethernet in, servo supply off. Servo power comes after the board check.</text>
 <text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">Nothing from the Pi goes to the PCA9685's V+. OE stays empty.</text>
 <rect x="40.0" y="130.0" width="360.0" height="820.0" rx="14" fill="#26231f"/>
 <text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. Turn the Pi like this</text>
@@ -253,24 +253,24 @@
 <text x="975.0" y="700.0" font-size="17" font-weight="700" fill="#d08ac6" text-anchor="start">Vibration module</text>
 <rect x="1115.0" y="715.0" width="380.0" height="150.0" rx="10" fill="#353a44"/>
 <rect x="1128.0" y="728.0" width="32.0" height="124.0" rx="3" fill="#141210"/>
-<rect x="972.0" y="732.0" width="124.0" height="36.0" rx="8" fill="#1d1b18" stroke="#5cc47a" stroke-width="2"/>
-<text x="984.0" y="756.0" font-size="16" font-weight="700" fill="#5cc47a" text-anchor="start">Pi pin 11</text>
-<line x1="1096.0" y1="750.0" x2="1144.0" y2="750.0" stroke="#5cc47a" stroke-width="4" stroke-linecap="round"/>
-<rect x="1135.0" y="741.0" width="18.0" height="18.0" rx="2" fill="#5cc47a"/>
-<text x="1170.0" y="756.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">IN</text>
-<text x="1222.0" y="756.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">(or S, SIG)</text>
+<rect x="972.0" y="732.0" width="124.0" height="36.0" rx="8" fill="#1d1b18" stroke="#c9c3b6" stroke-width="2"/>
+<text x="984.0" y="756.0" font-size="16" font-weight="700" fill="#c9c3b6" text-anchor="start">Pi pin 14</text>
+<line x1="1096.0" y1="750.0" x2="1144.0" y2="750.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<rect x="1135.0" y="741.0" width="18.0" height="18.0" rx="2" fill="#c9c3b6"/>
+<text x="1170.0" y="756.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">GND</text>
+<text x="1222.0" y="756.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">(or -)</text>
 <rect x="972.0" y="772.0" width="124.0" height="36.0" rx="8" fill="#1d1b18" stroke="#e5484d" stroke-width="2"/>
 <text x="984.0" y="796.0" font-size="16" font-weight="700" fill="#e5484d" text-anchor="start">Pi pin 2</text>
 <line x1="1096.0" y1="790.0" x2="1144.0" y2="790.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
 <rect x="1135.0" y="781.0" width="18.0" height="18.0" rx="2" fill="#e5484d"/>
 <text x="1170.0" y="796.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">VCC</text>
 <text x="1222.0" y="796.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">(or +)</text>
-<rect x="972.0" y="812.0" width="124.0" height="36.0" rx="8" fill="#1d1b18" stroke="#c9c3b6" stroke-width="2"/>
-<text x="984.0" y="836.0" font-size="16" font-weight="700" fill="#c9c3b6" text-anchor="start">Pi pin 14</text>
-<line x1="1096.0" y1="830.0" x2="1144.0" y2="830.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
-<rect x="1135.0" y="821.0" width="18.0" height="18.0" rx="2" fill="#c9c3b6"/>
-<text x="1170.0" y="836.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">GND</text>
-<text x="1222.0" y="836.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">(or -)</text>
+<rect x="972.0" y="812.0" width="124.0" height="36.0" rx="8" fill="#1d1b18" stroke="#5cc47a" stroke-width="2"/>
+<text x="984.0" y="836.0" font-size="16" font-weight="700" fill="#5cc47a" text-anchor="start">Pi pin 11</text>
+<line x1="1096.0" y1="830.0" x2="1144.0" y2="830.0" stroke="#5cc47a" stroke-width="4" stroke-linecap="round"/>
+<rect x="1135.0" y="821.0" width="18.0" height="18.0" rx="2" fill="#5cc47a"/>
+<text x="1170.0" y="836.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="start">IN</text>
+<text x="1222.0" y="836.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">(or S, SIG)</text>
 <circle cx="1420.0" cy="790.0" r="44" fill="#bdb9b0" stroke="#8d8a84" stroke-width="2"/>
 <circle cx="1420.0" cy="790.0" r="30" fill="none" stroke="#8d8a84" stroke-width="1.5"/>
 <text x="1420.0" y="795.0" font-size="13" font-weight="700" fill="#1d1b18" text-anchor="middle">motor</text>

@@ -75,8 +75,8 @@ rect(0, 0, W, H, BG)
 text(48, 66, "Unspilt: the Pi-side wiring", 30, INK, 700)
 text(48, 98, "Seven female-to-female jumpers. The colours here are a key only: "
      "any jumper colour works.", 16, MUTED)
-text(48, 990, "Wire with the Pi off and its USB-C unplugged. Then power up: the servo supply "
-     "first, then the Pi, Ethernet plugged in.", 16, INK)
+text(48, 990, "Wire with the Pi off and its USB-C unplugged. First power-up: the Pi alone, "
+     "Ethernet in, servo supply off. Servo power comes after the board check.", 16, INK)
 text(48, 1018, "Nothing from the Pi goes to the PCA9685's V+. OE stays empty.", 16, PLUM, 700)
 
 # ---- panel 1: how to hold the Pi --------------------------------------------------------
@@ -209,7 +209,7 @@ text(975, 662, "Use the end with pins, beside the big capacitor. The far end is 
 
 text(975, 700, "Vibration module", 17, PLUM, 700)
 rect(1115, 715, 380, 150, "#353a44", rx=10)
-header(1144, [750, 790, 830], ["IN", "VCC", "GND"], "vibration",
+header(1144, [750, 790, 830], ["GND", "VCC", "IN"], "vibration",   # the Garosa module's order
        {"IN": ("(or S, SIG)", MUTED, 400), "VCC": ("(or +)", MUTED, 400),
         "GND": ("(or -)", MUTED, 400)})
 circle(1420, 790, 44, METAL, "#8d8a84", 2)
@@ -310,7 +310,7 @@ for i, (a, col, b) in enumerate(rows):
 for i, s_ in enumerate(["On the Pi, pins 1, 3 and 5 sit in a line on the inner",
                         "row, and pin 6 is across from 5 on the edge row."]):
     text(1000, 856 + i * 22, s_, 15, MUTED)
-text(1000, 916, "Then: servo supply on first, then the Pi.", 16, INK, 700)
+text(1000, 916, "Then: the Pi alone first, servo supply off.", 16, INK, 700)
 
 add("</svg>")
 OUT_PCA.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
