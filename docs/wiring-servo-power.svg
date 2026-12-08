@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="'Ysabeau Office', 'Segoe UI', Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1600.0" height="1040.0" rx="0" fill="#1d1b18"/>
+<text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: servo power and the six servos</text>
+<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Only the PCA9685's green screw terminal gets the 5 V 6 A supply. The Pi keeps its own USB-C power.</text>
+<rect x="40.0" y="130.0" width="1520.0" height="820.0" rx="14" fill="#26231f"/>
+<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">The supply never touches the Pi. If a servo keeps buzzing or straining, unplug the supply from the wall.</text>
+<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">Use one PCA9685, the one already wired. The other two are spares.</text>
+<rect x="90.0" y="200.0" width="170.0" height="150.0" rx="14" fill="#151413" stroke="#3a3631" stroke-width="2"/>
+<rect x="70.0" y="245.0" width="22.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<rect x="70.0" y="290.0" width="22.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="175.0" y="270.0" font-size="18" font-weight="700" fill="#a39c8f" text-anchor="middle">BTF</text>
+<text x="175.0" y="294.0" font-size="18" font-weight="700" fill="#a39c8f" text-anchor="middle">5 V 6 A</text>
+<text x="175.0" y="385.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="middle">the supply (into the wall last)</text>
+<path d="M 260 320 C 330 330, 300 445, 372 445" fill="none" stroke="#151413" stroke-width="9" stroke-linecap="round"/>
+<rect x="352.0" y="433.0" width="24.0" height="24.0" rx="3" fill="#151413"/>
+<rect x="376.0" y="420.0" width="70.0" height="50.0" rx="8" fill="#1a1a1a" stroke="#3a3631" stroke-width="2"/>
+<rect x="446.0" y="405.0" width="84.0" height="80.0" rx="6" fill="#3fa35a"/>
+<circle cx="488.0" cy="425.0" r="12" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1.5"/>
+<text x="510.0" y="432.0" font-size="22" font-weight="700" fill="#10301a" text-anchor="start">+</text>
+<circle cx="488.0" cy="465.0" r="12" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1.5"/>
+<text x="510.0" y="472.0" font-size="22" font-weight="700" fill="#10301a" text-anchor="start">-</text>
+<text x="453.0" y="520.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="middle">the green adapter</text>
+<text x="453.0" y="540.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="middle">that came with it</text>
+<polyline points="530.0,425.0 560.0,425.0 560.0,230.0 1058.0,230.0 1058.0,300.0" fill="none" stroke="#e5484d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="530.0,465.0 585.0,465.0 585.0,255.0 1112.0,255.0 1112.0,300.0" fill="none" stroke="#c9c3b6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610.0" y="160.0" width="330.0" height="56.0" rx="10" fill="#1d1b18" stroke="#ece8de" stroke-width="1.5"/>
+<text x="626.0" y="184.0" font-size="17" font-weight="700" fill="#ece8de" text-anchor="start">two male-to-male jumpers</text>
+<text x="626.0" y="205.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">the pin clamps under each screw</text>
+<text x="1180.0" y="236.0" font-size="20" font-weight="700" fill="#e5484d" text-anchor="start">+  to  V+</text>
+<text x="1180.0" y="262.0" font-size="20" font-weight="700" fill="#c9c3b6" text-anchor="start">-  to  GND</text>
+<text x="1180.0" y="288.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">V+ is printed beside the screw on the capacitor side</text>
+<rect x="770.0" y="330.0" width="660.0" height="310.0" rx="12" fill="#24406b"/>
+<rect x="1030" y="292" width="110" height="56" rx="5" fill="#3fa35a"/>
+<circle cx="1058.0" cy="318.0" r="14" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1.5"/>
+<circle cx="1112.0" cy="318.0" r="14" fill="#bdb9b0" stroke="#8d8a84" stroke-width="1.5"/>
+<text x="1058.0" y="372.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">V+</text>
+<text x="1112.0" y="372.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
+<circle cx="850.0" cy="395.0" r="32" fill="#151515" stroke="#8d8a84" stroke-width="1.5"/>
+<circle cx="850.0" cy="395.0" r="13" fill="#2a2724"/>
+<text x="850.0" y="452.0" font-size="13" font-weight="400" fill="#b8c4d8" text-anchor="middle">capacitor</text>
+<rect x="1050.0" y="410.0" width="90.0" height="70.0" rx="4" fill="#151515"/>
+<rect x="776.0" y="380.0" width="14.0" height="160.0" rx="2" fill="#141210"/>
+<rect x="760.0" y="388.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<rect x="760.0" y="414.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<rect x="760.0" y="440.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<rect x="760.0" y="466.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<rect x="760.0" y="492.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<rect x="760.0" y="518.0" width="16.0" height="6.0" rx="1" fill="#c8a650"/>
+<line x1="735.0" y1="391.0" x2="760.0" y2="391.0" stroke="#5d574d" stroke-width="5" stroke-linecap="round"/>
+<line x1="735.0" y1="443.0" x2="760.0" y2="443.0" stroke="#5d574d" stroke-width="5" stroke-linecap="round"/>
+<line x1="735.0" y1="469.0" x2="760.0" y2="469.0" stroke="#5d574d" stroke-width="5" stroke-linecap="round"/>
+<line x1="735.0" y1="495.0" x2="760.0" y2="495.0" stroke="#5d574d" stroke-width="5" stroke-linecap="round"/>
+<rect x="600.0" y="420.0" width="135.0" height="70.0" rx="10" fill="#1d1b18" stroke="#5d574d" stroke-width="1.5"/>
+<text x="614.0" y="448.0" font-size="16" font-weight="700" fill="#a39c8f" text-anchor="start">to the Pi</text>
+<text x="614.0" y="470.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">done, step 1</text>
+<text x="826.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">0</text>
+<rect x="820.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="820.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="820.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="860.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">1</text>
+<rect x="854.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="854.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="854.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="894.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">2</text>
+<rect x="888.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="888.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="888.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="928.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">3</text>
+<rect x="922.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="922.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="922.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="984.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">4</text>
+<rect x="978.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="978.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="978.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1018.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">5</text>
+<rect x="1012.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1012.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1012.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1052.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">6</text>
+<rect x="1046.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1046.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1046.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1086.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">7</text>
+<rect x="1080.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1080.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1080.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1142.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">8</text>
+<rect x="1136.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1136.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1136.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1176.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">9</text>
+<rect x="1170.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1170.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1170.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1210.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">10</text>
+<rect x="1204.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1204.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1204.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1244.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">11</text>
+<rect x="1238.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1238.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1238.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1300.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">12</text>
+<rect x="1294.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1294.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1294.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1334.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">13</text>
+<rect x="1328.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1328.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1328.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1368.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">14</text>
+<rect x="1362.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1362.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1362.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<text x="1402.0" y="548.0" font-size="12" font-weight="400" fill="#b8c4d8" text-anchor="middle">15</text>
+<rect x="1396.0" y="556.0" width="12.0" height="12.0" rx="2" fill="#e2c044"/>
+<rect x="1396.0" y="576.0" width="12.0" height="12.0" rx="2" fill="#c0392b"/>
+<rect x="1396.0" y="596.0" width="12.0" height="12.0" rx="2" fill="#2a2724"/>
+<rect x="808.0" y="532.0" width="228.0" height="84.0" rx="8" fill="none" stroke="#d08ac6" stroke-width="2.5"/>
+<text x="810.0" y="522.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">channels 0 to 5</text>
+<path d="M 821 616 C 821 690, 655 700, 655 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 826 616 C 826 690, 660 700, 660 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 831 616 C 831 690, 665 700, 665 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="626.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="648.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="660.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<path d="M 855 616 C 855 690, 773 700, 773 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 860 616 C 860 690, 778 700, 778 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 865 616 C 865 690, 783 700, 783 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="744.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="766.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="778.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<path d="M 889 616 C 889 690, 891 700, 891 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 894 616 C 894 690, 896 700, 896 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 899 616 C 899 690, 901 700, 901 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="862.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="884.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="896.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<path d="M 923 616 C 923 690, 1009 700, 1009 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 928 616 C 928 690, 1014 700, 1014 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 933 616 C 933 690, 1019 700, 1019 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="980.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="1002.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="1014.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<path d="M 979 616 C 979 690, 1127 700, 1127 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 984 616 C 984 690, 1132 700, 1132 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 989 616 C 989 690, 1137 700, 1137 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="1098.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="1120.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="1132.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<path d="M 1013 616 C 1013 690, 1245 700, 1245 770" fill="none" stroke="#e98b2a" stroke-width="3"/>
+<path d="M 1018 616 C 1018 690, 1250 700, 1250 770" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 1023 616 C 1023 690, 1255 700, 1255 770" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+<rect x="1216.0" y="770.0" width="68.0" height="40.0" rx="5" fill="#2b6cb0"/>
+<circle cx="1238.0" cy="790.0" r="9" fill="#f1eee6"/>
+<text x="1250.0" y="832.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">servo</text>
+<text x="1395.0" y="720.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="start">brown or black wire</text>
+<text x="1395.0" y="742.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="start">on the outer edge</text>
+<text x="1395.0" y="764.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">(the black row)</text>
+<text x="1395.0" y="796.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">rows, board inward:</text>
+<text x="1395.0" y="816.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">signal, +, ground</text>
+<text x="660.0" y="868.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Any six servos, any order for now: I map each channel to its finger next.</text>
+<text x="70.0" y="600.0" font-size="20" font-weight="700" fill="#ece8de" text-anchor="start">In this order</text>
+<text x="70.0" y="634.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">1. Supply's round plug into the green adapter.</text>
+<text x="70.0" y="660.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">2. Supply into the wall. Measure + to -: about +5 V</text>
+<text x="70.0" y="686.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">    (-5 V means the two leads are swapped).</text>
+<text x="70.0" y="712.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">3. Unplug the supply from the wall.</text>
+<text x="70.0" y="738.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">4. Adapter + to V+, - to GND.</text>
+<text x="70.0" y="764.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">5. Six servos on channels 0 to 5.</text>
+<text x="70.0" y="790.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">6. Supply back into the wall: each servo turns</text>
+<text x="70.0" y="816.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">    to its centre once and stops.</text>
+</svg>

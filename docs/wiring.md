@@ -69,6 +69,10 @@ jumpers go straight from the Pi's header to the board's header row.
 
 ![The PCA9685 end of the four jumpers, close up](wiring-pca9685.svg)
 
+![Servo power: the 5 V 6 A supply and the six servos](wiring-servo-power.svg)
+
+All three as tabs, one per step: open `docs/wiring.html` in a browser.
+
 (Drawn by `scripts/wiring_diagram.py` from the tables below.)
 
 | PCA9685 pin | Goes to |

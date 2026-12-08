@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unspilt wiring</title>
+<style>
+  body { margin: 0; background: #1d1b18; color: #ece8de; font-family: "Segoe UI", Arial, sans-serif; }
+  nav { display: flex; gap: 8px; padding: 12px 16px; position: sticky; top: 0; background: #1d1b18; }
+  button { background: #26231f; color: #ece8de; border: 1px solid #3a3631; border-radius: 8px;
+           padding: 10px 18px; font-size: 16px; cursor: pointer; }
+  button[aria-selected="true"] { border-color: #d08ac6; color: #d08ac6; font-weight: 700; }
+  button:focus-visible { outline: 2px solid #d08ac6; outline-offset: 2px; }
+  img { display: block; width: 100%; max-width: 1600px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<nav role="tablist" aria-label="Wiring steps">
+  <button role="tab" data-src="wiring-pi.svg">1. Pi side</button>
+  <button role="tab" data-src="wiring-pca9685.svg">2. PCA9685 end</button>
+  <button role="tab" data-src="wiring-servo-power.svg">3. Servo power</button>
+</nav>
+<img id="view" alt="Wiring diagram">
+<script>
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  function show(i) {
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+    document.getElementById("view").src = tabs[i].dataset.src;
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+  const n = parseInt(location.hash.slice(1), 10);
+  show(n >= 1 && n <= tabs.length ? n - 1 : 0);
+</script>
+</body>
+</html>

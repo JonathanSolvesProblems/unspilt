@@ -315,3 +315,120 @@ text(1000, 916, "Then: the Pi alone first, servo supply off.", 16, INK, 700)
 add("</svg>")
 OUT_PCA.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
 print(OUT_PCA)
+
+
+# ---- docs/wiring-servo-power.svg: the 5 V 6 A supply and the six servos ------------------
+OUT_PWR = OUT.with_name("wiring-servo-power.svg")
+PLUS, MINUS = WIRE["5v"], WIRE["gnd"]
+
+
+def poly(points, col, sw=6):
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    add(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" '
+        f'stroke-linejoin="round" stroke-linecap="round"/>')
+
+
+svg.clear()
+add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+    f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
+rect(0, 0, W, H, BG)
+text(48, 66, "Unspilt: servo power and the six servos", 30, INK, 700)
+text(48, 98, "Only the PCA9685's green screw terminal gets the 5 V 6 A supply. The Pi keeps its "
+     "own USB-C power.", 16, MUTED)
+rect(40, 130, 1520, 820, PANEL, rx=14)
+text(48, 990, "The supply never touches the Pi. If a servo keeps buzzing or straining, unplug the "
+     "supply from the wall.", 16, INK)
+text(48, 1018, "Use one PCA9685, the one already wired. The other two are spares.", 16, PLUM, 700)
+
+# the supply and its cable
+rect(90, 200, 170, 150, "#151413", rx=14, stroke="#3a3631", sw=2)
+rect(70, 245, 22, 14, METAL, rx=2)
+rect(70, 290, 22, 14, METAL, rx=2)
+text(175, 270, "BTF", 18, MUTED, 700, "middle")
+text(175, 294, "5 V 6 A", 18, MUTED, 700, "middle")
+text(175, 385, "the supply (into the wall last)", 15, MUTED, 400, "middle")
+add('<path d="M 260 320 C 330 330, 300 445, 372 445" fill="none" stroke="#151413" '
+    'stroke-width="9" stroke-linecap="round"/>')
+rect(352, 433, 24, 24, "#151413", rx=3)                                       # the round plug
+
+# the green barrel adapter: jack body, then the terminal block with + over -
+rect(376, 420, 70, 50, "#1a1a1a", rx=8, stroke="#3a3631", sw=2)
+rect(446, 405, 84, 80, "#3fa35a", rx=6)
+for y, lab, col in ((425, "+", PLUS), (465, "-", MINUS)):
+    circle(488, y, 12, METAL, "#8d8a84", 1.5)
+    text(510, y + 7, lab, 22, "#10301a", 700)
+text(453, 520, "the green adapter", 15, MUTED, 400, "middle")
+text(453, 540, "that came with it", 15, MUTED, 400, "middle")
+
+# the two jumpers, adapter to the PCA9685's terminal
+poly([(530, 425), (560, 425), (560, 230), (1058, 230), (1058, 300)], PLUS)
+poly([(530, 465), (585, 465), (585, 255), (1112, 255), (1112, 300)], MINUS)
+rect(610, 160, 330, 56, BG, rx=10, stroke=INK, sw=1.5)
+text(626, 184, "two male-to-male jumpers", 17, INK, 700)
+text(626, 205, "the pin clamps under each screw", 14, MUTED)
+text(1180, 236, "+  to  V+", 20, PLUS, 700)
+text(1180, 262, "-  to  GND", 20, MINUS, 700)
+text(1180, 288, "V+ is printed beside the screw on the capacitor side", 14, MUTED)
+
+# the PCA9685
+rect(770, 330, 660, 310, "#24406b", rx=12)
+add(f'<rect x="1030" y="292" width="110" height="56" rx="5" fill="#3fa35a"/>')  # screw terminal
+for sx in (1058, 1112):
+    circle(sx, 318, 14, METAL, "#8d8a84", 1.5)
+text(1058, 372, "V+", 15, "#f1eee6", 700, "middle")
+text(1112, 372, "GND", 15, "#f1eee6", 700, "middle")
+circle(850, 395, 32, "#151515", "#8d8a84", 1.5)                               # 1000 uF on board
+circle(850, 395, 13, "#2a2724")
+text(850, 452, "capacitor", 13, "#b8c4d8", 400, "middle")
+rect(1050, 410, 90, 70, "#151515", rx=4)                                      # the chip
+rect(776, 380, 14, 160, PLASTIC, rx=2)                                        # the 6-pin end
+for i in range(6):
+    rect(760, 388 + i * 26, 16, 6, GOLD, rx=1)
+for i in (0, 2, 3, 4):                                                        # Pi jumpers: done
+    line(735, 391 + i * 26, 760, 391 + i * 26, "#5d574d", 5)
+rect(600, 420, 135, 70, BG, rx=10, stroke="#5d574d", sw=1.5)
+text(614, 448, "to the Pi", 16, MUTED, 700)
+text(614, 470, "done, step 1", 14, MUTED)
+
+cols = [820 + k * 34 + (k // 4) * 22 for k in range(16)]
+for k, cx in enumerate(cols):
+    text(cx + 6, 548, str(k), 12, "#b8c4d8", 400, "middle")
+    for j, c in enumerate(("#e2c044", "#c0392b", "#2a2724")):
+        rect(cx, 556 + j * 20, 12, 12, c, rx=2)
+rect(cols[0] - 12, 532, cols[5] - cols[0] + 36, 84, "none", rx=8, stroke=PLUM, sw=2.5)
+text(cols[0] - 10, 522, "channels 0 to 5", 16, PLUM, 700)
+
+# six servos and their leads, brown on the outer edge
+centres = [660 + i * 118 for i in range(6)]
+for k, sx in enumerate(centres):
+    cx = cols[k] + 6
+    for dx, c in ((-5, "#e98b2a"), (0, "#c0392b"), (5, "#6b4a2e")):         # signal, +, brown
+        add(f'<path d="M {cx + dx} 616 C {cx + dx} 690, {sx + dx} 700, {sx + dx} 770" '
+            f'fill="none" stroke="{c}" stroke-width="3"/>')
+    rect(sx - 34, 770, 68, 40, "#2b6cb0", rx=5)
+    circle(sx - 12, 790, 9, "#f1eee6")
+    text(sx, 832, "servo", 13, MUTED, 400, "middle")
+text(1395, 720, "brown or black wire", 16, INK, 700)
+text(1395, 742, "on the outer edge", 16, INK, 700)
+text(1395, 764, "(the black row)", 14, MUTED)
+text(1395, 796, "rows, board inward:", 14, MUTED)
+text(1395, 816, "signal, +, ground", 14, MUTED)
+text(660, 868, "Any six servos, any order for now: I map each channel to its finger next.",
+     15, MUTED)
+
+# the order to do it in
+steps = ["1. Supply's round plug into the green adapter.",
+         "2. Supply into the wall. Measure + to -: about +5 V",
+         "    (-5 V means the two leads are swapped).",
+         "3. Unplug the supply from the wall.",
+         "4. Adapter + to V+, - to GND.",
+         "5. Six servos on channels 0 to 5.",
+         "6. Supply back into the wall: each servo turns",
+         "    to its centre once and stops."]
+text(70, 600, "In this order", 20, INK, 700)
+for i, s_ in enumerate(steps):
+    text(70, 634 + i * 26, s_, 16, INK if not s_.startswith("    ") else MUTED)
+
+add("</svg>")
+OUT_PWR.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
+print(OUT_PWR)
