@@ -118,6 +118,9 @@ they arrive in time.
    the Pi, adjust the rows, and check each with
    `handtest -G /data/unspilt/config/grips.conf grip power` (and so on). handd reads the same
    file. Servos: 0 thumb, 1 index, 2 middle, 3 ring, 4 little, 5 thumb rotation.
+   Done on Dec 7 for the Hiwonder uHand UNO: channels confirmed in that order (its sixth
+   servo turns the wrist), fingers straight at 2300 us and curled at 700, the thumb the other
+   way round; `config/grips.conf` holds the six grips for it.
 5. The sensors, before the hand moves on them: switch to battery power (Safety), then
    `emgd -a -A 3008 -E -c 8 -r 1000 &` and `emgctl info` (frames counting up); the web view's
    forearm ring shows each sensor's level, which helps place them.

@@ -90,6 +90,8 @@ leg to V+). Only the end with that capacitor has pins; the far end carries the s
 names on bare holes.
 
 Servo channels: 0 thumb flex, 1 index, 2 middle, 3 ring, 4 little, 5 thumb rotation.
+On the Hiwonder uHand UNO the leads are labelled 1 to 6 in that order (lead 1 on channel 0),
+and its sixth servo turns the wrist, so `config/grips.conf` holds it at 1500 us in every grip.
 Plug each servo with the brown or black wire towards the board's edge (GND row).
 
 ## Vibration motor (the wearer's cue) on GPIO17
