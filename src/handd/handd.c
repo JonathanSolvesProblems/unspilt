@@ -192,7 +192,9 @@ int main(int argc, char **argv)
                 const uint64_t silent = t - g_status.last_rx_ns;      /* no decisions */
                 const uint64_t unresponsive = t - g_status.last_alive_ns;   /* no messages at all */
                 int pid = g_status.decoder_pid;
-                if (silent > watchdog_ns && !g_status.holding_alone) {
+                /* Only after the first decision: before it the hand has never had a decoder
+                 * to lose (start-up), so it is not holding on its own and the wearer is not cued. */
+                if (silent > watchdog_ns && !g_status.holding_alone && g_status.decisions > 0) {
                     g_status.holding_alone = 1;
                     g_status.silences++;
                     hand_log_t row = { .cls = -1, .grip = ctrl.grip, .rx_ns = t, .kind = 1 };
