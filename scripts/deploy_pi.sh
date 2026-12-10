@@ -18,20 +18,21 @@ source "${QNX_SDP:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 make -C "$root" qnx ARCH=aarch64le
 t=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 stage=/data/home/$user/unspilt-stage
-ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web $stage/models $stage/streams"
+ssh "${t[@]}" "$user@$pi" "rm -rf $stage && mkdir -p $stage/bin $stage/config $stage/web $stage/models $stage/streams $stage/faults"
 scp -q "${t[@]}" "$root"/build/qnx-aarch64le/* "$user@$pi:$stage/bin/"
-scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/grips.conf "$user@$pi:$stage/config/"
-scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/start_replay.sh "$root"/target/stop_demo.sh "$root"/target/demo_kill.py "$root"/target/secpol_check.sh "$user@$pi:$stage/"
+scp -q "${t[@]}" "$root"/config/slm-live.xml "$root"/config/slm-eval.xml.in "$root"/config/grips.conf "$user@$pi:$stage/config/"
+scp -q "${t[@]}" "$root"/target/start_live.sh "$root"/target/start_replay.sh "$root"/target/stop_demo.sh "$root"/target/demo_kill.py "$root"/target/secpol_check.sh "$root"/target/run_eval.sh "$user@$pi:$stage/"
 scp -q -r "${t[@]}" "$root"/web/* "$user@$pi:$stage/web/"
 # The replay demo (start_replay.sh): the amputees' models, and the streams for DEMO_SUBJECTS.
 scp -q "${t[@]}" "$root"/models/*.ulda "$user@$pi:$stage/models/"
 for s in ${DEMO_SUBJECTS:-s3}; do
   scp -q "${t[@]}" "$root/streams/$s.unsp" "$user@$pi:$stage/streams/"
+  scp -q "${t[@]}" "$root/faults/$s.txt" "$user@$pi:$stage/faults/"   # the drop shot: run_eval.sh $s raw
 done
 # One root step: install, then check the two buses the drivers use are there.
-install="mkdir -p /data/unspilt/logs /data/unspilt/calib /data/unspilt/models /data/unspilt/streams && \
-  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh $stage/start_replay.sh $stage/stop_demo.sh $stage/demo_kill.py $stage/secpol_check.sh /data/unspilt/ && \
-  cp $stage/models/* /data/unspilt/models/ && cp $stage/streams/* /data/unspilt/streams/ && \
+install="mkdir -p /data/unspilt/logs /data/unspilt/calib /data/unspilt/models /data/unspilt/streams /data/unspilt/faults && \
+  cp -R $stage/bin $stage/config $stage/web $stage/start_live.sh $stage/start_replay.sh $stage/stop_demo.sh $stage/demo_kill.py $stage/secpol_check.sh $stage/run_eval.sh /data/unspilt/ && \
+  cp $stage/models/* /data/unspilt/models/ && cp $stage/streams/* /data/unspilt/streams/ && cp $stage/faults/* /data/unspilt/faults/ && \
   chmod +x /data/unspilt/*.sh /data/unspilt/bin/* && \
   ls -l /dev/io-spi/spi0 /dev/i2c1"
 if [ -n "${PI_PASS:-}" ]; then

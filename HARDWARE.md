@@ -8,7 +8,7 @@ Ninapro DB3 amputee recordings replayed through `/dev/emg` on QNX. The EMG senso
 standard shipping (Amazon's estimate: Dec 24 to Jan 15, after the Dec 15 deadline; the $60
 option for Dec 9 to 11 was declined). If they arrive by about Dec 12, the live arm is added
 on top. If not, the sensor-only parts (9 V batteries, snap leads, and the sensors when they
-come) go back unopened.
+come) go back unopened. Dec 10: Amazon moved the sensors to Dec 10, so the live arm is on.
 
 ## What was ordered
 
@@ -125,7 +125,28 @@ they arrive in time.
    way round, most folded at 2500 and quiet there; `config/grips.conf` holds the six grips
    for it. Its thumb bends on one axis and never reaches the palm or the index tip, so pinch
    and lateral are the nearest shapes, not contact grips (checked by eye from the side).
-5. The sensors, before the hand moves on them: switch to battery power (Safety), then
-   `emgd -a -A 3008 -E -c 8 -r 1000 &` and `emgctl info` (frames counting up); the web view's
-   forearm ring shows each sensor's level, which helps place them.
-6. Ten-minute calibration: the hand shows each grip, you hold it for 3 seconds, twice.
+5. The sensors, four first (`docs/wiring.md`, "EMG sensors"). Stop anything running first
+   (`sudo /data/unspilt/stop_demo.sh`).
+   - The ADC alone, no electrodes, Pi on its own supply: wire the MCP3008, then
+     `sudo /data/unspilt/bin/emgd -a -A 3008 -E -c 4 -r 1000 &` and
+     `/data/unspilt/bin/emgctl levels 20`. A jumper from MCP3008 pin 1 (CH0) to the 3.3 V
+     rail makes sensor 1 read about 3300; to GND, about 0. Pins 2 to 4 are sensors 2 to 4.
+     `sudo slay -f emgd` when done.
+   - One sensor board on channel 0, electrodes on, **battery power** (Safety): the same two
+     commands. Relax, then clench: the reading says whether the board gives an envelope or
+     raw EMG (`docs/wiring.md`). Then the other three, one at a time, each showing a change
+     when its muscle works (sensor 3, underneath, for a fist; sensor 1, on top, for opening
+     the hand wide).
+6. Calibration, then the live hand, in one command (the hand shows each grip; hold the same
+   grip for 3 seconds, relax for 2, twice; about 30 seconds for three grips):
+   `sudo env UNSPILT_CH=4 UNSPILT_GRIPS=power,point,open /data/unspilt/start_live.sh`
+   (add `UNSPILT_RAW=1` for raw boards). It prints a fit check, then runs the hand from your
+   arm; the web view at `http://<pi>:8080/` shows each decision. Calibrate again from a second
+   SSH session with the same line plus `calibrate` at the end. Stop with
+   `sudo /data/unspilt/stop_demo.sh`. A wearer who is not an amputee, with four sensors,
+   is a demonstration of the live path, not a result: the graded numbers stay the amputee
+   recordings.
+7. The wearer's cue: the vibration module on GPIO17 (`docs/wiring.md`). With the Pi on,
+   `sudo sh -c 'printf out > /dev/gpio/17; printf on > /dev/gpio/17; sleep 1; printf off > /dev/gpio/17'`
+   buzzes it for a second (the same text handd writes). In the demos, handd buzzes once when the hand starts holding
+   on its own.

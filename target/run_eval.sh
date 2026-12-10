@@ -26,6 +26,8 @@ case $MODE in
   raw) FAULTARGS="--faults $BASE/faults/$S.txt --fired $BASE/faults.fired"; EXTRA="-X" ;;
   *) echo "unknown mode $MODE"; exit 2 ;;
 esac
+# On the real hand, the servo positions measured on it (they change no decision or log).
+[ -f $BASE/config/grips.conf ] && EXTRA="$EXTRA -G $BASE/config/grips.conf"
 
 # Security policy types for each component, only on an image that runs a policy.
 if [ "${UNSPILT_TYPES:-0}" = 1 ]; then

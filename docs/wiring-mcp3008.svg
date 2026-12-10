@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="'Ysabeau Office', 'Segoe UI', Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1600.0" height="1040.0" rx="0" fill="#1d1b18"/>
+<text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: the MCP3008 for the live sensors</text>
+<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Six more jumpers from the Pi to the breadboard. Pins 1 to 14 keep the PCA9685 and vibration jumpers as they are.</text>
+<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Wire with the Pi off. The chip straddles the breadboard's middle gap, notch (or dot) at the top.</text>
+<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">If the chip ever feels warm, unplug the Pi: it is in backwards or a rail is swapped.</text>
+<rect x="40.0" y="130.0" width="560.0" height="820.0" rx="14" fill="#26231f"/>
+<text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. The Pi end</text>
+<text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Turned as in step 1: pin 1 nearest you.</text>
+<text x="60.0" y="236.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">pins 27 to 40: unused, toward the USB ports</text>
+<circle cx="300.0" cy="880.0" r="22" fill="#3a3631" opacity="0.5"/>
+<text x="300.0" y="886.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">14</text>
+<circle cx="364.0" cy="880.0" r="22" fill="#3a3631" opacity="0.5"/>
+<text x="364.0" y="886.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">13</text>
+<circle cx="300.0" cy="804.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="810.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">16</text>
+<circle cx="364.0" cy="804.0" r="22" fill="#3a3631"/>
+<text x="364.0" y="810.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">15</text>
+<circle cx="300.0" cy="728.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="734.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">18</text>
+<circle cx="364.0" cy="728.0" r="22" fill="#f08c3a"/>
+<text x="364.0" y="734.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">17</text>
+<rect x="410.0" y="702.0" width="176.0" height="52.0" rx="8" fill="#1d1b18" stroke="#f08c3a" stroke-width="2"/>
+<line x1="386.0" y1="728.0" x2="410.0" y2="728.0" stroke="#f08c3a" stroke-width="4" stroke-linecap="round"/>
+<text x="422.0" y="724.0" font-size="18" font-weight="700" fill="#f08c3a" text-anchor="start">3.3 V</text>
+<text x="422.0" y="745.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">to 3.3 V rail</text>
+<circle cx="300.0" cy="652.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="658.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">20</text>
+<circle cx="364.0" cy="652.0" r="22" fill="#4ea3f0"/>
+<text x="364.0" y="658.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">19</text>
+<rect x="410.0" y="626.0" width="176.0" height="52.0" rx="8" fill="#1d1b18" stroke="#4ea3f0" stroke-width="2"/>
+<line x1="386.0" y1="652.0" x2="410.0" y2="652.0" stroke="#4ea3f0" stroke-width="4" stroke-linecap="round"/>
+<text x="422.0" y="648.0" font-size="18" font-weight="700" fill="#4ea3f0" text-anchor="start">MOSI</text>
+<text x="422.0" y="669.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">to pin 11 (DIN)</text>
+<circle cx="300.0" cy="576.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="582.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">22</text>
+<circle cx="364.0" cy="576.0" r="22" fill="#b48ef0"/>
+<text x="364.0" y="582.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">21</text>
+<rect x="410.0" y="550.0" width="176.0" height="52.0" rx="8" fill="#1d1b18" stroke="#b48ef0" stroke-width="2"/>
+<line x1="386.0" y1="576.0" x2="410.0" y2="576.0" stroke="#b48ef0" stroke-width="4" stroke-linecap="round"/>
+<text x="422.0" y="572.0" font-size="18" font-weight="700" fill="#b48ef0" text-anchor="start">MISO</text>
+<text x="422.0" y="593.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">to pin 12 (DOUT)</text>
+<circle cx="300.0" cy="500.0" r="22" fill="#5cc47a"/>
+<text x="300.0" y="506.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">24</text>
+<rect x="64.0" y="474.0" width="190.0" height="52.0" rx="8" fill="#1d1b18" stroke="#5cc47a" stroke-width="2"/>
+<line x1="254.0" y1="500.0" x2="278.0" y2="500.0" stroke="#5cc47a" stroke-width="4" stroke-linecap="round"/>
+<text x="242.0" y="496.0" font-size="18" font-weight="700" fill="#5cc47a" text-anchor="end">CE0</text>
+<text x="242.0" y="517.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="end">to pin 10 (CS)</text>
+<circle cx="364.0" cy="500.0" r="22" fill="#f2d04b"/>
+<text x="364.0" y="506.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">23</text>
+<rect x="410.0" y="474.0" width="176.0" height="52.0" rx="8" fill="#1d1b18" stroke="#f2d04b" stroke-width="2"/>
+<line x1="386.0" y1="500.0" x2="410.0" y2="500.0" stroke="#f2d04b" stroke-width="4" stroke-linecap="round"/>
+<text x="422.0" y="496.0" font-size="18" font-weight="700" fill="#f2d04b" text-anchor="start">SCLK</text>
+<text x="422.0" y="517.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">to pin 13 (CLK)</text>
+<circle cx="300.0" cy="424.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="430.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">26</text>
+<circle cx="364.0" cy="424.0" r="22" fill="#c9c3b6"/>
+<text x="364.0" y="430.0" font-size="16" font-weight="700" fill="#1d1b18" text-anchor="middle">25</text>
+<rect x="410.0" y="398.0" width="176.0" height="52.0" rx="8" fill="#1d1b18" stroke="#c9c3b6" stroke-width="2"/>
+<line x1="386.0" y1="424.0" x2="410.0" y2="424.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<text x="422.0" y="420.0" font-size="18" font-weight="700" fill="#c9c3b6" text-anchor="start">GND</text>
+<text x="422.0" y="441.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">to GND rail</text>
+<circle cx="300.0" cy="348.0" r="22" fill="#3a3631"/>
+<text x="300.0" y="354.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">28</text>
+<circle cx="364.0" cy="348.0" r="22" fill="#3a3631"/>
+<text x="364.0" y="354.0" font-size="16" font-weight="700" fill="#8f887b" text-anchor="middle">27</text>
+<text x="300.0" y="932.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">edge</text>
+<text x="364.0" y="932.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="middle">inner</text>
+<text x="60.0" y="300.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">Pin 14 here already grounds the vibration module;</text>
+<text x="60.0" y="320.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">pins 1 to 12, below, hold the PCA9685 jumpers.</text>
+<rect x="620.0" y="130.0" width="940.0" height="820.0" rx="14" fill="#26231f"/>
+<text x="640.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">2. The chip, from above</text>
+<text x="640.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Notch at the top. Go by the pin numbers.</text>
+<rect x="1010.0" y="240.0" width="150.0" height="590.0" rx="8" fill="#151515"/>
+<path d="M 1063.0 240 a 22 22 0 0 0 44 0" fill="#26231f"/>
+<circle cx="1032.0" cy="268.0" r="6" fill="#3a3631"/>
+<text x="1085.0" y="550.0" font-size="18" font-weight="700" fill="#a39c8f" text-anchor="middle">MCP3008</text>
+<rect x="984.0" y="283.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="296.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">1</text>
+<line x1="984.0" y1="290.0" x2="870.0" y2="290.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
+<rect x="660.0" y="268.0" width="210.0" height="44.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
+<text x="672.0" y="288.0" font-size="16" font-weight="700" fill="#5fd0c9" text-anchor="start">CH0: sensor 1</text>
+<text x="672.0" y="306.0" font-size="11" font-weight="400" fill="#ece8de" text-anchor="start">its SIG (divider first, if +VS/-VS)</text>
+<rect x="984.0" y="353.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="366.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">2</text>
+<line x1="984.0" y1="360.0" x2="870.0" y2="360.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
+<rect x="660.0" y="338.0" width="210.0" height="44.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
+<text x="672.0" y="358.0" font-size="16" font-weight="700" fill="#5fd0c9" text-anchor="start">CH1: sensor 2</text>
+<text x="672.0" y="376.0" font-size="11" font-weight="400" fill="#ece8de" text-anchor="start">its SIG (divider first, if +VS/-VS)</text>
+<rect x="984.0" y="423.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="436.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">3</text>
+<line x1="984.0" y1="430.0" x2="870.0" y2="430.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
+<rect x="660.0" y="408.0" width="210.0" height="44.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
+<text x="672.0" y="428.0" font-size="16" font-weight="700" fill="#5fd0c9" text-anchor="start">CH2: sensor 3</text>
+<text x="672.0" y="446.0" font-size="11" font-weight="400" fill="#ece8de" text-anchor="start">its SIG (divider first, if +VS/-VS)</text>
+<rect x="984.0" y="493.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="506.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">4</text>
+<line x1="984.0" y1="500.0" x2="870.0" y2="500.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
+<rect x="660.0" y="478.0" width="210.0" height="44.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
+<text x="672.0" y="498.0" font-size="16" font-weight="700" fill="#5fd0c9" text-anchor="start">CH3: sensor 4</text>
+<text x="672.0" y="516.0" font-size="11" font-weight="400" fill="#ece8de" text-anchor="start">its SIG (divider first, if +VS/-VS)</text>
+<rect x="984.0" y="563.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="576.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">5</text>
+<text x="970.0" y="576.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">CH4: empty for now</text>
+<rect x="984.0" y="633.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="646.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">6</text>
+<text x="970.0" y="646.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">CH5: empty for now</text>
+<rect x="984.0" y="703.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="716.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">7</text>
+<text x="970.0" y="716.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">CH6: empty for now</text>
+<rect x="984.0" y="773.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1024.0" y="786.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">8</text>
+<text x="970.0" y="786.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">CH7: empty for now</text>
+<rect x="1160.0" y="283.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="296.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">16</text>
+<line x1="1186.0" y1="290.0" x2="1290.0" y2="290.0" stroke="#f08c3a" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="268.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#f08c3a" stroke-width="2"/>
+<text x="1302.0" y="296.0" font-size="17" font-weight="700" fill="#f08c3a" text-anchor="start">VDD: 3.3 V rail</text>
+<rect x="1160.0" y="353.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="366.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">15</text>
+<line x1="1186.0" y1="360.0" x2="1290.0" y2="360.0" stroke="#f08c3a" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="338.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#f08c3a" stroke-width="2"/>
+<text x="1302.0" y="366.0" font-size="17" font-weight="700" fill="#f08c3a" text-anchor="start">VREF: 3.3 V rail</text>
+<rect x="1160.0" y="423.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="436.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">14</text>
+<line x1="1186.0" y1="430.0" x2="1290.0" y2="430.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="408.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#c9c3b6" stroke-width="2"/>
+<text x="1302.0" y="436.0" font-size="17" font-weight="700" fill="#c9c3b6" text-anchor="start">AGND: GND rail</text>
+<rect x="1160.0" y="493.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="506.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">13</text>
+<line x1="1186.0" y1="500.0" x2="1290.0" y2="500.0" stroke="#f2d04b" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="478.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#f2d04b" stroke-width="2"/>
+<text x="1302.0" y="506.0" font-size="17" font-weight="700" fill="#f2d04b" text-anchor="start">CLK: Pi pin 23</text>
+<rect x="1160.0" y="563.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="576.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">12</text>
+<line x1="1186.0" y1="570.0" x2="1290.0" y2="570.0" stroke="#b48ef0" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="548.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#b48ef0" stroke-width="2"/>
+<text x="1302.0" y="576.0" font-size="17" font-weight="700" fill="#b48ef0" text-anchor="start">DOUT: Pi pin 21</text>
+<rect x="1160.0" y="633.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="646.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">11</text>
+<line x1="1186.0" y1="640.0" x2="1290.0" y2="640.0" stroke="#4ea3f0" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="618.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#4ea3f0" stroke-width="2"/>
+<text x="1302.0" y="646.0" font-size="17" font-weight="700" fill="#4ea3f0" text-anchor="start">DIN: Pi pin 19</text>
+<rect x="1160.0" y="703.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="716.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">10</text>
+<line x1="1186.0" y1="710.0" x2="1290.0" y2="710.0" stroke="#5cc47a" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="688.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#5cc47a" stroke-width="2"/>
+<text x="1302.0" y="716.0" font-size="17" font-weight="700" fill="#5cc47a" text-anchor="start">CS: Pi pin 24</text>
+<rect x="1160.0" y="773.0" width="26.0" height="14.0" rx="2" fill="#bdb9b0"/>
+<text x="1146.0" y="786.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="end">9</text>
+<line x1="1186.0" y1="780.0" x2="1290.0" y2="780.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<rect x="1290.0" y="758.0" width="250.0" height="44.0" rx="8" fill="#1d1b18" stroke="#c9c3b6" stroke-width="2"/>
+<text x="1302.0" y="786.0" font-size="17" font-weight="700" fill="#c9c3b6" text-anchor="start">DGND: GND rail</text>
+<path d="M 1220 290 v -54 h 36" fill="none" stroke="#f08c3a" stroke-width="3"/>
+<rect x="1256.0" y="224.0" width="8.0" height="24.0" rx="2" fill="#d9b26a"/>
+<rect x="1268.0" y="224.0" width="8.0" height="24.0" rx="2" fill="#d9b26a"/>
+<path d="M 1276 236 h 30" fill="none" stroke="#c9c3b6" stroke-width="3"/>
+<text x="1310.0" y="242.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="start">0.1 uF: pin 16 to GND</text>
+<text x="660.0" y="880.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Sensor boards: VCC and GND to the rails for single-supply boards; +VS / -VS</text>
+<text x="660.0" y="902.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">boards go to the 9 V batteries instead (docs/wiring.md). Channels 4 to 7 are for sensors 5 to 8.</text>
+</svg>

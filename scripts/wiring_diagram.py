@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draw docs/wiring-pi.svg: the Pi-side jumpers for the PCA9685 and the vibration module.
+"""Draw the wiring diagrams in docs/: the Pi-side jumpers (PCA9685, vibration module), the PCA9685 end,
+servo power, and the MCP3008 for the live sensors.
 
 The pins come from docs/wiring.md. Run `py scripts/wiring_diagram.py` after changing that table.
 """
@@ -432,3 +433,111 @@ for i, s_ in enumerate(steps):
 add("</svg>")
 OUT_PWR.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
 print(OUT_PWR)
+
+
+# ---- docs/wiring-mcp3008.svg: the ADC for the live sensors ------------------------------
+OUT_ADC = OUT.with_name("wiring-mcp3008.svg")
+SPI = {"mosi": "#4ea3f0", "miso": "#b48ef0", "sclk": "#f2d04b", "ce0": "#5cc47a", "sig": "#5fd0c9"}
+# Pi header pin -> (colour, what the Pi pin is, where it goes)
+ADC_PI = {
+    17: (WIRE["3v3"], "3.3 V", "the breadboard's 3.3 V rail"),
+    19: (SPI["mosi"], "MOSI", "MCP3008 pin 11 (DIN)"),
+    21: (SPI["miso"], "MISO", "MCP3008 pin 12 (DOUT)"),
+    23: (SPI["sclk"], "SCLK", "MCP3008 pin 13 (CLK)"),
+    24: (SPI["ce0"], "CE0", "MCP3008 pin 10 (CS)"),
+    25: (WIRE["gnd"], "GND", "the breadboard's GND rail"),
+}
+# MCP3008 pins, notch at the top: 1 to 8 down the left, 9 to 16 up the right
+RIGHT = {16: ("VDD", WIRE["3v3"], "3.3 V rail"), 15: ("VREF", WIRE["3v3"], "3.3 V rail"),
+         14: ("AGND", WIRE["gnd"], "GND rail"), 13: ("CLK", SPI["sclk"], "Pi pin 23"),
+         12: ("DOUT", SPI["miso"], "Pi pin 21"), 11: ("DIN", SPI["mosi"], "Pi pin 19"),
+         10: ("CS", SPI["ce0"], "Pi pin 24"), 9: ("DGND", WIRE["gnd"], "GND rail")}
+
+svg.clear()
+add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+    f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
+rect(0, 0, W, H, BG)
+text(48, 66, "Unspilt: the MCP3008 for the live sensors", 30, INK, 700)
+text(48, 98, "Six more jumpers from the Pi to the breadboard. Pins 1 to 14 keep the PCA9685 "
+     "and vibration jumpers as they are.", 16, MUTED)
+text(48, 990, "Wire with the Pi off. The chip straddles the breadboard's middle gap, notch "
+     "(or dot) at the top.", 16, INK)
+text(48, 1018, "If the chip ever feels warm, unplug the Pi: it is in backwards or a rail is "
+     "swapped.", 16, PLUM, 700)
+
+# panel 1: the six Pi pins, turned as in step 1 (pin 1 nearest you, numbers climb away)
+panel(40, 560, "1. The Pi end", "Turned as in step 1: pin 1 nearest you.")
+text(60, 236, "pins 27 to 40: unused, toward the USB ports", 14, MUTED)
+XE2, XI2 = 300, 364
+
+
+def row_y2(r):                     # rows 7 to 14 (pins 13 to 28), nearest you at the bottom
+    return 880 - (r - 7) * 76
+
+
+for r in range(7, 15):
+    for n, x in ((2 * r, XE2), (2 * r - 1, XI2)):
+        y = row_y2(r)
+        used = n in ADC_PI
+        fill = ADC_PI[n][0] if used else PIN_OFF
+        circle(x, y, 22, fill, opacity=1 if used or r > 7 else 0.5)
+        text(x, y + 6, str(n), 16, BG if used else PIN_OFF_TXT, 700, "middle")
+        if not used:
+            continue
+        col, sig, to = ADC_PI[n]
+        if x == XE2:               # edge row: tag on the left
+            rect(64, y - 26, 190, 52, BG, rx=8, stroke=col, sw=2)
+            line(254, y, XE2 - 22, y, col)
+            text(242, y - 4, sig, 18, col, 700, "end")
+            text(242, y + 17, "to " + to.replace("MCP3008 ", ""), 13, INK, 400, "end")
+        else:                      # inner row: tag on the right
+            rect(410, y - 26, 176, 52, BG, rx=8, stroke=col, sw=2)
+            line(XI2 + 22, y, 410, y, col)
+            text(422, y - 4, sig, 18, col, 700)
+            text(422, y + 17, "to " + to.replace("MCP3008 ", "").replace("the breadboard's ", ""), 13, INK)
+text(XE2, 932, "edge", 13, MUTED, 400, "middle")
+text(XI2, 932, "inner", 13, MUTED, 400, "middle")
+text(60, 300, "Pin 14 here already grounds the vibration module;", 14, MUTED)
+text(60, 320, "pins 1 to 12, below, hold the PCA9685 jumpers.", 14, MUTED)
+
+# panel 2: the chip, from above
+panel(620, 940, "2. The chip, from above", "Notch at the top. Go by the pin numbers.")
+CX, CW, Y1, DY = 1010, 150, 290, 70
+rect(CX, Y1 - 50, CW, 8 * DY + 30, "#151515", rx=8)
+add(f'<path d="M {CX + CW / 2 - 22} {Y1 - 50} a 22 22 0 0 0 44 0" fill="{PANEL}"/>')   # the notch
+circle(CX + 22, Y1 - 22, 6, "#3a3631")                                                # the dot
+text(CX + CW / 2, Y1 + 4 * DY - 20, "MCP3008", 18, MUTED, 700, "middle")
+for i in range(8):                                     # left side: pins 1 to 8, the inputs
+    y, pin = Y1 + i * DY, i + 1
+    rect(CX - 26, y - 7, 26, 14, METAL, rx=2)
+    text(CX + 14, y + 6, str(pin), 15, INK, 700)
+    if pin <= 4:
+        col = SPI["sig"]
+        line(CX - 26, y, 870, y, col)
+        rect(660, y - 22, 210, 44, BG, rx=8, stroke=col, sw=2)
+        text(672, y - 2, f"CH{pin - 1}: sensor {pin}", 16, col, 700)
+        text(672, y + 16, "its SIG (divider first, if +VS/-VS)", 11, INK)
+    else:
+        text(CX - 40, y + 6, f"CH{pin - 1}: empty for now", 14, MUTED, 400, "end")
+for pin, (name, col, to) in RIGHT.items():             # right side: 16 at the top down to 9
+    y = Y1 + (16 - pin) * DY
+    rect(CX + CW, y - 7, 26, 14, METAL, rx=2)
+    text(CX + CW - 14, y + 6, str(pin), 15, INK, 700, "end")
+    line(CX + CW + 26, y, 1290, y, col)
+    rect(1290, y - 22, 250, 44, BG, rx=8, stroke=col, sw=2)
+    text(1302, y + 6, f"{name}: {to}", 17, col, 700)
+# the 0.1 uF from VDD to GND, close to the chip
+cy = Y1 - 8
+add(f'<path d="M {CX + CW + 60} {Y1} v -54 h 36" fill="none" stroke="{WIRE["3v3"]}" stroke-width="3"/>')
+rect(CX + CW + 96, Y1 - 66, 8, 24, "#d9b26a", rx=2)
+rect(CX + CW + 108, Y1 - 66, 8, 24, "#d9b26a", rx=2)
+add(f'<path d="M {CX + CW + 116} {Y1 - 54} h 30" fill="none" stroke="{WIRE["gnd"]}" stroke-width="3"/>')
+text(CX + CW + 150, Y1 - 48, "0.1 uF: pin 16 to GND", 14, INK, 700)
+text(660, 880, "Sensor boards: VCC and GND to the rails for single-supply boards; +VS / -VS",
+     15, MUTED)
+text(660, 902, "boards go to the 9 V batteries instead (docs/wiring.md). Channels 4 to 7 are for "
+     "sensors 5 to 8.", 15, MUTED)
+
+add("</svg>")
+OUT_ADC.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
+print(OUT_ADC)

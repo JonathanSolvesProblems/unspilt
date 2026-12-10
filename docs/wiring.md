@@ -7,14 +7,15 @@ runs from the USB power bank and the servos from the 4 x AA pack (see HARDWARE.m
 
 | Breadboard rail | From |
 |---|---|
-| 3.3 V | Pi pin 1 (3V3) |
-| GND | Pi pin 6 (GND), and pin 9 as a second ground |
-| +9 V | battery A's red lead |
-| -9 V | battery B's black lead |
+| 3.3 V | Pi pin 17 (3V3); pin 1 already feeds the PCA9685 |
+| GND | Pi pin 25 (GND), next to the SPI pins; pin 6 already grounds the PCA9685, pin 14 the vibration module |
+| +9 V | battery A's red lead (only for boards with +VS and -VS pins, below) |
+| -9 V | battery B's black lead (same) |
 
 The two 9 V batteries sit in series: battery A's black lead and battery B's red lead both
 go to the GND rail, which is the sensors' ground and the Pi's ground. Measure +9 V and
--9 V against GND with the multimeter before any sensor goes on.
+-9 V against GND with the multimeter before any sensor goes on. Boards with a single VCC
+pin need no batteries at all.
 
 ## MCP3008 (8-channel, 10-bit ADC) on SPI0, chip select CE0 -> `/dev/io-spi/spi0/dev0`
 
@@ -24,7 +25,7 @@ to GND, close to the chip.
 
 | MCP3008 pin | Name | Goes to |
 |---|---|---|
-| 1 to 8 | CH0 to CH7 | sensor 1 to 8, through its divider (below) |
+| 1 to 8 | CH0 to CH7 | sensor 1 to 8 (its divider first, for +VS / -VS boards) |
 | 9 | DGND | GND rail |
 | 10 | CS/SHDN | Pi pin 24 (GPIO8, SPI0 CE0) |
 | 11 | DIN | Pi pin 19 (GPIO10, SPI0 MOSI) |
@@ -34,12 +35,24 @@ to GND, close to the chip.
 | 15 | VREF | 3.3 V rail |
 | 16 | VDD | 3.3 V rail |
 
-emgd runs with `-A 3008 -E` (already in `config/slm-live.xml` and `target/start_live.sh`).
+emgd runs with `-A 3008 -E` (`config/slm-live.xml`; `target/start_live.sh` drops `-E` for raw boards with `UNSPILT_RAW=1`).
 A 12-bit MCP3208 has the same pins and needs `-A 3208` instead.
 
-## EMG sensors (Muscle Sensor V3 type: TL084, pins SIG GND and +VS GND -VS), eight of them
+## EMG sensors: read the board's pins first
 
-Each board:
+Boards sold as "muscle sensor" come in two kinds, and the pin labels say which:
+
+- **+VS, GND, -VS and SIG** (Muscle Sensor V3 type, a TL084 chip): powered from the two 9 V
+  batteries, and its output needs the divider below.
+- **Only VCC (or +), GND (or -) and SIG (or OUT, S)**: a single supply. Power it from the
+  3.3 V rail, never 5 V (at 5 V its output can go above the ADC's 3.3 V), and SIG goes
+  straight to the ADC.
+
+Start with **four sensors on channels 0 to 3** and three grips (power, point, open). Eight
+sensors and six grips are the same steps, four more times. Wire and check one board fully
+before the other three.
+
+### +VS / -VS boards
 
 | Board pin | Goes to |
 |---|---|
@@ -50,15 +63,36 @@ Each board:
 
 The board outputs the muscle envelope, from 0 V at rest up to several volts. The divider
 (x0.4) keeps it under the ADC's 3.3 V, and with the 0.1 uF it is also a 265 Hz low-pass
-ahead of the 1 kHz sampling. Check one board with the multimeter before wiring all eight:
-SIG at rest near 0 V, rising when you clench.
+ahead of the 1 kHz sampling.
+
+### Single-supply boards
+
+| Board pin | Goes to |
+|---|---|
+| VCC (or +) | 3.3 V rail |
+| GND (or -) | GND rail |
+| SIG (or OUT, S) | the MCP3008 channel, with 0.1 uF from the channel to GND |
+
+No divider, no 9 V batteries.
+
+### Which output it gives, and the start command
+
+`emgctl levels` tells you (HARDWARE.md step 5): relax, then clench.
+
+- The mean sits near 0 at rest and rises when you clench: an **envelope**. Start as is.
+- The mean sits near half the supply (about 1650 mV) and the peak-to-peak grows when you
+  clench: **raw EMG**. Start with `UNSPILT_RAW=1`, and emgd removes the offset itself.
 
 Electrodes (snap gel pads), per sensor: the cable's two signal snaps on the muscle, about
-2 cm apart along the forearm; the reference snap on bone (the elbow, or the back of the
-wrist). The eight sensors go round the forearm about a hand's width below the elbow crease,
-sensor 1 on top (thumb side up, palm down), then clockwise, as in Ninapro. With 4 cm pads
-they will not all fit in one ring: stagger them, odd sensors a little higher than even ones.
-Clean the skin with rubbing alcohol first; bundle the cables with the strap ties.
+2 cm apart along the forearm; the reference snap on bone (the point of the elbow; all the
+references can sit there side by side). Clean the skin with rubbing alcohol first.
+
+Four sensors go round the forearm at its thickest, about a hand's width below the elbow
+crease, evenly spaced, with the palm down: sensor 1 on top (the back of the forearm),
+sensor 2 on the thumb side, sensor 3 underneath (the palm side), sensor 4 on the
+little-finger side. Eight go in the same ring, sensor 1 on top then round towards the
+thumb, as in Ninapro; with 4 cm pads they will not all fit in one ring, so stagger them,
+odd sensors a little higher than even ones. Bundle the cables with the strap ties.
 
 ## PCA9685 servo board on I2C1 (address 0x40) -> `/dev/i2c1`
 
