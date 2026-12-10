@@ -105,7 +105,9 @@ jumpers go straight from the Pi's header to the board's header row.
 
 ![Servo power: the 5 V 6 A supply and the six servos](wiring-servo-power.svg)
 
-All three as tabs, one per step: open `docs/wiring.html` in a browser.
+All of them as tabs, one per step: open `docs/wiring.html` in a browser. Tabs 4 to 6 are
+the sensors: the kit check before any wiring, the MCP3008, then one sensor wired (both
+board types) and placed on the arm.
 
 (Drawn by `scripts/wiring_diagram.py` from the tables below.)
 
