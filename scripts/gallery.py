@@ -4,10 +4,10 @@ changed number re-renders every slide and caption.
 
     python scripts/gallery.py        -> build/gallery/N-name.png and build/gallery/captions.md
 
-Slides from results and replays exist now. The real hand holding a full cup, the fitting,
-and the kill on the Pi come after the hardware (the promise slide uses the painting until
-then). Each slide: the wordmark, one tracked source line naming where the data comes from,
-a headline, the result or a capture, and the file it came from.
+The photos of the real hand come from assets/hand/ (scripts/hand_stills.py cuts them from
+the b-roll). The hand holding a cup and the kill on the Pi replace slides 1 and 3 once they
+are filmed. Each slide: the wordmark, one tracked source line naming where the data comes
+from, a headline, the result or a capture, and the file it came from.
 
 The caption's length is checked here and printed to the terminal only; captions.md holds
 the captions and nothing else, one fenced block per image.
@@ -40,7 +40,15 @@ def numbers() -> dict:
     enforced = (ROOT / "config" / "secpol" / "qemu-enforced.secpol").read_text().splitlines()
     pick = lambda tag: next(l for l in enforced if l.startswith(f"#   {tag}:")).split(":", 1)[1].strip()
     line = lambda who: next(l for l in check.splitlines() if l.startswith(who))
+    per = []
+    for sid in sorted(r["faults"], key=lambda s: int(s[1:])):
+        m, w = r["faults"][sid]["metrics"], r["raw"][sid]["metrics"]
+        per.append({"sid": sid, "attempts": m["attempts"], "held": m["held_through_rest"],
+                    "raw_held": w["held_through_rest"], "reached": m["reached"],
+                    "moved": m["moved_on_its_own_in_rest"], "let_go": m["let_go_during_attempt"],
+                    "raw_let_go": w["let_go_during_attempt"], "raw_moved": w["moved_on_its_own_in_rest"]})
     return {
+        "per": per,
         "attempts": f["attempts"], "held": f["held_through_rest"], "let_go": f["let_go_during_attempt"],
         "first": f["reached_first_try"], "raw_held": raw["held_through_rest"],
         "raw_let_go": raw["let_go_during_attempt"], "raw_first": raw["reached_first_try"],
@@ -91,23 +99,45 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     """(name, html, caption)"""
     s = []
 
-    # 1. the promise (provisional: the painting until the real hand is photographed)
+    # 1. the promise, on the real hand (the cup replaces this frame once it is filmed)
     s.append(("1-promise", page(
-        "Myoelectric hand controller on QNX 8.0",
+        "Myoelectric hand controller · QNX 8.0",
         "A prosthetic hand that picks the grip you meant and never lets go on its own",
-        f"""<div class="band"></div><div class="level"></div>
-        <img class="paint" src="/web/art/power.webp" alt="">
-        <p class="lede">Tested on recordings of {n['subjects']} transradial amputees, replayed in real time on QNX.
-        The decoder is allowed to fail. The hand is not.</p>""",
-        "Painting until the hand is photographed on the Pi",
-        """.band { position: absolute; left: 0; right: 0; top: 430px; height: 400px; background: var(--paper-lift); }
-           .level { position: absolute; left: 0; right: 0; top: 560px; height: 3px; background: var(--plum); }
-           .paint { position: absolute; right: 40px; top: 300px; width: 640px; height: 640px; object-fit: contain; }
-           .lede { position: absolute; left: 72px; top: 610px; width: 640px; margin: 0; font-size: 30px; line-height: 1.3; color: var(--on-table-ink); }"""),
+        f"""<img class="photo" src="/assets/hand/replay-closed.jpg" alt="">
+        <p class="lede">Tested on recordings of all {n['subjects']} transradial amputees in Ninapro DB3,
+        replayed in real time on QNX. The decoder is allowed to fail. The hand is not.</p>""",
+        "Amputee 3's recording driving the hand on a Raspberry Pi 4 · assets/hand/replay-closed.jpg",
+        """.top { right: 790px; } h1 { right: 790px; }
+           .photo { position: absolute; right: 0; top: 0; width: 740px; height: 1000px; object-fit: cover; }
+           .lede { position: absolute; left: 72px; top: 440px; width: 600px; margin: 0; font-size: 29px; line-height: 1.35; color: var(--ink); }
+           .from { width: 620px; }"""),
         "Unspilt: a myoelectric hand controller on QNX 8.0 that picks the grip you meant and never lets go on its own."))
 
-    # 2. a crash in the replay (capture from the web view)
-    s.append(("2-crash", page(
+    # 2. the rig: the real hand on the Pi, and the six grips it holds
+    grips = ["open", "power", "tripod", "pinch", "lateral", "point"]
+    figs = "".join(f'<figure><img src="/assets/hand/grip-{g}.jpg" alt=""><figcaption>{g}</figcaption></figure>'
+                   for g in grips)
+    s.append(("2-the-hand", page(
+        "Raspberry Pi 4 · QNX 8.0 · PCA9685 servo board · Hiwonder uHand",
+        "On the Pi, an amputee's recording drives a real hand",
+        f"""<img class="rig" src="/assets/hand/replay-open.jpg" alt="">
+        <p class="legend">The Pi in its red case runs everything on QNX 8.0: the recording, the decoder and the
+        hand controller. The blue PCA9685 board drives the hand's six servos over I2C.</p>
+        <div class="grips">{figs}</div>
+        <p class="gnote">Each grip is one position per servo, measured on this hand. Its thumb moves on one
+        axis, so pinch and lateral are the nearest shapes, not fingertip contact.</p>""",
+        "assets/hand/ · grips from config/grips.conf, servo positions measured on this hand",
+        """.rig { position: absolute; left: 72px; top: 250px; width: 792px; height: 528px; object-fit: cover; border-radius: 14px; }
+           .legend { position: absolute; left: 72px; top: 806px; width: 792px; margin: 0; font-size: 22px; line-height: 1.4; color: var(--ink-2); }
+           .grips { position: absolute; left: 904px; right: 72px; top: 250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
+           .grips figure { margin: 0; }
+           .grips img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+           .grips figcaption { margin-top: 8px; font-size: 20px; color: var(--ink); }
+           .gnote { position: absolute; left: 904px; right: 72px; top: 712px; margin: 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }"""),
+        "On a Raspberry Pi 4 under QNX 8.0, amputee 3's recording drives a six-servo hand through a PCA9685 board over I2C."))
+
+    # 3. a crash in the replay (capture from the web view)
+    s.append(("3-crash", page(
         "Ninapro DB3 amputee 1 · replayed on QNX 8.0",
         "The decoder crashes and the hand keeps holding",
         '<div class="cap"><img src="/build/gallery/cap/crash.png" width="1356"></div>',
@@ -115,8 +145,8 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         ".cap { top: 214px; }"),
         "Replay on QNX: the grip decoder crashes, the hand holds point on its own, and SLM starts a new decoder."))
 
-    # 3. the headline
-    s.append(("3-headline", page(
+    # 4. the headline
+    s.append(("4-headline", page(
         f"Ninapro DB3 · {n['subjects']} amputees · {n['planted']} planted failures · QNX 8.0",
         f"{n['held']} of {n['attempts']} grips held to the end",
         f"""<div class="cols">
@@ -141,7 +171,37 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         f"{n['held']} of {n['attempts']} grips held to the end through {n['planted']} planted decoder failures, "
         f"against {n['raw_held']} when the hand acts on every output."))
 
-    # 4. the failures, one row per kind
+    # 5. every amputee, one row each, so nobody reads the headline as a picked subset
+    per = n["per"]
+    weak = min(per, key=lambda p: p["held"] / p["attempts"])
+    rows5 = "".join(
+        f'<tr><td class="k">Amputee {p["sid"][1:]}</td>'
+        f'<td class="dots">{"<i class=on></i>" * p["held"]}{"<i></i>" * (p["attempts"] - p["held"])}</td>'
+        f'<td class="num v"><b>{p["held"]}</b> of {p["attempts"]}</td>'
+        f'<td class="num v raw">{p["raw_held"]}</td></tr>' for p in per)
+    s.append(("5-every-amputee", page(
+        f"Ninapro DB3 · held-out repetitions · {n['planted']} planted failures · QNX 8.0",
+        f"All {n['subjects']} amputees in the dataset, one row each",
+        f"""<table><thead><tr><th>recording</th><th>one dot per grip attempt, filled when held to the end of the rest</th>
+        <th class="v">Unspilt</th><th class="v">acting on every output</th></tr></thead><tbody>{rows5}</tbody></table>
+        <p class="note">Amputee {weak['sid'][1:]}'s decoder is the weakest: the hand closed {weak['reached']} time{'' if weak['reached'] == 1 else 's'} in {weak['attempts']}
+        and never moved on its own. Acting on every output, it let go in {weak['raw_let_go']} and moved on its own in {weak['raw_moved']}.</p>""",
+        "results/qnx/report.json",
+        """table { position: absolute; left: 72px; width: calc(100% - 144px); top: 232px; border-collapse: collapse; font-size: 22px; }
+           th { text-align: left; font-weight: 500; font-size: 17px; color: var(--ink-2); padding: 0 0 10px; }
+           td { padding: 9px 0; border-top: 1px solid var(--rule); vertical-align: middle; }
+           .k { width: 170px; font-weight: 600; }
+           .dots { white-space: nowrap; }
+           .dots i { display: inline-block; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%;
+                     box-sizing: border-box; border: 2px solid var(--ink-2); vertical-align: middle; }
+           .dots i.on { background: var(--plum); border-color: var(--plum); }
+           .v { text-align: right; width: 230px; white-space: nowrap; }
+           .raw { color: var(--ink-2); }
+           .note { position: absolute; left: 72px; bottom: 84px; width: 1250px; margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2); }"""),
+        f"All {n['subjects']} amputees in Ninapro DB3, one row each: grips held to the end with Unspilt, "
+        f"and with the hand acting on every output."))
+
+    # 6. the failures, one row per kind
     # No restart times: they would time SLM (QNX middleware), which licence 4.6(i) excludes.
     fs = n["faults"]
     rows = [
@@ -153,7 +213,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     trs = "".join(
         f'<tr><td class="k">{k}</td><td class="d">{html.escape(d)}</td><td class="num h">{v["held"]} of {v["planted"]}</td>'
         f'</tr>' for k, d, v in rows)
-    s.append(("4-failures", page(
+    s.append(("6-failures", page(
         "Pre-registered fault plan · Ninapro DB3 · QNX 8.0",
         f"{n['planted']} failures planted before the first run and the grip held through all of them",
         f"""<table><thead><tr><th>failure</th><th></th><th>grip held</th></tr></thead>
@@ -169,8 +229,8 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         f"{n['planted']} failures planted before the first run: crashes, hangs, random grips, late decisions. "
         f"The grip held through all {n['held_f']}."))
 
-    # 5. the refusal
-    s.append(("5-refusal", page(
+    # 7. the refusal
+    s.append(("7-refusal", page(
         "QNX security policy · enforced (--secpol=secure) · QEMU",
         "The decoder cannot reach the motors",
         f"""<div class="panel">
@@ -191,8 +251,8 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
            .small { margin-top: 34px; font-size: 19px; }"""),
         "QNX security policy, enforced: the decoder's process type is refused the servo board's bus (EPERM). The hand controller's opens it."))
 
-    # 6. the watchdog off (capture plus the number it costs)
-    s.append(("6-watchdog-off", page(
+    # 8. the watchdog off (capture plus the number it costs)
+    s.append(("8-watchdog-off", page(
         "Ablation · Ninapro DB3 · QNX 8.0",
         "Without the watchdog one hang freezes the decoder for good",
         f"""<div class="cap small"><img src="/build/gallery/cap/nowatchdog.png" width="900"></div>
@@ -228,6 +288,8 @@ def main() -> None:
     assert len(s) <= 8
     (OUT / "cap").mkdir(parents=True, exist_ok=True)
     (OUT / "html").mkdir(parents=True, exist_ok=True)
+    for old in list(OUT.glob("[0-9]-*.png")) + list((OUT / "html").glob("[0-9]-*.html")):
+        old.unlink()  # a renamed or dropped slide must not linger beside the new set
     for name, page_html, _ in s:
         (OUT / "html" / f"{name}.html").write_text(page_html, encoding="utf-8")
 
