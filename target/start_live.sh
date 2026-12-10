@@ -2,17 +2,31 @@
 # Start the live hand on the Raspberry Pi under a private SLM instance.
 #   start_live.sh            start (calibrate first if there is no model yet)
 #   start_live.sh calibrate  run calibration now, then restart the decoder on the new model
+#
+# The sensors, set in the environment (sudo env UNSPILT_CH=4 UNSPILT_GRIPS=power,point,open ...):
+#   UNSPILT_CH     how many sensors, on MCP3008 channels 0 up (default 8)
+#   UNSPILT_RAW=1  boards that output raw EMG centred at half their supply (single-supply,
+#                  MyoWare style), so emgd tracks and removes that offset; the default is the
+#                  envelope boards (Muscle Sensor V3 type, +-9 V), read as they are (-E)
+#   UNSPILT_GRIPS  the grips calibration teaches (calibrate -g), default all six
 BASE=/data/unspilt
 mkdir -p $BASE/logs $BASE/calib
+
+CH=${UNSPILT_CH:-8}
+ENV=-E
+[ "${UNSPILT_RAW:-0}" = 1 ] && ENV=
+EMG_ARGS="-a -A 3008 $ENV -b 0 -d 0 -c $CH -r 1000"
+GRIPS=
+[ -n "$UNSPILT_GRIPS" ] && GRIPS="-g $UNSPILT_GRIPS"
 
 if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
   if [ ! -e /dev/emg ]; then
     # emgd and handd are needed for calibration; start them without a decoder
     $BASE/bin/handd -o pca9685 -L $BASE/logs/calib-hand.csv -G $BASE/config/grips.conf &
-    $BASE/bin/emgd -a -A 3008 -E -c 8 -r 1000 &
+    $BASE/bin/emgd $EMG_ARGS &
     sleep 1
   fi
-  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda || exit 1
+  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda $GRIPS || exit 1
   # a running decoder picks the new model up when SLM restarts it
   slay -f decoder 2>/dev/null
   [ "$1" = calibrate ] && exit 0
@@ -20,6 +34,12 @@ if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
   sleep 1
 fi
 
+# The SLM file with this session's sensor arguments in emgd's line.
+CFG=/tmp/slm-live.xml
+sed "s|<SLM:args>-a -A 3008 [^<]*</SLM:args>|<SLM:args>$EMG_ARGS</SLM:args>|" $BASE/config/slm-live.xml > $CFG
+grep -q "<SLM:args>$EMG_ARGS</SLM:args>" $CFG || { echo "start_live: emgd's line not found in slm-live.xml"; exit 1; }
+echo "start_live: emgd $EMG_ARGS"
+
 # Stop with stop_demo.sh, never `slay slm` (that also stops the board's boot SLM and sshd).
 echo $$ > /tmp/unspilt-slm.pid   # exec keeps this PID: stop_demo.sh stops this SLM only
-exec slm -n /dev/slm-unspilt -R 30/min $BASE/config/slm-live.xml
+exec slm -n /dev/slm-unspilt -R 30/min $CFG

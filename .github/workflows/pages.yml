@@ -1,0 +1,36 @@
+# The replay page on GitHub Pages: web/ as it is, no build step. With no QNX target behind it,
+# the page's "live" probe gets a 404 and it plays the recorded QNX runs in web/replay/.
+# Runs only once the repository is public (Pages needs that on a free plan); then enable
+# Settings > Pages > Source: GitHub Actions, and run it once from the Actions tab.
+name: Replay page
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

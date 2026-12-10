@@ -270,7 +270,7 @@
   function tally(nowMs) {
     const c = state.counts;
     if (!c.decisions) { $("tally").textContent = "No decisions yet."; return; }
-    let s = `${nf.format(c.decisions)} decisions so far, ${c.late ? nf.format(c.late) + " too late" : "none late"}`;
+    let s = `${nf.format(c.decisions)} ${c.decisions === 1 ? "decision" : "decisions"} so far, ${c.late ? nf.format(c.late) + " too late" : "none late"}`;
     if (c.quiet) s += `, held on its own ${nf.format(c.quiet)} ${c.quiet === 1 ? "time" : "times"}`;
     const r = nowMs != null && !state.live ? restartsBy(nowMs) : 0;
     if (r) s += `, decoder restarted ${nf.format(r)} ${r === 1 ? "time" : "times"}`;
@@ -476,7 +476,8 @@
 
   /* ---------------- start ---------------- */
   async function start() {
-    try {
+    // A static copy (GitHub Pages) never has a target behind it: skip the probe and its 404.
+    if (!location.hostname.endsWith(".github.io")) try {
       const probe = await fetch("live", { cache: "no-store" });
       const info = probe.ok ? await probe.json() : null;
       if (info && info.live) { goLive(info); requestAnimationFrame(tick); return; }

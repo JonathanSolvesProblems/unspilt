@@ -8,6 +8,7 @@
  *
  *   calibrate -o /data/unspilt/calib/today.unsp -m /data/unspilt/model.ulda
  *             [-r repetitions] [-t hold_ms] [-z rest_ms] [-R react_ms]
+ *             [-g power,point,open]   (teach only these grips; default all six)
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -34,8 +35,40 @@ typedef struct {
     int rep;
 } segment_t;
 
-static const int TEACH[] = { GRIP_POWER, GRIP_TRIPOD, GRIP_PINCH, GRIP_LATERAL, GRIP_POINT, GRIP_OPEN };
-#define N_TEACH ((int)(sizeof TEACH / sizeof TEACH[0]))
+/* The grips taught, in order. -g picks a subset (a forearm with few sensors separates a few
+ * grips better than all six); the model maps each class to its grip, so the decoder needs
+ * nothing else to know. */
+static int TEACH[GRIP_COUNT] = { GRIP_POWER, GRIP_TRIPOD, GRIP_PINCH, GRIP_LATERAL, GRIP_POINT, GRIP_OPEN };
+static int N_TEACH = 6;
+
+/* "power,point,open" -> TEACH; returns 0, or -1 on an unknown, repeated or rest grip. */
+static int parse_grips(char *list)
+{
+    int n = 0;
+    for (char *tok = strtok(list, ","); tok; tok = strtok(NULL, ",")) {
+        int g = -1;
+        for (int i = GRIP_OPEN; i < GRIP_COUNT; i++) {
+            if (strcmp(tok, unspilt_grip_names[i]) == 0) {
+                g = i;
+            }
+        }
+        for (int k = 0; k < n; k++) {
+            if (TEACH[k] == g) {
+                g = -1;
+            }
+        }
+        if (g < 0 || n == GRIP_COUNT - 1) {
+            fprintf(stderr, "calibrate: -g takes grip names from open, power, tripod, pinch, lateral, point, each once (not \"%s\")\n", tok);
+            return -1;
+        }
+        TEACH[n++] = g;
+    }
+    if (n < 1) {
+        return -1;
+    }
+    N_TEACH = n;
+    return 0;
+}
 
 static int show(int coid, int grip)
 {
@@ -111,7 +144,7 @@ int main(int argc, char **argv)
     int reps = 2;
     long hold_ms = 3000, rest_ms = 2000, react_ms = 600;
     int opt;
-    while ((opt = getopt(argc, argv, "o:m:r:t:z:R:")) != -1) {
+    while ((opt = getopt(argc, argv, "o:m:r:t:z:R:g:")) != -1) {
         switch (opt) {
         case 'o': out_stream = optarg; break;
         case 'm': out_model = optarg; break;
@@ -119,10 +152,20 @@ int main(int argc, char **argv)
         case 't': hold_ms = atol(optarg); break;
         case 'z': rest_ms = atol(optarg); break;
         case 'R': react_ms = atol(optarg); break;
+        case 'g':
+            if (parse_grips(optarg) != 0) {
+                return 2;
+            }
+            break;
         default:
-            fprintf(stderr, "usage: %s [-o calib.unsp] [-m model.ulda] [-r reps] [-t hold_ms] [-z rest_ms]\n", argv[0]);
+            fprintf(stderr, "usage: %s [-o calib.unsp] [-m model.ulda] [-r reps] [-t hold_ms] [-z rest_ms]"
+                            " [-R react_ms] [-g power,point,open]\n", argv[0]);
             return 2;
         }
+    }
+    if (reps < 1 || reps * N_TEACH * 2 + 1 > 64) {
+        fprintf(stderr, "calibrate: %d repetitions of %d grips is too long a session\n", reps, N_TEACH);
+        return 2;
     }
     int fd = open("/dev/emg", O_RDONLY);
     emg_info_t info;
