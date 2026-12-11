@@ -54,10 +54,14 @@ before the other three.
 
 ### +VS / -VS boards
 
+The kit's boards (photographed Dec 10) are this kind: a 3-pin header `+VS GND -VS` and a
+2-pin header `SIG GND`, pins already soldered, a TL084, no gain trimmer. The two GND pins
+are joined on the board; wire the 3-pin header's and leave the other empty.
+
 | Board pin | Goes to |
 |---|---|
 | +VS | +9 V rail |
-| GND (either) | GND rail |
+| GND (the 3-pin header's) | GND rail |
 | -VS | -9 V rail |
 | SIG | its divider: 15 k from SIG to the channel node, 10 k from the node to GND, 0.1 uF from the node to GND; the node goes to the MCP3008 channel |
 
@@ -86,6 +90,11 @@ No divider, no 9 V batteries.
 Electrodes (snap gel pads), per sensor: the cable's two signal snaps on the muscle, about
 2 cm apart along the forearm; the reference snap on bone (the point of the elbow; all the
 references can sit there side by side). Clean the skin with rubbing alcohol first.
+
+The kit's cables have red, yellow and green snaps. To find the reference: plug the cable
+into a board, set the multimeter to continuity (beep), and touch each snap to the board's
+GND pin; the one that beeps is the reference. The other two go on the muscle, either way
+round (the board rectifies the difference).
 
 Four sensors go round the forearm at its thickest, about a hand's width below the elbow
 crease, evenly spaced, with the palm down: sensor 1 on top (the back of the forearm),

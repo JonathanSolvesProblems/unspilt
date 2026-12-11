@@ -5,36 +5,44 @@
 <text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Wire with the Pi off. Electrodes go on only after the switch to battery power: Pi on the power bank, servos on the AA pack, laptop charger unplugged.</text>
 <text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">The 9 V rails go only to the boards' +VS and -VS: never to the MCP3008 or the Pi.</text>
 <rect x="40.0" y="130.0" width="1000.0" height="820.0" rx="14" fill="#26231f"/>
-<text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. V3 board: +VS  GND  -VS  SIG</text>
+<text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. Your V3 board: +VS  GND  -VS    SIG  GND</text>
 <text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Sensors 2 to 4 are the same, into MCP3008 pins 2 to 4. All boards share the three rails.</text>
 <text x="60.0" y="232.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">First the batteries alone: the meter reads about +9 V from the +9 V rail to GND, and about -9 V from the -9 V rail.</text>
 <rect x="300.0" y="262.0" width="420.0" height="120.0" rx="8" fill="#7a2e3b"/>
-<rect x="286.0" y="284.0" width="30.0" height="26.0" rx="3" fill="#151413"/>
-<circle cx="686.0" cy="296.0" r="13" fill="#2b6cb0" stroke="#8d8a84" stroke-width="1.5"/>
-<line x1="678.0" y1="296.0" x2="694.0" y2="296.0" stroke="#f1eee6" stroke-width="2" stroke-linecap="round"/>
-<text x="326.0" y="302.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">Muscle Sensor V3</text>
-<text x="384.0" y="356.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">+VS</text>
-<rect x="377.0" y="366.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="468.0" y="356.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
-<rect x="461.0" y="366.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="552.0" y="356.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">-VS</text>
-<rect x="545.0" y="366.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="636.0" y="356.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">SIG</text>
-<rect x="629.0" y="366.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="686.0" y="330.0" font-size="12" font-weight="400" fill="#f1eee6" text-anchor="middle">gain</text>
+<circle cx="314.0" cy="276.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="706.0" cy="276.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="314.0" cy="368.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="706.0" cy="368.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<rect x="334.0" y="250.0" width="44.0" height="30.0" rx="3" fill="#151413"/>
+<rect x="624.0" y="280.0" width="46.0" height="26.0" rx="2" fill="#151413"/>
+<text x="647.0" y="297.0" font-size="10" font-weight="700" fill="#a39c8f" text-anchor="middle">TL084</text>
+<text x="392.0" y="302.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">Muscle Sensor V3</text>
+<rect x="355.4" y="360.0" width="132.8" height="20.0" rx="3" fill="#151413"/>
+<rect x="548.6" y="360.0" width="82.4" height="20.0" rx="3" fill="#151413"/>
+<text x="371.4" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">+VS</text>
+<rect x="365.4" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="421.8" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
+<rect x="415.8" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="472.2" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">-VS</text>
+<rect x="466.2" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="564.6" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">SIG</text>
+<rect x="558.6" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="615.0" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
+<rect x="609.0" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="615.0" y="404.0" font-size="13" font-weight="700" fill="#a39c8f" text-anchor="middle">empty</text>
 <line x1="230.0" y1="720.0" x2="1010.0" y2="720.0" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/>
 <text x="240.0" y="708.0" font-size="15" font-weight="700" fill="#e5484d" text-anchor="start">+9 V</text>
 <line x1="230.0" y1="770.0" x2="1010.0" y2="770.0" stroke="#c9c3b6" stroke-width="7" stroke-linecap="round"/>
 <text x="240.0" y="758.0" font-size="15" font-weight="700" fill="#c9c3b6" text-anchor="start">GND</text>
 <line x1="230.0" y1="820.0" x2="1010.0" y2="820.0" stroke="#7c9cf5" stroke-width="7" stroke-linecap="round"/>
 <text x="240.0" y="808.0" font-size="15" font-weight="700" fill="#7c9cf5" text-anchor="start">-9 V</text>
-<line x1="384.0" y1="382.0" x2="384.0" y2="720.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
-<circle cx="384.0" cy="720.0" r="6" fill="#e5484d"/>
-<line x1="468.0" y1="382.0" x2="468.0" y2="770.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
-<circle cx="468.0" cy="770.0" r="6" fill="#c9c3b6"/>
-<line x1="552.0" y1="382.0" x2="552.0" y2="820.0" stroke="#7c9cf5" stroke-width="4" stroke-linecap="round"/>
-<circle cx="552.0" cy="820.0" r="6" fill="#7c9cf5"/>
-<polyline points="636.0,382.0 636.0,450.0 700.0,450.0" fill="none" stroke="#5fd0c9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="371.4" y1="382.0" x2="371.4" y2="720.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="371.4" cy="720.0" r="6" fill="#e5484d"/>
+<line x1="421.8" y1="382.0" x2="421.8" y2="770.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="421.8" cy="770.0" r="6" fill="#c9c3b6"/>
+<line x1="472.2" y1="382.0" x2="472.2" y2="820.0" stroke="#7c9cf5" stroke-width="4" stroke-linecap="round"/>
+<circle cx="472.2" cy="820.0" r="6" fill="#7c9cf5"/>
+<polyline points="564.6,382.0 564.6,450.0 700.0,450.0" fill="none" stroke="#5fd0c9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="700.0" y1="450.0" x2="830.0" y2="450.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
 <rect x="733.0" y="439.0" width="64.0" height="22.0" rx="8" fill="#6f9bd1"/>
 <rect x="745.0" y="439.0" width="4.0" height="22.0" rx="0" fill="#2a2724"/>
@@ -69,15 +77,15 @@
 <text x="660.0" y="520.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">The divider (x 0.4)</text>
 <text x="660.0" y="540.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">keeps the output</text>
 <text x="660.0" y="560.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">under the ADC's 3.3 V.</text>
-<path d="M 286 297 C 230 297, 160 330, 150 392" fill="none" stroke="#5d574d" stroke-width="6"/>
+<path d="M 356 250 C 330 236, 170 290, 150 392" fill="none" stroke="#5d574d" stroke-width="6"/>
 <line x1="150.0" y1="392.0" x2="90.0" y2="432.0" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
 <circle cx="90.0" cy="440.0" r="12" fill="#e5484d" stroke="#ece8de" stroke-width="1.5"/>
-<text x="90.0" y="476.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">MID</text>
-<line x1="150.0" y1="392.0" x2="150.0" y2="432.0" stroke="#4ea3f0" stroke-width="3" stroke-linecap="round"/>
-<circle cx="150.0" cy="440.0" r="12" fill="#4ea3f0" stroke="#ece8de" stroke-width="1.5"/>
-<text x="150.0" y="476.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">END</text>
-<line x1="150.0" y1="392.0" x2="210.0" y2="432.0" stroke="#8f887b" stroke-width="3" stroke-linecap="round"/>
-<circle cx="210.0" cy="440.0" r="12" fill="#8f887b" stroke="#ece8de" stroke-width="1.5"/>
+<text x="90.0" y="476.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">muscle</text>
+<line x1="150.0" y1="392.0" x2="150.0" y2="432.0" stroke="#e8c547" stroke-width="3" stroke-linecap="round"/>
+<circle cx="150.0" cy="440.0" r="12" fill="#e8c547" stroke="#ece8de" stroke-width="1.5"/>
+<text x="150.0" y="476.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">muscle</text>
+<line x1="150.0" y1="392.0" x2="210.0" y2="432.0" stroke="#2fa39a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="210.0" cy="440.0" r="12" fill="#2fa39a" stroke="#ece8de" stroke-width="1.5"/>
 <text x="210.0" y="476.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">REF</text>
 <text x="60.0" y="510.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">to the electrodes:</text>
 <text x="60.0" y="530.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">panel 3</text>
@@ -103,11 +111,9 @@
 <text x="1010.0" y="800.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">the same GND rail as Pi pin 25 (tab 5)</text>
 <rect x="1060.0" y="130.0" width="500.0" height="370.0" rx="14" fill="#26231f"/>
 <text x="1080.0" y="170.0" font-size="20" font-weight="700" fill="#ece8de" text-anchor="start">2. Single-supply board: VCC GND SIG</text>
-<text x="1080.0" y="198.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Only if tab 4 found these labels instead.</text>
+<text x="1080.0" y="198.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Not your boards: here for reference only.</text>
 <rect x="1120.0" y="222.0" width="300.0" height="96.0" rx="8" fill="#7a2e3b"/>
 <rect x="1106.0" y="244.0" width="30.0" height="26.0" rx="3" fill="#151413"/>
-<circle cx="1386.0" cy="256.0" r="13" fill="#2b6cb0" stroke="#8d8a84" stroke-width="1.5"/>
-<line x1="1378.0" y1="256.0" x2="1394.0" y2="256.0" stroke="#f1eee6" stroke-width="2" stroke-linecap="round"/>
 <text x="1146.0" y="262.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">single supply</text>
 <text x="1195.0" y="292.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">VCC</text>
 <rect x="1188.0" y="302.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
@@ -141,17 +147,17 @@
 <path d="M 1090 640 C 1150 612, 1300 622, 1540 650 L 1540 705 C 1300 728, 1150 738, 1090 712 Z" fill="#3a3129" stroke="#5d574d" stroke-width="2"/>
 <text x="1092.0" y="612.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">elbow</text>
 <text x="1538.0" y="640.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">wrist</text>
-<circle cx="1112.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#8f887b" stroke-width="3"/>
+<circle cx="1112.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#2fa39a" stroke-width="3"/>
 <circle cx="1112.0" cy="668.0" r="5" fill="#bdb9b0"/>
 <text x="1112.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">REF</text>
 <circle cx="1240.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#e5484d" stroke-width="3"/>
 <circle cx="1240.0" cy="668.0" r="5" fill="#bdb9b0"/>
-<text x="1240.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">MID</text>
-<circle cx="1300.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#4ea3f0" stroke-width="3"/>
+<text x="1240.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">red</text>
+<circle cx="1300.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#e8c547" stroke-width="3"/>
 <circle cx="1300.0" cy="668.0" r="5" fill="#bdb9b0"/>
-<text x="1300.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">END</text>
-<text x="1080.0" y="764.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">MID and END on the muscle, 2 cm apart along the arm,</text>
-<text x="1080.0" y="784.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">a hand's width below the elbow crease. REF on the elbow point.</text>
+<text x="1300.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">yellow</text>
+<text x="1080.0" y="764.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">Red and yellow on the muscle, 2 cm apart along the arm, either</text>
+<text x="1080.0" y="784.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">way round. REF (the snap that beeped) on the elbow point.</text>
 <circle cx="1250.0" cy="870.0" r="36" fill="#3a3129" stroke="#5d574d" stroke-width="2"/>
 <circle cx="1250.0" cy="834.0" r="10" fill="#5fd0c9"/>
 <text x="1250.0" y="838.0" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle">1</text>
