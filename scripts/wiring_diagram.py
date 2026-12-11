@@ -614,111 +614,133 @@ def tick_box(x, y):
     rect(x, y - 16, 20, 20, "none", rx=4, stroke=INK, sw=2)
 
 
-# ---- docs/wiring-sensor-kit.svg: the sensor kit, checked before any wiring --------------
+# ---- docs/wiring-sensor-kit.svg: the sensor kit, what is left before any wiring ---------
 OUT_KIT = OUT.with_name("wiring-sensor-kit.svg")
 svg.clear()
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
     f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
 rect(0, 0, W, H, BG)
 text(48, 66, "Unspilt: the sensor kit, before any wiring", 30, INK, 700)
-text(48, 98, "Three checks with nothing plugged in. The answers decide the wiring (tab 6) and the "
-     "start command.", 16, MUTED)
-text(48, 990, "Nothing gets plugged in for these checks. Send me the count, the pin labels (or a "
-     "photo) and anything missing.", 16, INK)
+text(48, 98, "Two checks left, nothing plugged into the Pi. Then the replay shots, then tab 5.",
+     16, MUTED)
+text(48, 990, "Tell me which colour beeps, and anything missing from the list. Then the replay "
+     "shots (no sensors needed), then tab 5.", 16, INK)
 text(48, 1018, "The electrodes stay in their packet until tab 6, after the switch to battery power.",
      16, PLUM, 700)
 
-# panel 1: count the boards, the cable, the pins
-rect(40, 130, 470, 820, PANEL, rx=14)
-text(60, 170, "1. Count and look", 22, INK, 700)
-text(60, 200, "You ordered 10 boards. Tonight uses 4.", 15, MUTED)
-for i in range(10):
-    x, y = 70 + (i % 5) * 84, 228 + (i // 5) * 76
-    on = i < 4
-    rect(x, y, 66, 56, BOARD if on else "#3a2a2d", rx=6, stroke=TEAL if on else None, sw=2)
-    text(x + 33, y + 35, str(i + 1) if on else "spare", 18 if on else 12,
-         "#f1eee6" if on else MUTED, 700, "middle")
-text(60, 404, "Sensors 1 to 4 tonight; the other six are spares.", 15, INK)
 
-text(60, 452, "Each board has a cable: a 3.5 mm plug", 15, INK)
-text(60, 474, "and three snap leads for the electrodes.", 15, INK)
-rect(70, 512, 44, 18, "#151413", rx=3, stroke="#5d574d", sw=1.5)              # the plug
-rect(114, 517, 16, 8, METAL, rx=1)
-add('<path d="M 70 521 C 46 521, 60 566, 140 566" fill="none" stroke="#5d574d" stroke-width="6"/>')
-for k, (lab, col) in enumerate(SNAPS):
-    sx = 220 + k * 80
-    add(f'<path d="M 140 566 Q {(140 + sx) / 2:.0f} {540 - 22 * k} {sx} 566" fill="none" '
-        f'stroke="{col}" stroke-width="4"/>')
-for k, (lab, col) in enumerate(SNAPS):
-    sx = 220 + k * 80
-    circle(sx, 566, 14, col, "#ece8de", 1.5)
-    circle(sx, 566, 5, METAL)
-    text(sx, 602, lab, 14, INK, 700, "middle")
-text(60, 632, "Which one is REF: plug the cable into a board, meter", 14, INK)
-text(60, 652, "on beep, touch each snap to the board's GND pin.", 14, INK)
-text(60, 672, "The one that beeps is REF (most likely green).", 14, INK, 700)
+def tick(x, y, col=GOOD):
+    poly([(x, y), (x + 7, y + 7), (x + 20, y - 8)], col, 4)
 
-text(60, 720, "Pins soldered on?", 18, INK, 700)
-rect(70, 736, 180, 56, BOARD, rx=6)                                            # pins: good
-for k in range(4):
-    rect(92 + k * 40, 792, 8, 28, GOLD, rx=2)
-text(160, 846, "yours: pins sticking out", 15, GOOD, 700, "middle")
-rect(290, 736, 180, 56, BOARD, rx=6)                                           # bare holes
-for k in range(4):
-    circle(316 + k * 40, 774, 7, "#1d1b18", GOLD, 2)
-text(380, 846, "bare holes: not yours", 15, MUTED, 700, "middle")
-text(60, 890, "Seen in your Dec 10 photo: soldered, and no gain", 14, MUTED)
-text(60, 910, "screw on these boards, so nothing to adjust.", 14, MUTED)
 
-# panel 2: the pin labels say which kind of board it is
-rect(530, 130, 500, 820, PANEL, rx=14)
-text(550, 170, "2. Read the pin labels", 22, INK, 700)
-text(550, 200, "On one board, beside the pins. The order varies: go by the names.", 15, MUTED)
-v3_board(620, 236, 340, 128, "yours: V3 type")
-text(560, 400, "+VS  GND  -VS    SIG  GND", 20, TEAL, 700)
-text(560, 426, "Your boards (Dec 10 photo). Two GND pins, joined", 15, INK)
-text(560, 448, "on the board: I wire the middle one of the three.", 15, INK)
-text(560, 470, "Two 9 V batteries make +9 V and -9 V; SIG goes", 15, MUTED)
-text(560, 492, "through a 15 k / 10 k divider. Wiring: tab 6, panel 1.", 15, MUTED)
-sensor_board(620, 540, 320, 118, ["VCC", "GND", "SIG"], "single supply")
-text(560, 702, "VCC   GND   SIG", 20, V33, 700)
-text(712, 702, "(or  +  -  S, OUT)", 15, MUTED)
-text(560, 730, "Not your boards: here for reference. One supply,", 15, MUTED)
-text(560, 752, "the 3.3 V rail, no batteries, no divider.", 15, MUTED)
-text(560, 778, "Wiring: tab 6, panel 2.", 15, MUTED, 700)
-add(f'<rect x="550" y="818" width="460" height="104" rx="10" fill="none" stroke="{PLUM}" '
-    f'stroke-width="2" stroke-dasharray="8 6"/>')
-text(570, 850, "Anything else", 18, PLUM, 700)
-text(570, 876, "(ENV, RAW, REF, or five pins): send me a photo", 15, INK)
-text(570, 898, "before wiring anything.", 15, INK)
+# what is done: one strip
+rect(40, 116, 1520, 56, PANEL, rx=12)
+text(60, 151, "Done", 17, GOOD, 700)
+for x, s in ((130, "10 boards: 4 tonight, 6 spare"),
+             (470, "labels read: +VS GND -VS and SIG GND (V3 type)"),
+             (1000, "pins already soldered"), (1250, "two GND pins: joined")):
+    tick(x, 143)
+    text(x + 30, 151, s, 16, INK)
 
-# panel 3: what goes on the bench
-rect(1050, 130, 510, 820, PANEL, rx=14)
-text(1070, 170, "3. On the bench tonight", 22, INK, 700)
-text(1070, 200, "For four sensors. Tick each one.", 15, MUTED)
-KIT = ["4 sensor boards and their 4 cables",
-       "12 foam electrodes (3 per sensor)",
-       "MCP3008 chip (notch or dot at one end)",
-       "1 full breadboard",
-       "6 female-to-male jumpers: Pi to breadboard",
-       "16 female-to-male jumpers: boards to breadboard",
-       "About 12 male-to-male jumpers on the breadboard",
-       "4 x 15 k and 4 x 10 k resistors (V3 only)",
-       "5 x 0.1 uF ceramic capacitors, marked 104",
-       "2 x 9 V batteries and 2 snap leads (V3 only)",
+# panel 1: find REF with the multimeter
+rect(40, 190, 960, 760, PANEL, rx=14)
+text(60, 230, "1. Find REF (about 2 minutes)", 22, INK, 700)
+text(60, 258, "Only a red sensor board, its grey cable and the multimeter. Not the breadboard.",
+     15, MUTED)
+
+# the multimeter, dial on continuity
+rect(70, 290, 210, 330, "#d9822b", rx=20)
+rect(84, 304, 182, 302, "#1c1a18", rx=14)
+rect(102, 322, 146, 66, "#9fb39a", rx=6)
+text(175, 366, "•)))", 28, "#1c1a18", 700, "middle")
+circle(175, 474, 48, "#2a2724", METAL, 2)
+for ang_x, ang_y, lab, col in ((-66, -40, "•)))", TEAL), (0, -64, "Ω", MUTED),
+                                (62, -40, "V", MUTED)):
+    text(175 + ang_x, 474 + ang_y, lab, 15, col, 700, "middle")
+line(175, 474, 140, 446, TEAL, 6)
+circle(175, 474, 8, METAL)
+circle(130, 576, 12, "#151413", "#8f887b", 2)
+circle(220, 576, 12, "#151413", "#e5484d", 2)
+text(130, 556, "COM", 11, MUTED, 700, "middle")
+text(220, 556, "VΩ", 11, MUTED, 700, "middle")
+
+# the sensor board with its cable plugged in
+BX, BY, BW, BH = 380, 360, 340, 150
+xs = v3_board(BX, BY, BW, BH, "red sensor board")
+gnd_x = xs[1]
+rect(BX + 46, BY - 52, 20, 44, "#bdb9b0", rx=4)                                # the plug
+add(f'<path d="M {BX + 56} {BY - 52} C {BX + 56} {BY - 90}, 600 {BY - 70}, 700 {BY - 10} '
+    f'S 780 {BY + 60}, 800 {BY + 60}" fill="none" stroke="#bdb9b0" stroke-width="6"/>')
+SNAP_X = 870
+snap_y = [BY - 20, BY + 60, BY + 140]
+for (name, col), sy, n in zip(SNAPS, snap_y, (1, 2, 3)):
+    add(f'<path d="M 800 {BY + 60} C 820 {BY + 60}, 830 {sy}, {SNAP_X - 18} {sy}" fill="none" '
+        f'stroke="#bdb9b0" stroke-width="3"/>')
+    circle(SNAP_X, sy, 18, col, "#ece8de", 1.5)
+    circle(SNAP_X, sy, 6, METAL)
+    text(SNAP_X + 30, sy + 6, f"{n}  {name}", 16, INK, 700)
+text(BX - 8, BY - 34, "cable in", 13, MUTED, 400, "end")
+text(BX - 8, BY - 16, "the jack", 13, MUTED, 400, "end")
+
+# black probe on the board's GND pin (the middle of the three)
+PT = BY + BH + 6
+line(gnd_x, PT, gnd_x, PT + 14, METAL, 4)
+rect(gnd_x - 9, PT + 14, 18, 64, "#3a3631", rx=8, stroke="#8f887b", sw=1.5)
+add(f'<path d="M {gnd_x} {PT + 78} C {gnd_x} {PT + 150}, 130 {PT + 170}, 130 590" fill="none" '
+    f'stroke="#8f887b" stroke-width="4"/>')
+circle(gnd_x, BY + BH - 12, 13, "none", TEAL, 3)
+text(gnd_x + 24, PT + 30, "black probe on GND:", 14, INK, 700)
+text(gnd_x + 24, PT + 50, "the middle of the three", 14, INK)
+
+# red probe on each snap in turn
+rt = snap_y[0] - 20
+line(SNAP_X, rt, SNAP_X, rt - 12, METAL, 4)
+rect(SNAP_X - 9, rt - 78, 18, 66, "#c0392b", rx=8)
+add(f'<path d="M {SNAP_X} {rt - 78} C {SNAP_X} {rt - 110}, 980 {rt - 100}, 980 {rt - 40} '
+    f'L 980 640 C 980 700, 220 700, 220 590" fill="none" stroke="#e5484d" stroke-width="4"/>')
+for y1, y2 in ((snap_y[0] + 22, snap_y[1] - 22), (snap_y[1] + 22, snap_y[2] - 22)):
+    add(f'<line x1="{SNAP_X - 30}" y1="{y1}" x2="{SNAP_X - 30}" y2="{y2}" stroke="{INK}" '
+        f'stroke-width="2" stroke-dasharray="5 5"/>')
+    poly([(SNAP_X - 36, y2 - 8), (SNAP_X - 30, y2), (SNAP_X - 24, y2 - 8)], INK, 2)
+text(SNAP_X - 60, snap_y[2] + 50, "red probe on each", 14, INK, 700)
+text(SNAP_X - 60, snap_y[2] + 70, "snap, in turn", 14, INK)
+
+STEPS = ["1. Plug the grey cable into the red sensor board's jack.",
+         "2. Multimeter dial on continuity (•))), the beep symbol).",
+         "3. Black probe on the board's GND pin: the middle of the three.",
+         "4. Red probe on the metal of each snap in turn: red, then yellow, then green.",
+         "5. The one that beeps is REF. Tell me its colour."]
+for i, s in enumerate(STEPS):
+    text(60, 728 + i * 30, s, 17, INK, 700 if i == 4 else 400)
+text(60, 900, "No beep on any snap? Try the other GND pin (beside SIG), then tell me.", 14, MUTED)
+text(60, 922, "The meter's own beep check: touch the two probes together first.", 14, MUTED)
+
+# panel 2: the bench list
+rect(1020, 190, 540, 760, PANEL, rx=14)
+text(1040, 230, "2. Check the bench list", 22, INK, 700)
+text(1040, 258, "For four sensors. Tick each one you find.", 15, MUTED)
+KIT = ["4 red sensor boards and 4 cables",
+       "12 electrode pads (3 per sensor)",
+       "MCP3008 chip",
+       "1 breadboard",
+       "22 female-to-male jumpers",
+       "About 12 male-to-male jumpers",
+       "4 × 15 k and 4 × 10 k resistors",
+       "5 × 0.1 µF capacitors, marked 104",
+       "2 × 9 V batteries and 2 snap leads",
        "Multimeter",
        "Rubbing alcohol and a tissue",
        "Power bank and the Pi's USB-C cable",
-       "4 x AA, charged, in the holder with leads",
+       "4 × AA, charged, in their holder",
        "Cable ties"]
 for i, item in enumerate(KIT):
-    y = 248 + i * 40
-    tick_box(1070, y)
-    text(1104, y, item, 16, INK)
-text(1070, 852, "Resistor bands, 1% kit (or the bags marked 15K, 10K):", 14, MUTED, 700)
-text(1070, 874, "15 k   brown green black red brown", 14, MUTED)
-text(1070, 896, "10 k   brown black black red brown", 14, MUTED)
-text(1070, 928, "Missing something? Tell me which before wiring.", 15, PLUM, 700)
+    y = 304 + i * 40
+    tick_box(1040, y)
+    text(1074, y, item, 16, INK)
+text(1040, 862, "Resistor bands, 1% kit (or the bags marked 15K, 10K):", 14, MUTED, 700)
+text(1040, 884, "15 k   brown green black red brown", 14, MUTED)
+text(1040, 906, "10 k   brown black black red brown", 14, MUTED)
+text(1040, 934, "Missing something? Tell me which.", 15, PLUM, 700)
 
 add("</svg>")
 OUT_KIT.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
