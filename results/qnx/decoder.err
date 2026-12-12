@@ -477,3 +477,235 @@ decoder: fault: crash at sample 121399
 decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
 decoder: fault: hang at sample 197499
 decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s7.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 0 planned faults
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: hang at sample 62999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63799
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 123599
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 143399
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 218799
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 4599
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: crash at sample 62499
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 101999
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: crash at sample 161099
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 180699
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 83999
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 161199
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 183499
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 62499
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 133999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 173599
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 81699
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 142599
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 219699
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s7.ulda, 7 classes, 300-sample window every 100 samples, 1 planned faults
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 61099
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 79899
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 140999
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 157999
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63699
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 123699
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 140999
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 41999
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 66899
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 138799
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 177699
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 44199
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 64099
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 121399
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 197499
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: hang at sample 62999
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63799
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 4599
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 83999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 62499
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 81699
+decoder: model /data/unspilt/models/s7.ulda, 7 classes, 300-sample window every 100 samples, 1 planned faults
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 61099
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 79899
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63699
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 41999
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 66899
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 44199
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 64099
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: fault: hang at sample 62999
+decoder: model /data/unspilt/models/s1.ulda, 4 classes, 300-sample window every 100 samples, 4 planned faults
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63799
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 123599
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 143399
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 218799
+decoder: model /data/unspilt/models/s2.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 4599
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: crash at sample 62499
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 101999
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: crash at sample 161099
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: fault: hang at sample 180699
+decoder: model /data/unspilt/models/s3.ulda, 7 classes, 300-sample window every 100 samples, 11 planned faults
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 83999
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 161199
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 183499
+decoder: model /data/unspilt/models/s4.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 42999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 62499
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 133999
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 173599
+decoder: model /data/unspilt/models/s5.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 62299
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 81699
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 142599
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 219699
+decoder: model /data/unspilt/models/s6.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s7.ulda, 7 classes, 300-sample window every 100 samples, 1 planned faults
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 61099
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 79899
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 140999
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 157999
+decoder: model /data/unspilt/models/s8.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 44499
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 63699
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: crash at sample 123699
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: fault: hang at sample 140999
+decoder: model /data/unspilt/models/s9.ulda, 7 classes, 300-sample window every 100 samples, 9 planned faults
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 41999
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 66899
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: crash at sample 138799
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: fault: hang at sample 177699
+decoder: model /data/unspilt/models/s10.ulda, 7 classes, 300-sample window every 100 samples, 8 planned faults
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 44199
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 64099
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: crash at sample 121399
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults
+decoder: fault: hang at sample 197499
+decoder: model /data/unspilt/models/s11.ulda, 7 classes, 300-sample window every 100 samples, 7 planned faults

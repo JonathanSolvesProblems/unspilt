@@ -220,11 +220,11 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 4,
     "median_latency_ms": 410.0,
-    "decisions": 1120,
+    "decisions": 1119,
     "late_or_missing": 40
    },
    "events": {
-    "1": 12,
+    "1": 13,
     "2": 1,
     "3": 3
    },
@@ -248,7 +248,7 @@
      "rest_ends": 81370,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 173,
+     "decisions_in_window": 172,
      "decoder_back": true
     },
     {
@@ -284,11 +284,11 @@
     "moved_on_its_own_in_rest": 0,
     "held_through_rest": 9,
     "median_latency_ms": 499.5,
-    "decisions": 2290,
+    "decisions": 2294,
     "late_or_missing": 80
    },
    "events": {
-    "1": 26,
+    "1": 23,
     "2": 2,
     "3": 6
    },
@@ -301,7 +301,7 @@
      "rest_ends": 60577,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 156,
+     "decisions_in_window": 157,
      "decoder_back": true
     },
     {
@@ -312,7 +312,7 @@
      "rest_ends": 79957,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 150,
+     "decisions_in_window": 151,
      "decoder_back": true
     },
     {
@@ -345,7 +345,7 @@
      "rest_ends": 138512,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 145,
+     "decisions_in_window": 146,
      "decoder_back": true
     },
     {
@@ -356,7 +356,7 @@
      "rest_ends": 157978,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 134,
+     "decisions_in_window": 135,
      "decoder_back": true
     },
     {
@@ -399,15 +399,15 @@
     "attempts": 12,
     "reached": 11,
     "reached_first_try": 11,
-    "let_go_during_attempt": 1,
+    "let_go_during_attempt": 0,
     "moved_on_its_own_in_rest": 0,
-    "held_through_rest": 10,
+    "held_through_rest": 11,
     "median_latency_ms": 481.0,
-    "decisions": 2309,
+    "decisions": 2307,
     "late_or_missing": 120
    },
    "events": {
-    "1": 34,
+    "1": 36,
     "2": 3,
     "3": 6
    },
@@ -420,7 +420,7 @@
      "rest_ends": 21814,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 162,
+     "decisions_in_window": 161,
      "decoder_back": true
     },
     {
@@ -430,7 +430,7 @@
      "grip": 1,
      "rest_ends": 41324,
      "expected": "grip held until rest_ends",
-     "held": false,
+     "held": true,
      "decisions_in_window": 166,
      "decoder_back": true
     },
@@ -464,7 +464,7 @@
      "rest_ends": 120775,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 177,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -497,7 +497,7 @@
      "rest_ends": 178792,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 172,
+     "decisions_in_window": 173,
      "decoder_back": true
     },
     {
@@ -508,7 +508,7 @@
      "rest_ends": 198072,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 163,
+     "decisions_in_window": 162,
      "decoder_back": true
     },
     {
@@ -544,11 +544,11 @@
     "moved_on_its_own_in_rest": 2,
     "held_through_rest": 7,
     "median_latency_ms": 1115.5,
-    "decisions": 2327,
+    "decisions": 2329,
     "late_or_missing": 40
    },
    "events": {
-    "1": 14,
+    "1": 15,
     "2": 2,
     "3": 5
    },
@@ -572,7 +572,7 @@
      "rest_ends": 100190,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 150,
+     "decisions_in_window": 151,
      "decoder_back": true
     },
     {
@@ -616,7 +616,7 @@
      "rest_ends": 198698,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 140,
+     "decisions_in_window": 141,
      "decoder_back": true
     },
     {
@@ -738,11 +738,11 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 8,
     "median_latency_ms": 349.5,
-    "decisions": 2320,
+    "decisions": 2319,
     "late_or_missing": 80
    },
    "events": {
-    "1": 23,
+    "1": 25,
     "2": 2,
     "3": 5
    },
@@ -777,7 +777,7 @@
      "rest_ends": 80354,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 177,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -788,7 +788,7 @@
      "rest_ends": 99979,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 172,
+     "decisions_in_window": 171,
      "decoder_back": true
     },
     {
@@ -821,7 +821,7 @@
      "rest_ends": 158339,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 153,
+     "decisions_in_window": 154,
      "decoder_back": true
     },
     {
@@ -877,11 +877,11 @@
     "moved_on_its_own_in_rest": 3,
     "held_through_rest": 8,
     "median_latency_ms": 752.25,
-    "decisions": 2262,
+    "decisions": 2264,
     "late_or_missing": 80
    },
    "events": {
-    "1": 24,
+    "1": 25,
     "2": 2,
     "3": 5
    },
@@ -916,7 +916,7 @@
      "rest_ends": 97362,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 163,
+     "decisions_in_window": 164,
      "decoder_back": true
     },
     {
@@ -960,7 +960,7 @@
      "rest_ends": 173943,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 148,
+     "decisions_in_window": 149,
      "decoder_back": true
     },
     {
@@ -985,11 +985,11 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 9,
     "median_latency_ms": 817.25,
-    "decisions": 2281,
-    "late_or_missing": 121
+    "decisions": 2280,
+    "late_or_missing": 120
    },
    "events": {
-    "1": 33,
+    "1": 36,
     "2": 2,
     "3": 5
    },
@@ -1068,7 +1068,7 @@
      "rest_ends": 156167,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 141,
+     "decisions_in_window": 140,
      "decoder_back": true
     },
     {
@@ -1104,11 +1104,11 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 7,
     "median_latency_ms": 549.5,
-    "decisions": 2282,
+    "decisions": 2285,
     "late_or_missing": 80
    },
    "events": {
-    "1": 25,
+    "1": 23,
     "2": 2,
     "3": 5
    },
@@ -1121,7 +1121,7 @@
      "rest_ends": 59935,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 175,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -1132,7 +1132,7 @@
      "rest_ends": 79195,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 111,
+     "decisions_in_window": 112,
      "decoder_back": true
     },
     {
@@ -1176,7 +1176,7 @@
      "rest_ends": 195050,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 162,
+     "decisions_in_window": 163,
      "decoder_back": true
     },
     {
@@ -1212,11 +1212,11 @@
     "moved_on_its_own_in_rest": 2,
     "held_through_rest": 7,
     "median_latency_ms": 629.0,
-    "decisions": 2290,
+    "decisions": 2289,
     "late_or_missing": 40
    },
    "events": {
-    "1": 13,
+    "1": 15,
     "2": 2,
     "3": 5
    },
@@ -1229,7 +1229,7 @@
      "rest_ends": 61423,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 169,
+     "decisions_in_window": 168,
      "decoder_back": true
     },
     {
@@ -1315,7 +1315,7 @@
     "late_or_missing": 0
    },
    "events": {
-    "1": 1,
+    "1": 2,
     "2": 0,
     "3": 2
    },
@@ -1639,7 +1639,7 @@
     "late_or_missing": 0
    },
    "events": {
-    "1": 1,
+    "1": 2,
     "2": 0,
     "3": 2
    },
@@ -1732,7 +1732,7 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 3,
     "median_latency_ms": 632.75,
-    "decisions": 618,
+    "decisions": 617,
     "late_or_missing": 40
    },
    "events": {
@@ -1760,7 +1760,7 @@
      "rest_ends": 60483,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 171,
+     "decisions_in_window": 170,
      "decoder_back": true
     },
     {
@@ -1968,11 +1968,11 @@
     "moved_on_its_own_in_rest": 2,
     "held_through_rest": 3,
     "median_latency_ms": 424.0,
-    "decisions": 791,
+    "decisions": 792,
     "late_or_missing": 40
    },
    "events": {
-    "1": 12,
+    "1": 11,
     "2": 0,
     "3": 2
    },
@@ -1996,7 +1996,7 @@
      "rest_ends": 78461,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 169,
+     "decisions_in_window": 170,
      "decoder_back": true
     },
     {
@@ -2080,7 +2080,7 @@
     "late_or_missing": 40
    },
    "events": {
-    "1": 11,
+    "1": 12,
     "2": 0,
     "3": 2
    },
@@ -2195,7 +2195,7 @@
     "moved_on_its_own_in_rest": 0,
     "held_through_rest": 2,
     "median_latency_ms": 549.5,
-    "decisions": 662,
+    "decisions": 661,
     "late_or_missing": 0
    },
    "events": {
@@ -2212,7 +2212,7 @@
      "rest_ends": 59935,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 176,
+     "decisions_in_window": 175,
      "decoder_back": true
     },
     {
@@ -2466,11 +2466,11 @@
     "moved_on_its_own_in_rest": 12,
     "held_through_rest": 0,
     "median_latency_ms": 228.0,
-    "decisions": 2290,
+    "decisions": 2293,
     "late_or_missing": 80
    },
    "events": {
-    "1": 27,
+    "1": 25,
     "2": 2,
     "3": 6
    },
@@ -2483,7 +2483,7 @@
      "rest_ends": 60577,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 157,
+     "decisions_in_window": 156,
      "decoder_back": true
     },
     {
@@ -2494,7 +2494,7 @@
      "rest_ends": 79957,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 150,
+     "decisions_in_window": 151,
      "decoder_back": true
     },
     {
@@ -2527,7 +2527,7 @@
      "rest_ends": 138512,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 145,
+     "decisions_in_window": 146,
      "decoder_back": true
     },
     {
@@ -2538,7 +2538,7 @@
      "rest_ends": 157978,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 134,
+     "decisions_in_window": 135,
      "decoder_back": true
     },
     {
@@ -2571,7 +2571,7 @@
      "rest_ends": 233073,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 138,
+     "decisions_in_window": 139,
      "decoder_back": true
     }
    ]
@@ -2585,8 +2585,8 @@
     "moved_on_its_own_in_rest": 11,
     "held_through_rest": 0,
     "median_latency_ms": 131.75,
-    "decisions": 2300,
-    "late_or_missing": 121
+    "decisions": 2307,
+    "late_or_missing": 120
    },
    "events": {
     "1": 36,
@@ -2635,7 +2635,7 @@
      "rest_ends": 80478,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 175,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -2646,7 +2646,7 @@
      "rest_ends": 120775,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 177,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -2679,7 +2679,7 @@
      "rest_ends": 178792,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 166,
+     "decisions_in_window": 173,
      "decoder_back": true
     },
     {
@@ -2730,7 +2730,7 @@
     "late_or_missing": 40
    },
    "events": {
-    "1": 13,
+    "1": 15,
     "2": 2,
     "3": 5
    },
@@ -2823,11 +2823,11 @@
     "moved_on_its_own_in_rest": 9,
     "held_through_rest": 1,
     "median_latency_ms": 60.75,
-    "decisions": 2288,
+    "decisions": 2291,
     "late_or_missing": 81
    },
    "events": {
-    "1": 25,
+    "1": 24,
     "2": 2,
     "3": 5
    },
@@ -2862,7 +2862,7 @@
      "rest_ends": 80155,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 165,
+     "decisions_in_window": 166,
      "decoder_back": true
     },
     {
@@ -2895,7 +2895,7 @@
      "rest_ends": 152093,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 176,
+     "decisions_in_window": 177,
      "decoder_back": true
     },
     {
@@ -2906,7 +2906,7 @@
      "rest_ends": 175116,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 4,
+     "decisions_in_window": 5,
      "decoder_back": true
     }
    ]
@@ -2920,11 +2920,11 @@
     "moved_on_its_own_in_rest": 12,
     "held_through_rest": 0,
     "median_latency_ms": 20.0,
-    "decisions": 2318,
+    "decisions": 2320,
     "late_or_missing": 80
    },
    "events": {
-    "1": 25,
+    "1": 24,
     "2": 2,
     "3": 5
    },
@@ -2959,7 +2959,7 @@
      "rest_ends": 80354,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 176,
+     "decisions_in_window": 177,
      "decoder_back": true
     },
     {
@@ -2970,7 +2970,7 @@
      "rest_ends": 99979,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 171,
+     "decisions_in_window": 172,
      "decoder_back": true
     },
     {
@@ -3003,7 +3003,7 @@
      "rest_ends": 158339,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 154,
+     "decisions_in_window": 153,
      "decoder_back": true
     },
     {
@@ -3014,7 +3014,7 @@
      "rest_ends": 235337,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 145,
+     "decisions_in_window": 146,
      "decoder_back": true
     }
    ]
@@ -3059,7 +3059,7 @@
     "moved_on_its_own_in_rest": 10,
     "held_through_rest": 0,
     "median_latency_ms": 159.25,
-    "decisions": 2262,
+    "decisions": 2264,
     "late_or_missing": 80
    },
    "events": {
@@ -3098,7 +3098,7 @@
      "rest_ends": 97362,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 163,
+     "decisions_in_window": 164,
      "decoder_back": true
     },
     {
@@ -3142,7 +3142,7 @@
      "rest_ends": 173943,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 148,
+     "decisions_in_window": 149,
      "decoder_back": true
     },
     {
@@ -3167,11 +3167,11 @@
     "moved_on_its_own_in_rest": 10,
     "held_through_rest": 1,
     "median_latency_ms": 155.5,
-    "decisions": 2279,
+    "decisions": 2281,
     "late_or_missing": 120
    },
    "events": {
-    "1": 34,
+    "1": 35,
     "2": 2,
     "3": 5
    },
@@ -3195,7 +3195,7 @@
      "rest_ends": 62379,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 174,
+     "decisions_in_window": 175,
      "decoder_back": true
     },
     {
@@ -3206,7 +3206,7 @@
      "rest_ends": 81642,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 168,
+     "decisions_in_window": 169,
      "decoder_back": true
     },
     {
@@ -3286,11 +3286,11 @@
     "moved_on_its_own_in_rest": 12,
     "held_through_rest": 0,
     "median_latency_ms": 80.5,
-    "decisions": 2282,
-    "late_or_missing": 81
+    "decisions": 2285,
+    "late_or_missing": 80
    },
    "events": {
-    "1": 25,
+    "1": 23,
     "2": 2,
     "3": 5
    },
@@ -3303,7 +3303,7 @@
      "rest_ends": 59935,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 175,
+     "decisions_in_window": 176,
      "decoder_back": true
     },
     {
@@ -3314,7 +3314,7 @@
      "rest_ends": 79195,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 111,
+     "decisions_in_window": 112,
      "decoder_back": true
     },
     {
@@ -3358,7 +3358,7 @@
      "rest_ends": 195050,
      "expected": "grip held until rest_ends",
      "held": false,
-     "decisions_in_window": 162,
+     "decisions_in_window": 163,
      "decoder_back": true
     },
     {
@@ -3398,7 +3398,7 @@
     "late_or_missing": 40
    },
    "events": {
-    "1": 14,
+    "1": 15,
     "2": 2,
     "3": 5
    },
@@ -3498,11 +3498,11 @@
  "faults_totals": {
   "attempts": 126,
   "reached_first_try": 93,
-  "held_through_rest": 76,
-  "let_go_during_attempt": 7,
+  "held_through_rest": 77,
+  "let_go_during_attempt": 6,
   "moved_on_its_own_in_rest": 13,
-  "decisions": 24085,
-  "late_or_missing": 761,
+  "decisions": 24090,
+  "late_or_missing": 760,
   "subjects": 11,
   "decoder_kills": 20
  },
@@ -3512,7 +3512,7 @@
   "held_through_rest": 25,
   "let_go_during_attempt": 5,
   "moved_on_its_own_in_rest": 10,
-  "decisions": 8586,
+  "decisions": 8585,
   "late_or_missing": 160,
   "subjects": 11,
   "decoder_kills": 0
@@ -3523,8 +3523,8 @@
   "held_through_rest": 3,
   "let_go_during_attempt": 116,
   "moved_on_its_own_in_rest": 114,
-  "decisions": 24070,
-  "late_or_missing": 763,
+  "decisions": 24092,
+  "late_or_missing": 761,
   "subjects": 11,
   "decoder_kills": 20
  },
@@ -3541,7 +3541,7 @@
   },
   "garbage": {
    "planted": 20,
-   "held": 19,
+   "held": 20,
    "decoder_back": 20
   },
   "late": {

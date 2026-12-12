@@ -141,6 +141,15 @@ def numbers() -> dict:
             n["pi"] = {"held_f": ph, "planted": pp, "same_grips": all(p["faults_totals"][k] == f[k] for k in keys),
                        "closed_held": held_closed(p, "faults")[0], "closed_planted": held_closed(p, "faults")[1],
                        "real_board": outputs == {"pca9685"}, "by_kind": p["faults_summary"]}
+    # An earlier QEMU run of the same plan on Dec 12, kept in the repo with its one miss.
+    n["earlier_miss"] = 0
+    early = ROOT / "results" / "qnx-dec12-first" / "report.json"
+    if early.exists():
+        e = json.loads(early.read_text())
+        oh, op = held_closed(e, "faults", True)
+        ch, cp = held_closed(e, "faults")
+        assert ch == cp, "the earlier run let go of a held grip, and slide 09 would hide it"
+        n["earlier_miss"] = op - oh
     # The hand controller's own settings, from the file SLM starts it with.
     slm = (ROOT / "config" / "slm-live.xml").read_text()
     n["prio"] = dict(re.findall(r'component name="unspilt_(\w+)">.*?<SLM:priority>(\d+)[fr]</SLM:priority>', slm, re.S))
@@ -388,6 +397,10 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     if miss:
         note += (f"The other {n['open_planted']} came while it was open, and in QEMU {'one of them' if miss == 1 else miss} closed it: random grips "
                  "that happened to agree four times in a row, about 1 in 87 per burst (host/garbage_odds.py). ")
+    elif n["earlier_miss"]:
+        note += (f"The other {n['open_planted']} came while it was open, and it stayed open. In an earlier QEMU run that morning, "
+                 f"{'one open hand' if n['earlier_miss'] == 1 else str(n['earlier_miss']) + ' open hands'} closed: random grips "
+                 "that agreed four times in a row, about 1 in 87 per burst (host/garbage_odds.py). ")
     if pi_col:
         board = "driving the real servo board" if pi["real_board"] else "with the servo output simulated"
         note += f"The Pi runs are the same {pi['planted']} failures on the Pi itself, {board}."

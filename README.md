@@ -186,21 +186,19 @@ each its own process, and scored against the movement the person was asked to ma
 
 | | Unspilt | Unspilt, 79 planted failures | Watchdog off, same failures | Acting on every decoder output, same failures |
 |---|---|---|---|---|
-| Held from grip to the end of the rest after it | 77 | 76 | 25 | 3 |
-| Let go during the attempt | 6 | 7 | 5 | 116 |
+| Held from grip to the end of the rest after it | 77 | 77 | 25 | 3 |
+| Let go during the attempt | 6 | 6 | 5 | 116 |
 | Moved on its own in the rest | 13 | 13 | 10 | 114 |
 | Right grip on the first try | 93 | 93 | 40 | 71 |
-| Decisions made | 24,400 | 24,085 | 8,586 | 24,070 |
+| Decisions made | 24,400 | 24,090 | 8,585 | 24,092 |
 
-Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64: this repository's
-hand controller and decoder, with an `emgd` built the night before, whose later changes touch
-only the live ADC path) and [results/pi/report.json](results/pi/report.json) (Raspberry Pi 4,
-the build of the same morning, before the last fixes to failure paths a replay does not
-reach: a servo board that never answers, a closed `/dev/emg`, a decision from a process
-other than the decoder), all run on Dec 12. The table is the QEMU run. The Pi gives the same grip results
-in every mode except one attempt in the failure run, where it held (77 and 6; the one miss is
-explained below). Decision counts in the failure runs differ by a few between runs, with how
-many decisions each restart costs.
+Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64, the build in this
+repository) and [results/pi/report.json](results/pi/report.json) (Raspberry Pi 4, the build
+of the same morning, before the last fixes to failure paths a replay does not reach: a servo
+board that never answers, a closed `/dev/emg`, a decision from a process other than the
+decoder), all run on Dec 12. The table is the QEMU run. The Pi gives the same grip results in
+every mode. Decision counts in the failure runs differ by a few between runs, with how many
+decisions each restart costs.
 
 - **No failures planted:** all 24,400 decisions are identical to the Python reference
   ([results/reference/](results/reference/)), in 11 of 11 runs on each target, and none
@@ -214,18 +212,21 @@ many decisions each restart costs.
   before the first run ([faults/expected.json](faults/expected.json)).
 
   In 74 of the 79 the hand was holding a grip, and **it held through all 74, on both
-  targets**. In the other 5 the intended grip was "open", and on QEMU one of them went
-  wrong: a burst of random grips named lateral four times in a row, which is exactly what
-  the rule takes to close a hand, so the open hand closed (amputee 3, attempt 1). On the
-  Pi, with its own random draws, all 79 held. For one burst of 20 random decisions the exact
-  odds are about 1 in 87 of closing an open hand, and about 1 in 40,000 of opening a held
-  grip ([host/garbage_odds.py](host/garbage_odds.py)).
+  targets**. In the other 5 the intended grip was "open", and the hand stayed open in all 5.
+
+  The garbage is random in every run, and an earlier QEMU run of the same plan that morning
+  (same hand controller and decoder, the previous night's `emgd`) had one miss: on an open
+  hand, a burst of random grips named lateral four times in a row, which is exactly what the
+  rule takes to close a hand, so the open hand closed (amputee 3, attempt 1,
+  [results/qnx-dec12-first/](results/qnx-dec12-first/)). For one burst of 20 random decisions
+  the exact odds are about 1 in 87 of closing an open hand, and about 1 in 40,000 of opening
+  a held grip ([host/garbage_odds.py](host/garbage_odds.py)).
 
 | Planted failure | Grip held, QEMU | Grip held, Pi |
 |---|---|---|
 | Crash (SIGSEGV): SLM restarts the decoder | 20 of 20 | 20 of 20 |
 | Hang: the hand controller kills it after 400 ms, SLM restarts it | 20 of 20 | 20 of 20 |
-| Garbage: 20 decisions of random grips at full confidence | 19 of 20 | 20 of 20 |
+| Garbage: 20 decisions of random grips at full confidence | 20 of 20 | 20 of 20 |
 | Late: 10 decisions sent 200 ms late, all ignored | 19 of 19 | 19 of 19 |
 
 - **Watchdog off:** the grip still holds through each failure, but the first hang never
@@ -289,7 +290,8 @@ excludes performance evaluations of QNX-provided software.
   trade this against the let-go rate.
 - **Garbage can pass for a choice.** A decoder that names the same grip four times in a
   row at high confidence looks exactly like a wearer choosing it, so random garbage can
-  close an open hand: once in my runs, about 1 in 87 per burst. Letting go of a held grip
+  close an open hand: it happened once in my runs of Dec 12, and the odds are about 1 in 87
+  per burst. Letting go of a held grip
   takes six clear "open" decisions, so garbage almost never opens one.
 - **The graded numbers are recordings, not wearers.** Amputees' recordings replayed in real
   time, not people wearing the hand.
