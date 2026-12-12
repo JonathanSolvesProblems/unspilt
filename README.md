@@ -14,6 +14,8 @@ the Pi's display. Tested on Ninapro DB3, recordings of 11 transradial amputees
 (Atzori et al., Scientific Data 2014), replayed in real time through the controller and
 scored against the movement each person was asked to make.
 
+**Watch** the [demo video (2:47)](https://www.youtube.com/watch?v=-TAf9Hq4uQk) or the [Short (0:52)](https://www.youtube.com/shorts/T46MI0Vw6_M). **Read** [how I built it](https://jonathanandrei.com/blog/unspilt-prosthetic-hand-controller-qnx-keeps-grip/).
+
 ![The Pi's own screen, a moment after the decoder crashed mid-grip: the grip is still power](assets/screen/pi-screen-crash.jpg)
 
 *The Pi's display (a native QNX Screen window), just after I killed the decoder in the middle
@@ -25,7 +27,7 @@ of a grip. The recording is amputee 3's forearm, replayed through `/dev/emg`.*
 
 | To | Go to |
 |---|---|
-| Watch the demo | https://www.youtube.com/watch?v=-TAf9Hq4uQk (2:47) |
+| Watch the demo | [The demo video on YouTube](https://www.youtube.com/watch?v=-TAf9Hq4uQk), 2:47 |
 | See it with nothing installed | The replay page, https://jonathansolvesproblems.github.io/unspilt/ : the QNX runs in the browser (every amputee with the planted failures, amputee 1 in every mode), with a 3D model of the hand. Locally: `python3 -m http.server 8765 --directory web` |
 | Check that it builds and its rules hold | `make test-unit` needs only a C compiler; `make qnx ARCH=aarch64le` and `ARCH=x86_64` build with `-Wall -Wextra -Werror` |
 | Read where QNX is used | [The QNX code, file by file](#the-qnx-code-file-by-file): each QNX feature with its file and function |
