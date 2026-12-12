@@ -1,5 +1,4 @@
-/* The Unspilt view. Tokens and the design code live in brand.css; laws in
- * .design/brand/CHARTER.md. One object per view: the painted hand at the right edge, the
+/* The Unspilt view. Tokens and the design code live in brand.css. One object per view: the painted hand at the right edge, the
  * plum level running into the cup at the tea's surface, and the muscle signal drawn faint
  * along it: a noisy signal, a steady hand. */
 
@@ -120,6 +119,25 @@
   transition: transform 420ms var(--ease-settle), opacity 180ms ease-out;
 }
 .hand img.swap { transform: translateY(10px) scale(0.985); opacity: 0.2; transition-duration: 0ms; }
+/* the live hand (hand3d.js): the device itself, drawn where the painting sat, standing on
+ * the table band. The painting stays in the page for browsers without WebGL. */
+.hand-gl { display: none; }
+.scene.live-hand { --table-h: calc(var(--name) * 1.08 + 22px + var(--paint) * 0.575); }
+/* the table reaches down to where the hand stands, and the picture is the table */
+.scene.live-hand .table { height: var(--table-h); }
+.hand.gl { --hand-shift: 0.22; top: calc(var(--level-y) - var(--name) * 1.08 - 22px); height: var(--table-h); }
+.hand.gl img { display: none; }
+.hand.gl .hand-gl {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.hand.gl .hand-gl.turning { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .hand.gl .hand-gl { cursor: default; } }
 
 .now { grid-area: now; position: relative; z-index: 3; }
 .grip-name {
@@ -244,4 +262,9 @@
   .timeline { margin-top: var(--s-5); padding-right: 0; }
   .tl-row { grid-template-columns: 64px 1fr; }
   .tally { margin-left: calc(64px + var(--s-3)); }
+  /* the live hand stands upright, so it gets a taller picture and the whole table under it */
+  .scene.live-hand { --paint: calc(100vw * 0.9); }
+  .scene.live-hand .table { top: var(--s-5); height: var(--paint); }
+  .scene.live-hand .now { margin-top: calc(var(--paint) * 1.08 + var(--s-5)); }
+  .hand.gl { --hand-shift: 0.1; top: var(--s-5); height: var(--paint); }
 }

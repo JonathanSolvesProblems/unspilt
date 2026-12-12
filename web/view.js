@@ -31,7 +31,16 @@
     return n;
   };
 
-  Object.values(ART).forEach((src) => { const i = new Image(); i.src = src; });
+  // The hand is drawn live in 3D (hand3d.js) from the same pulse widths the real hand is
+  // sent. Without WebGL, or with ?gl=0, the page keeps the paintings, one per grip.
+  let drawn = false;   // true while the 3D hand is on screen
+  const hand3d = window.UnspiltHand && new URLSearchParams(location.search).get("gl") !== "0"
+    ? window.UnspiltHand.mount($("hand"), { onChange: (on) => {
+        drawn = on;
+        $("scene").classList.toggle("live-hand", on);
+        if (!on) paint(state.grip);   // the graphics context went away: back to the painting
+      } }) : null;
+  if (!hand3d) Object.values(ART).forEach((src) => { const i = new Image(); i.src = src; });
 
   /* ---------------- state ---------------- */
   const state = {
@@ -220,15 +229,20 @@
 
   /* ---------------- the narrator ---------------- */
   const painting = $("painting"), level = $("level");
-  function showGrip(g, at) {
-    if (g === state.grip) return;
-    state.grip = g;
-    state.gripSince = at != null ? at : null;
-    $("grip-name").textContent = g;
+  function paint(g) {
     painting.classList.add("swap");
     painting.src = ART[g] || ART.open;
     painting.alt = ALT[g] || "";
     requestAnimationFrame(() => requestAnimationFrame(() => painting.classList.remove("swap")));
+  }
+  function showGrip(g, at) {
+    if (g === state.grip) return;
+    // a jump in the recording lands in its grip at once; a change while playing moves there
+    if (hand3d) hand3d.setGrip(g, state.grip == null);
+    state.grip = g;
+    state.gripSince = at != null ? at : null;
+    $("grip-name").textContent = g;
+    if (!drawn) paint(g);
     level.classList.add("moving");
     setTimeout(() => level.classList.remove("moving"), 140);
   }
