@@ -22,13 +22,13 @@ $BASE/bin/calibrate -o $OUT/calib.unsp -m $OUT/model.ulda -r 2 -t 2000 -z 1000 -
 CP=$!
 # what the hand shows, once a second, while calibration runs
 while kill -0 $CP 2>/dev/null; do
-  cat /dev/hand | sed 's/.*"grip":"\([a-z]*\)".*"calibrating":\([a-z]*\).*/\1 \2/' >> $OUT/shown.txt
+  cat /dev/hand | sed 's/.*"grip":"\([a-z]*\)".*"calibrating":\([a-z]*\),"prompt":"\([a-z]*\)".*/\1 \2 \3/' >> $OUT/shown.txt
   sleep 1
 done
 wait $CP
 C=$?
-echo "the hand showed, in order (rest shows as open):"
-uniq $OUT/shown.txt | grep true | cut -d' ' -f1 | tr '\n' ' '; echo
+echo "the hand showed, in order (rest shows as open, and its prompt says rest):"
+uniq $OUT/shown.txt | grep true | cut -d' ' -f1,3 | tr ' \n' '/ '; echo
 cat /dev/hand > $OUT/status.json
 kill $H $E 2>/dev/null
 cat $OUT/calibrate.txt

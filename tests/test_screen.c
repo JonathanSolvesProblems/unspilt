@@ -92,8 +92,16 @@ int main(void)
     SAYS(&n, &s, 2000, "Open for 2.0 s. Nothing held.");
     s.calibrating = 1;
     snprintf(s.grip, sizeof s.grip, "point");
+    snprintf(s.prompt, sizeof s.prompt, "point");
     SAYS(&n, &s, 2000, "Make a point grip and hold it.");
+    /* rest is shown as the open hand, and must not read as "open" */
+    snprintf(s.grip, sizeof s.grip, "open");
+    snprintf(s.prompt, sizeof s.prompt, "rest");
+    SAYS(&n, &s, 2000, "Relax your arm. Let it go loose.");
+    snprintf(s.prompt, sizeof s.prompt, "open");
+    SAYS(&n, &s, 2000, "Open your hand wide and hold it.");
     s.calibrating = 0;
+    s.prompt[0] = '\0';
 
     /* what the person was asked for */
     hand_status_parse(LINE, &s);

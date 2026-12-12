@@ -103,6 +103,7 @@ int hand_status_parse(const char *line, hand_status_t *s)
     /* fields older builds may not have */
     if (get_u64(line, "cues", &s->cues)) s->cues = 0;
     if (get_bool(line, "calibrating", &s->calibrating)) s->calibrating = 0;
+    if (get_str(line, "prompt", s->prompt, sizeof s->prompt)) s->prompt[0] = '\0';
     if (get_bool(line, "recalibrate_suggested", &s->recalibrate_suggested)) s->recalibrate_suggested = 0;
     const char *p = find_key(line, "decoder_pid");
     s->decoder_pid = p ? atoi(p) : 0;
@@ -212,7 +213,9 @@ void narrator_say(const narrator_t *n, const hand_status_t *s, uint64_t now, cha
     const char *g = screen_grip(s);
     const int held = strcmp(g, "open") != 0;
     if (s->calibrating) {
-        if (!held) snprintf(out, len, "Open your hand wide and hold it.");
+        /* rest looks like open on the hand: the words are what tell them apart */
+        if (!strcmp(s->prompt, "rest")) snprintf(out, len, "Relax your arm. Let it go loose.");
+        else if (!held) snprintf(out, len, "Open your hand wide and hold it.");
         else snprintf(out, len, "Make a %s grip and hold it.", g);
         return;
     }

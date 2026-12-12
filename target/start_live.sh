@@ -26,14 +26,16 @@ if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
     # emgd and handd are needed for calibration; start them without a decoder
     $BASE/bin/handd -C -o pca9685 -L $BASE/logs/calib-hand.csv -G $BASE/config/grips.conf &
     $BASE/bin/emgd $EMG_ARGS &
-    # the Pi's own screen shows each grip to copy while calibrate runs
+    # the Pi's own screen and the web view (a laptop, when the display is unplugged) show
+    # each prompt to copy while calibrate runs: a grip, or "relax"
     [ -d /dev/screen ] && [ -d $BASE/screen/fonts ] && $BASE/bin/unspilt-screen -d $BASE/screen &
+    $BASE/bin/unspilt-web -p 8080 -r $BASE/web &
     sleep 1
   fi
   OK=1
   $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda $GRIPS || OK=0
   # the helpers this script started go; SLM's own (a running demo) stay
-  [ $HELPERS = 1 ] && { slay -f handd emgd unspilt-screen 2>/dev/null; sleep 1; }
+  [ $HELPERS = 1 ] && { slay -f handd emgd unspilt-screen unspilt-web 2>/dev/null; sleep 1; }
   [ $OK = 1 ] || exit 1
   # a running decoder picks the new model up when SLM restarts it
   slay -f decoder 2>/dev/null

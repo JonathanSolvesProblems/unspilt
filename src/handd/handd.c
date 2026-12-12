@@ -152,6 +152,7 @@ int main(int argc, char **argv)
     g_status.grip = ctrl.grip;
     g_status.last_cls = -1;
     g_status.decoder_pid = -1;
+    g_status.prompt = -1;
     g_status.output = kind;
 
     /* The channel name_attach() would make, plus _NTO_CHF_FIXED_PRIORITY: without it the
@@ -234,6 +235,7 @@ int main(int argc, char **argv)
                     show_scoid = -1;
                     pthread_mutex_lock(&g_status_lock);
                     g_status.calibrating = 0;
+                    g_status.prompt = -1;
                     pthread_mutex_unlock(&g_status_lock);
                 }
                 ConnectDetach(msg.pulse.scoid);
@@ -328,6 +330,8 @@ int main(int argc, char **argv)
             pthread_mutex_lock(&g_status_lock);
             g_status.grip = ctrl.grip;
             g_status.calibrating = calibrating;
+            /* rest is shown as the open hand; the prompt tells the screens to say "relax" */
+            g_status.prompt = calibrating ? msg.show.grip : -1;
             pthread_mutex_unlock(&g_status_lock);
             MsgReply(rcvid, EOK, NULL, 0);
             continue;

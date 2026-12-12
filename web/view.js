@@ -446,7 +446,12 @@
       }
       drawStrip(now);
       drawTrace(now);
-      if (h && h.calibrating) $("say").textContent = `Make a ${h.grip} grip with your arm and hold it.`;
+      if (h && h.calibrating) {
+        // rest is shown as the open hand: the words tell the wearer which one it is
+        $("say").textContent = h.prompt === "rest" ? "Relax your arm. Let it go loose."
+          : h.grip === "open" || h.grip === "rest" ? "Open your hand wide and hold it."
+          : `Make a ${h.grip} grip with your arm and hold it.`;
+      }
       else say(now);
       $("asked").textContent = h && h.recalibrate_suggested ? "The fit is drifting. A two-minute calibration will help." : "";
       // The wearer's cue (handd -V): said on screen while the motor on the strap buzzes.

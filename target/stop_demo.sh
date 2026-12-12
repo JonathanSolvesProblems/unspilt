@@ -11,7 +11,7 @@ if [ -f $PIDF ] && pidin -p "$(cat $PIDF)" -F '%N' 2>/dev/null | grep -q slm; th
   sleep 1
 fi
 rm -f $PIDF
-slay -f handd emgd decoder unspilt-web unspilt-screen 2>/dev/null   # anything started outside SLM
+slay -f calibrate handd emgd decoder unspilt-web unspilt-screen 2>/dev/null   # anything started outside SLM
 G=
 [ -f $BASE/config/grips.conf ] && G="-G $BASE/config/grips.conf"
 $BASE/bin/handtest -o ${1:-pca9685} $G grip open

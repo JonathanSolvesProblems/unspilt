@@ -199,7 +199,7 @@ def where_to_look() -> list[tuple[str, str, str]]:
     rows = [
         ("src/emgd/emgd.c", "on_tick", "the 1 ms timer pulse: reads the sensors into /dev/emg"),
         ("src/emgd/emgd.c", "io_notify", "resource manager: each reader's own position, poll() works"),
-        ("src/decoder/decoder.c", "lda_decide", "features and the grip decision, then MsgSend to handd"),
+        ("src/decoder/decoder.c", "MsgSend", "each grip decision to handd, as a native QNX message"),
         ("src/handd/handd.c", "MsgReceive", "the control loop, the watchdog pulse, the kill of a hung decoder"),
         ("src/common/decision_gate.c", "gate_check", "the deadline: late, stale or malformed decisions move nothing"),
         ("src/common/grip_controller.c", "grip_ctrl_step", "the grip rules: what closes the hand, and that only \"open\" lets go"),
@@ -227,7 +227,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         "Myoelectric hand controller · QNX 8.0 · Raspberry Pi 4",
         TAGLINE,
         f"""<img class="photo" src="{hero}" alt="">
-        <p class="lede">The part that reads the muscles is allowed to crash. The part that holds the cup is not.</p>
+        <p class="lede">If the program that reads the muscles crashes, hangs or talks nonsense, the hand keeps the grip it has.</p>
         <p class="lede two">On QNX 8.0, with recordings of all {n['subjects']} amputees in Ninapro DB3, no grip it
         held let go in any of <b class="num">{n['closed_planted']}</b> planted decoder failures.</p>""",
         "The real hand on a Raspberry Pi 4 · " + hero.lstrip("/"),
@@ -270,7 +270,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     crash = still("broll/pi-screen/crash-a.mp4", 3.5, "screen-crash")
     s.append(("03-kill", page(
         "Raspberry Pi 4 · QNX 8.0 · real servo hand · the Pi's own screen",
-        "The decoder is killed mid-grip and the hand never moves",
+        "The decoder is killed while the hand holds, and the hand never moves",
         f"""<img class="shot" style="left:72px;top:214px;width:440px;height:520px" src="{kill}" alt="">
         <div class="cap" style="left:536px;top:214px"><img src="{crash}" width="892"></div>
         <div class="steps" style="top:772px">
@@ -280,7 +280,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         </div>""",
         "target/demo_kill.py on the Pi · screen recorded by scripts/screen_rec.py · " + kill.lstrip("/"),
         ".cap { box-shadow: 0 1px 0 var(--rule); }"),
-        "On the Pi the grip decoder is killed mid-grip. The hand controller holds, QNX's SLM starts a new decoder, and the hand never moved."))
+        "On the Pi the decoder is killed while the hand holds. The hand controller holds, QNX's SLM starts a new decoder, and the hand never moved."))
 
     # 04. the hang, and the buzz
     buzz = photo("04-hang", "assets/hand/buzz.jpg", "assets/hand/grip-tripod.jpg",
@@ -460,7 +460,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
     # 11. the refusal
     s.append(("11-refusal", page(
         "QNX security policy · enforced (--secpol=secure) · QEMU",
-        "The decoder cannot reach the motors",
+        "The decoder is refused the servo bus",
         f"""<div class="panel">
           <p class="ok">{html.escape(n['handd_line'])}</p>
           <p class="no">{html.escape(n['decoder_line'])}</p>
@@ -493,13 +493,13 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
           <div class="box weak"><p class="nm">decoder</p><p class="pr">priority {pr['decoder']} · may crash or hang</p>
             <p>Picks a grip from the muscles 20 times a second and sends it with <b>MsgSend</b>.</p></div>
           <i class="arr">MsgSend</i>
-          <div class="box strong"><p class="nm">handd</p><p class="pr">priority {pr['hand']}, SCHED_FIFO · owns the servos</p>
+          <div class="box strong"><p class="nm">handd</p><p class="pr">priority {pr['hand']}, SCHED_FIFO · the only process on the servo bus</p>
             <p>Acts only on a decision inside its {n['deadline_ms']} ms deadline. A <b>watchdog pulse</b> kills a silent decoder.</p></div>
         </div>
         <p class="slm">QNX's <b>SLM</b> starts all of them and restarts whichever dies. Under the enforced <b>security policy</b>,
         only handd's type may open the servo bus.</p>
         <table><tbody>{look}</tbody></table>""",
-        "Where to look in the code · priorities and the deadline from config/slm-live.xml",
+        "The QNX code, file by file · priorities and the deadline from config/slm-live.xml",
         """h1 { font-size: 52px; }
            .flow { position: absolute; left: 72px; right: 72px; top: 196px; display: grid;
                    grid-template-columns: 1fr 86px 1fr 86px 1fr; align-items: center; }

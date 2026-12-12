@@ -26,7 +26,7 @@ of a grip. The recording is amputee 3's forearm, replayed through `/dev/emg`.*
 |---|---|
 | See it with nothing installed | The replay page, https://jonathansolvesproblems.github.io/unspilt/ : the QNX runs in the browser (every amputee with the planted failures, amputee 1 in every mode), with a 3D model of the hand. Locally: `python3 -m http.server 8765 --directory web` |
 | Check that it builds and its rules hold | `make test-unit` needs only a C compiler; `make qnx ARCH=aarch64le` and `ARCH=x86_64` build with `-Wall -Wextra -Werror` |
-| Read where QNX is used | [Where to look in the code](#where-to-look-in-the-code): each QNX feature with its file and function |
+| Read where QNX is used | [The QNX code, file by file](#the-qnx-code-file-by-file): each QNX feature with its file and function |
 | Check a number | [Results](#results): each one names the file it came from; [devpost/sources.md](devpost/sources.md) lists every outside source |
 | Know what it does not do | [Limits](#limits) |
 
@@ -148,7 +148,7 @@ exists.
                             (may crash: SLM restarts it; may hang: handd kills it)
 ```
 
-### Where to look in the code
+### The QNX code, file by file
 
 | QNX feature | File and function | What it does there |
 |---|---|---|
@@ -233,8 +233,9 @@ decisions each restart costs.
   ends. The decoder never decides again, so the hand stays in that grip for the rest of the
   recording and right grips on the first try fall from 93 to 40. That is what the kill and
   SLM's restart are worth.
-- **Acting on every decoder output** (no deadline, no grip rules): the grip held through 5
-  of the 79 failures, and the hand let go during 116 of 126 attempts.
+- **Acting on every decoder output** (no deadline, no grip rules): a held grip survived 5
+  of the 74 failures planted while it held one, and the hand let go during 116 of 126
+  attempts.
 
 **On the Raspberry Pi 4** the 44 runs moved the real hand: every run reports the PCA9685
 servo board as its output and no failed I2C write

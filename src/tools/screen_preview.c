@@ -21,7 +21,7 @@ typedef struct {
     double conf;
     uint64_t silent_at;      /* decoder stops answering (0: never) */
     uint64_t killed_at;      /* handd kills it */
-    uint64_t restart_at;     /* SLM starts a new one; decisions resume 50 ms later */
+    uint64_t restart_at;     /* a new decoder starts here (a scripted frame for the preview, not a measurement) */
     uint64_t cue_at;
     int calibrating;
     int running;

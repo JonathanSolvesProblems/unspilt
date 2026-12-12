@@ -24,6 +24,7 @@ typedef struct {
     int      decoder_pid;
     int      holding_alone;   /* 1 while the decoder is silent and the hand holds by itself */
     int      calibrating;     /* 1 while calibrate is showing prompts on the hand */
+    int      prompt;          /* the prompt shown while calibrating (GRIP_REST: relax), else -1 */
     double   conf_ema;        /* slow average of decision confidence (fit drift) */
     uint64_t start_ns;
     uint64_t last_rx_ns;      /* last decision (or hello) */

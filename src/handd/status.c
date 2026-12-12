@@ -24,7 +24,7 @@ static int format_status(char *buf, size_t len)
         "\"last_end_sample\":%u,\"decisions\":%llu,\"late\":%llu,\"moves\":%llu,"
         "\"silences\":%llu,\"decoder_kills\":%llu,\"decoder_starts\":%llu,\"decoder_pid\":%d,"
         "\"holding_alone\":%s,\"ms_since_decision\":%llu,"
-        "\"calibrating\":%s,\"confidence_avg\":%.3f,\"recalibrate_suggested\":%s,"
+        "\"calibrating\":%s,\"prompt\":\"%s\",\"confidence_avg\":%.3f,\"recalibrate_suggested\":%s,"
         "\"cues\":%llu,\"uptime_ms\":%llu,\"output_errors\":%u,\"output\":\"%s\"}\n",
         unspilt_grip_names[s.grip], s.grip,
         s.last_cls >= 0 && s.last_cls < GRIP_COUNT ? unspilt_grip_names[s.last_cls] : "none",
@@ -33,7 +33,9 @@ static int format_status(char *buf, size_t len)
         (unsigned long long)s.decoder_kills, (unsigned long long)s.decoder_hellos, s.decoder_pid,
         s.holding_alone ? "true" : "false",
         (unsigned long long)((t - s.last_rx_ns) / 1000000ull),
-        s.calibrating ? "true" : "false", s.conf_ema,
+        s.calibrating ? "true" : "false",
+        s.calibrating && s.prompt >= 0 && s.prompt < GRIP_COUNT ? unspilt_grip_names[s.prompt] : "none",
+        s.conf_ema,
         hand_recal_suggested(&s) ? "true" : "false", (unsigned long long)s.cues,
         (unsigned long long)((t - s.start_ns) / 1000000ull), s.output_errors, s.output);
 }

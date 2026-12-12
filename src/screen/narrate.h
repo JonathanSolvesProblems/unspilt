@@ -17,6 +17,7 @@ typedef struct {
     int      decoder_pid;
     int      holding_alone;
     int      calibrating;
+    char     prompt[16];          /* while calibrating: "rest" (relax) or the grip to copy */
     int      recalibrate_suggested;
     uint64_t ms_since_decision;
 } hand_status_t;

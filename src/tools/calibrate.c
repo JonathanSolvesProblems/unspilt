@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <sys/dispatch.h>
@@ -106,9 +107,10 @@ static int save_model(const char *path, const lda_model_t *m)
 }
 
 /* Share of grip windows in the last repetition the model gets right, after training on
- * the others. */
-static double fit_check(const unsp_stream_t *s, const lda_train_cfg_t *cfg, int last_rep)
+ * the others; *rest gets the same share for the relax windows (-1 if there were none). */
+static double fit_check(const unsp_stream_t *s, const lda_train_cfg_t *cfg, int last_rep, double *rest)
 {
+    *rest = -1.0;
     unsp_stream_t tr = *s;
     tr.truth = malloc(s->n);
     memcpy(tr.truth, s->truth, s->n);
@@ -126,11 +128,11 @@ static double fit_check(const unsp_stream_t *s, const lda_train_cfg_t *cfg, int 
     const uint32_t ch = s->n_ch, win = cfg->win;
     double *x = malloc((size_t)win * ch * sizeof *x);
     double feat[UNSPILT_MAX_CH * EMG_FEATS_PER_CH], work[UNSPILT_MAX_CLS];
-    long right = 0, total = 0;
+    long right = 0, total = 0, rest_right = 0, rest_total = 0;
     for (uint32_t st = 0; st + win <= s->n; st += cfg->step) {
         const uint32_t en = st + win - 1;
         const uint8_t y = s->truth[en];
-        if (s->rep[en] != last_rep || y == 255 || y == 0 || s->truth[st] != y) {
+        if (s->rep[en] != last_rep || y == 255 || s->truth[st] != y) {
             continue;
         }
         for (uint32_t t = 0; t < win; t++) {
@@ -140,11 +142,20 @@ static double fit_check(const unsp_stream_t *s, const lda_train_cfg_t *cfg, int 
         }
         emg_features(x, (int)win, (int)ch, m.thr, feat);
         double conf;
-        right += lda_decide(&m, feat, &conf, work) == y;
-        total++;
+        const int ok = lda_decide(&m, feat, &conf, work) == y;
+        if (y == 0) {
+            rest_right += ok;
+            rest_total++;
+        } else {
+            right += ok;
+            total++;
+        }
     }
     free(x);
     lda_free(&m);
+    if (rest_total) {
+        *rest = (double)rest_right / rest_total;
+    }
     return total ? (double)right / total : -1.0;
 }
 
@@ -214,13 +225,31 @@ int main(int argc, char **argv)
     int cur = -1;
     uint32_t seg_start = 0, seg_end = 0;
     unspilt_frame_t frames[256];
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    time_t last_data = ts.tv_sec;
     while (got < total) {
         struct pollfd p = { .fd = fd, .events = POLLIN };
-        poll(&p, 1, 500);
-        ssize_t r = read(fd, frames, sizeof frames);
+        const int pr = poll(&p, 1, 500);
+        ssize_t r = 0;
+        if (pr > 0) {
+            r = read(fd, frames, sizeof frames);
+        }
+        clock_gettime(CLOCK_MONOTONIC, &ts);
         if (r <= 0) {
+            /* emgd gone or the ADC silent: stop rather than wait forever with the hand on a prompt */
+            if (ts.tv_sec - last_data >= 5) {
+                fprintf(stderr, "calibrate: no samples from /dev/emg for 5 s (emgd stopped, or the ADC is "
+                                "not answering); nothing was trained\n");
+                show(coid, -1);
+                return 1;
+            }
+            if (r < 0) {
+                usleep(50000);
+            }
             continue;
         }
+        last_data = ts.tv_sec;
         for (size_t f = 0; f < (size_t)r / sizeof frames[0] && got < total; f++, got++) {
             while (got >= seg_end) {
                 cur++;
@@ -246,9 +275,19 @@ int main(int argc, char **argv)
 
     lda_train_cfg_t cfg = { .win = fs * 150 / 1000, .step = fs * 50 / 1000, .rest_seconds = 60.0 };
     if (reps >= 2) {
-        double fc = fit_check(&s, &cfg, reps);
-        if (fc >= 0) {
-            printf("fit check: %.0f%% of grip windows right on the repetition the model did not see\n", fc * 100.0);
+        double rest;
+        const double fc = fit_check(&s, &cfg, reps, &rest);
+        if (fc < 0) {
+            printf("fit check: could not train on the first repetitions alone (a grip with no usable windows?)\n");
+        } else {
+            printf("fit check: %.0f%% of grip windows right on the repetition the model did not see", fc * 100.0);
+            if (rest >= 0) {
+                printf(", %.0f%% of relax windows", rest * 100.0);
+            }
+            printf("\n");
+            if (fc < 0.6 || (rest >= 0 && rest < 0.6)) {
+                printf("fit check: LOW. Check the electrodes, relax fully when told to, and calibrate again\n");
+            }
         }
     }
     lda_model_t m;
