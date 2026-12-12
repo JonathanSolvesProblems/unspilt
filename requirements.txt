@@ -1,3 +1,6 @@
 numpy==2.5.5
 scipy==1.18.1
 scikit-learn==1.9.1
+# the Pi screen's fonts and pictograms (host/screen_assets.py); any recent version works
+fonttools[woff]>=4.40
+pillow>=10.0
