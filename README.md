@@ -192,11 +192,12 @@ each its own process, and scored against the movement the person was asked to ma
 | Right grip on the first try | 93 | 93 | 40 | 71 |
 | Decisions made | 24,400 | 24,085 | 8,586 | 24,070 |
 
-Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64, the build in this
-repository) and [results/pi/report.json](results/pi/report.json) (Raspberry Pi 4, the build
-of the same morning, before the last fixes to failure paths a replay does not reach: a servo
-board that never answers, a closed `/dev/emg`, a decision from a process other than the
-decoder), all run on Dec 12. The table is the QEMU run. The Pi gives the same grip results
+Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64: this repository's
+hand controller and decoder, with an `emgd` built the night before, whose later changes touch
+only the live ADC path) and [results/pi/report.json](results/pi/report.json) (Raspberry Pi 4,
+the build of the same morning, before the last fixes to failure paths a replay does not
+reach: a servo board that never answers, a closed `/dev/emg`, a decision from a process
+other than the decoder), all run on Dec 12. The table is the QEMU run. The Pi gives the same grip results
 in every mode except one attempt in the failure run, where it held (77 and 6; the one miss is
 explained below). Decision counts in the failure runs differ by a few between runs, with how
 many decisions each restart costs.
@@ -269,7 +270,7 @@ replay is still identical to the reference, with all four planted failures held
 stand-in driver serves `/dev/i2c1`. The image that boots straight into Unspilt passes the
 same check under its own enforced policy, with the web view working and a hand-triggered
 crash and hang recovered ([results/qnx-boot-enforce/](results/qnx-boot-enforce/)). Both
-checks were run again on Dec 12 on the build in this repository.
+checks were run again on the morning of Dec 12, on the same build as the Pi runs.
 
 Every number here is a count from my own software's runs. Restart times and other timings
 of QNX services are left out on purpose: the QNX Everywhere licence (section 4.6(i))
