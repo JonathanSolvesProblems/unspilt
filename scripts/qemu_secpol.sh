@@ -17,7 +17,7 @@
 #
 # Logs land in results/qnx-secpol-<step>/. Needs what scripts/qemu_eval.sh needs.
 set -euo pipefail
-step="${1:?usage: $0 record|enforce}"
+step="${1:?usage: $0 record|enforce|tune}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 sdp="${QNX_SDP:-$HOME/qnx800}"
 image="${QNX_IMAGE_SP:-$HOME/unspilt-image-sp}"

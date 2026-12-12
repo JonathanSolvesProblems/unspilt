@@ -39,18 +39,25 @@ loop that owns the hand, 400 lines), [src/common/decision_gate.c](src/common/dec
 
 QNX version: QNX SDP 8.0 (QNX Everywhere, non-commercial licence). Targets: QEMU x86_64
 (an image built with `mkqnximage`) and Raspberry Pi 4 (aarch64le, QNX's Pi 4 quick start image).
-Toolchain: `qcc` (gcc 12 backend) from SDP 8.0 for the target; gcc and Python 3 on a
-Linux host (Ubuntu 24.04, also under WSL2) for the host tools and tests.
+Toolchain: `qcc` (gcc 12 backend) from SDP 8.0 for the target; gcc, make and Python 3 on a
+Linux host (Ubuntu 24.04, also under WSL2) for the host tools and tests. Keep the venv from step 1
+active for every step: the QEMU and Pi scripts call `python3` to score runs (numpy) and to make
+the screen's fonts (fontTools, Pillow).
 
 ### 1. Host: data, models, and the checks that need no QNX
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+sudo apt install build-essential python3-venv      # gcc, make, venv (stock Ubuntu lacks the last two)
+make test-unit                                     # the C rule tests: needs only a C compiler, no data
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 scripts/fetch_ninapro.sh                 # Ninapro DB3, 11 subjects, about 3.9 GB
-.venv/bin/python host/export.py          # models/, streams/, results/reference/
-.venv/bin/python host/make_fault_plan.py # faults/ (already committed: the pre-registered plan)
+python host/export.py                    # models/, streams/, results/reference/
+python host/make_fault_plan.py           # faults/ (already committed: the pre-registered plan)
 make test                                # C rule tests, fault-plan tests, C == Python on every decision
 ```
+
+`host/export.py` retrains the committed models; they can come back different in the 12th
+decimal of a few confidences, which `make test` allows for.
 
 ### See it without anything installed
 
@@ -62,8 +69,10 @@ Locally:
 
 ```bash
 python3 -m http.server 8765 --directory web    # then open http://localhost:8765/
-.venv/bin/python host/build_replays.py         # rebuilds web/replay/ from results/qnx/
 ```
+
+`python host/build_replays.py` rebuilds `web/replay/` from `results/qnx/`; it needs step 1's
+streams, so it is not part of seeing it.
 
 On the Pi, `unspilt-web` serves the same page and it follows the live hand.
 
