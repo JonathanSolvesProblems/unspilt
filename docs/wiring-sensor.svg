@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="'Ysabeau Office', 'Segoe UI', Arial, sans-serif">
 <rect x="0.0" y="0.0" width="1600.0" height="1040.0" rx="0" fill="#1d1b18"/>
-<text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: one sensor, wired and on the arm</text>
-<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Sensor 1 into channel 0. Wire and check it fully before sensors 2 to 4. The MCP3008 and its rails are tab 5.</text>
-<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Wire with the Pi off. Electrodes go on only after the switch to battery power: Pi on the power bank, servos on the AA pack, laptop charger unplugged.</text>
-<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">The 9 V rails go only to the boards' +VS and -VS: never to the MCP3008 or the Pi.</text>
+<text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: one sensor on the arm, read with the meter</text>
+<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Optional, on its own: nothing here touches the Pi. Two 9 V batteries, the board and the multimeter.</text>
+<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Nothing in this step is joined to the Pi or the mains, so the pads can go on as soon as the two battery rows read right.</text>
+<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">Use an empty breadboard (not tab 5's), rows 1, 5 and 9 on its left half. The +9 V and -9 V rows must never touch.</text>
 <rect x="40.0" y="130.0" width="1000.0" height="820.0" rx="14" fill="#26231f"/>
-<text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. Your V3 board: +VS  GND  -VS    SIG  GND</text>
-<text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Sensors 2 to 4 are the same, into MCP3008 pins 2 to 4. All boards share the three rails.</text>
-<text x="60.0" y="232.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">First the batteries alone: the meter reads about +9 V from the +9 V rail to GND, and about -9 V from the -9 V rail.</text>
+<text x="60.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. Wire it: three pins to the batteries, the meter on SIG</text>
+<text x="60.0" y="200.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">A female-to-male jumper on each of the five pins: three into the rows, two left free for the probes (keep those two apart).</text>
+<text x="60.0" y="232.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">Batteries first, board jumpers out: about +9 V from row 1 to row 5, about -9 V from row 9 to row 5 (probes on M-M jumpers).</text>
 <rect x="300.0" y="262.0" width="420.0" height="120.0" rx="8" fill="#7a2e3b"/>
 <circle cx="314.0" cy="276.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
 <circle cx="706.0" cy="276.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
@@ -29,54 +29,42 @@
 <rect x="558.6" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
 <text x="615.0" y="352.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
 <rect x="609.0" y="364.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<text x="615.0" y="404.0" font-size="13" font-weight="700" fill="#a39c8f" text-anchor="middle">empty</text>
 <line x1="230.0" y1="720.0" x2="1010.0" y2="720.0" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/>
-<text x="240.0" y="708.0" font-size="15" font-weight="700" fill="#e5484d" text-anchor="start">+9 V</text>
+<text x="240.0" y="708.0" font-size="15" font-weight="700" fill="#e5484d" text-anchor="start">+9 V: row 1</text>
 <line x1="230.0" y1="770.0" x2="1010.0" y2="770.0" stroke="#c9c3b6" stroke-width="7" stroke-linecap="round"/>
-<text x="240.0" y="758.0" font-size="15" font-weight="700" fill="#c9c3b6" text-anchor="start">GND</text>
+<text x="240.0" y="758.0" font-size="15" font-weight="700" fill="#c9c3b6" text-anchor="start">GND: row 5</text>
 <line x1="230.0" y1="820.0" x2="1010.0" y2="820.0" stroke="#7c9cf5" stroke-width="7" stroke-linecap="round"/>
-<text x="240.0" y="808.0" font-size="15" font-weight="700" fill="#7c9cf5" text-anchor="start">-9 V</text>
+<text x="240.0" y="808.0" font-size="15" font-weight="700" fill="#7c9cf5" text-anchor="start">-9 V: row 9</text>
+<text x="1010.0" y="708.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">each row: holes a to e, joined</text>
 <line x1="371.4" y1="382.0" x2="371.4" y2="720.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
 <circle cx="371.4" cy="720.0" r="6" fill="#e5484d"/>
 <line x1="421.8" y1="382.0" x2="421.8" y2="770.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
 <circle cx="421.8" cy="770.0" r="6" fill="#c9c3b6"/>
 <line x1="472.2" y1="382.0" x2="472.2" y2="820.0" stroke="#7c9cf5" stroke-width="4" stroke-linecap="round"/>
 <circle cx="472.2" cy="820.0" r="6" fill="#7c9cf5"/>
-<polyline points="564.6,382.0 564.6,450.0 700.0,450.0" fill="none" stroke="#5fd0c9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="700.0" y1="450.0" x2="830.0" y2="450.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<rect x="733.0" y="439.0" width="64.0" height="22.0" rx="8" fill="#6f9bd1"/>
-<rect x="745.0" y="439.0" width="4.0" height="22.0" rx="0" fill="#2a2724"/>
-<rect x="756.0" y="439.0" width="4.0" height="22.0" rx="0" fill="#2a2724"/>
-<rect x="767.0" y="439.0" width="4.0" height="22.0" rx="0" fill="#2a2724"/>
-<rect x="778.0" y="439.0" width="4.0" height="22.0" rx="0" fill="#2a2724"/>
-<line x1="830.0" y1="450.0" x2="860.0" y2="450.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<text x="765.0" y="428.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="middle">15 k</text>
-<line x1="860.0" y1="450.0" x2="860.0" y2="680.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<rect x="849.0" y="533.0" width="22.0" height="64.0" rx="8" fill="#6f9bd1"/>
-<rect x="849.0" y="545.0" width="22.0" height="4.0" rx="0" fill="#2a2724"/>
-<rect x="849.0" y="556.0" width="22.0" height="4.0" rx="0" fill="#2a2724"/>
-<rect x="849.0" y="567.0" width="22.0" height="4.0" rx="0" fill="#2a2724"/>
-<rect x="849.0" y="578.0" width="22.0" height="4.0" rx="0" fill="#2a2724"/>
-<line x1="860.0" y1="680.0" x2="860.0" y2="770.0" stroke="#c9c3b6" stroke-width="3" stroke-linecap="round"/>
-<text x="840.0" y="572.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="end">10 k</text>
-<line x1="860.0" y1="450.0" x2="940.0" y2="450.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<line x1="940.0" y1="450.0" x2="940.0" y2="594.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<line x1="940.0" y1="606.0" x2="940.0" y2="770.0" stroke="#c9c3b6" stroke-width="3" stroke-linecap="round"/>
-<line x1="924.0" y1="594.0" x2="956.0" y2="594.0" stroke="#d9b26a" stroke-width="4" stroke-linecap="round"/>
-<line x1="924.0" y1="606.0" x2="956.0" y2="606.0" stroke="#d9b26a" stroke-width="4" stroke-linecap="round"/>
-<text x="964.0" y="598.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">0.1 uF</text>
-<text x="964.0" y="618.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">(104)</text>
-<circle cx="860.0" cy="770.0" r="6" fill="#c9c3b6"/>
-<circle cx="940.0" cy="770.0" r="6" fill="#c9c3b6"/>
-<circle cx="860.0" cy="450.0" r="6" fill="#5fd0c9"/>
-<text x="870.0" y="474.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">node</text>
-<line x1="860.0" y1="450.0" x2="860.0" y2="322.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
-<rect x="770.0" y="262.0" width="250.0" height="60.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
-<text x="786.0" y="288.0" font-size="17" font-weight="700" fill="#5fd0c9" text-anchor="start">MCP3008 pin 1 (CH0)</text>
-<text x="786.0" y="310.0" font-size="13" font-weight="400" fill="#ece8de" text-anchor="start">sensors 2 to 4: pins 2 to 4</text>
-<text x="660.0" y="520.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">The divider (x 0.4)</text>
-<text x="660.0" y="540.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">keeps the output</text>
-<text x="660.0" y="560.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">under the ADC's 3.3 V.</text>
+<line x1="564.6" y1="382.0" x2="564.6" y2="470.0" stroke="#5fd0c9" stroke-width="4" stroke-linecap="round"/>
+<rect x="560.6" y="470.0" width="8.0" height="16.0" rx="2" fill="#bdb9b0"/>
+<line x1="564.6" y1="490.0" x2="564.6" y2="528.0" stroke="#e5484d" stroke-width="10" stroke-linecap="round"/>
+<text x="548.6" y="514.0" font-size="13" font-weight="700" fill="#e5484d" text-anchor="end">red probe</text>
+<line x1="615.0" y1="382.0" x2="615.0" y2="470.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
+<rect x="611.0" y="470.0" width="8.0" height="16.0" rx="2" fill="#bdb9b0"/>
+<line x1="615.0" y1="490.0" x2="615.0" y2="528.0" stroke="#8f887b" stroke-width="10" stroke-linecap="round"/>
+<text x="631.0" y="514.0" font-size="13" font-weight="700" fill="#8f887b" text-anchor="start">black probe</text>
+<text x="548.6" y="440.0" font-size="13" font-weight="700" fill="#5fd0c9" text-anchor="end">SIG</text>
+<text x="631.0" y="440.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="start">GND (the spare)</text>
+<rect x="780.0" y="290.0" width="220.0" height="380.0" rx="16" fill="#2f2b26" stroke="#e8a13a" stroke-width="3"/>
+<rect x="805.0" y="315.0" width="170.0" height="70.0" rx="6" fill="#a9b89a"/>
+<text x="890.0" y="362.0" font-size="30" font-weight="700" fill="#2a2724" text-anchor="middle">DC V</text>
+<circle cx="890.0" cy="470.0" r="52" fill="#1d1b18" stroke="#bdb9b0" stroke-width="2"/>
+<line x1="890.0" y1="470.0" x2="856.0" y2="436.0" stroke="#e8a13a" stroke-width="6" stroke-linecap="round"/>
+<text x="828.0" y="424.0" font-size="18" font-weight="700" fill="#ece8de" text-anchor="end">V⎓</text>
+<text x="890.0" y="552.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">DC volts, 20 V range</text>
+<circle cx="860.0" cy="630.0" r="12" fill="#151413" stroke="#8f887b" stroke-width="3"/>
+<text x="860.0" y="608.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">COM</text>
+<circle cx="940.0" cy="630.0" r="12" fill="#151413" stroke="#e5484d" stroke-width="3"/>
+<text x="940.0" y="608.0" font-size="13" font-weight="700" fill="#ece8de" text-anchor="middle">VΩ</text>
+<path d="M 564.6 528 C 564.6 690, 940 690, 940 642" fill="none" stroke="#e5484d" stroke-width="4"/>
+<path d="M 615.0 528 C 615.0 660, 860 660, 860 642" fill="none" stroke="#8f887b" stroke-width="4"/>
 <path d="M 356 250 C 330 236, 170 290, 150 392" fill="none" stroke="#5d574d" stroke-width="6"/>
 <line x1="150.0" y1="392.0" x2="90.0" y2="432.0" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
 <circle cx="90.0" cy="440.0" r="12" fill="#e5484d" stroke="#ece8de" stroke-width="1.5"/>
@@ -108,42 +96,25 @@
 <circle cx="215.0" cy="770.0" r="6" fill="#c9c3b6"/>
 <text x="60.0" y="920.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">A's black and B's red</text>
 <text x="60.0" y="940.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">both go to GND.</text>
-<text x="1010.0" y="800.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">the same GND rail as Pi pin 25 (tab 5)</text>
+<text x="1010.0" y="800.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="end">not joined to the Pi in this step</text>
 <rect x="1060.0" y="130.0" width="500.0" height="370.0" rx="14" fill="#26231f"/>
-<text x="1080.0" y="170.0" font-size="20" font-weight="700" fill="#ece8de" text-anchor="start">2. Single-supply board: VCC GND SIG</text>
-<text x="1080.0" y="198.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Not your boards: here for reference only.</text>
-<rect x="1120.0" y="222.0" width="300.0" height="96.0" rx="8" fill="#7a2e3b"/>
-<rect x="1106.0" y="244.0" width="30.0" height="26.0" rx="3" fill="#151413"/>
-<text x="1146.0" y="262.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">single supply</text>
-<text x="1195.0" y="292.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">VCC</text>
-<rect x="1188.0" y="302.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="1270.0" y="292.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
-<rect x="1263.0" y="302.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<text x="1345.0" y="292.0" font-size="15" font-weight="700" fill="#f1eee6" text-anchor="middle">SIG</text>
-<rect x="1338.0" y="302.0" width="14.0" height="14.0" rx="2" fill="#c8a650"/>
-<line x1="1080.0" y1="410.0" x2="1540.0" y2="410.0" stroke="#f08c3a" stroke-width="7" stroke-linecap="round"/>
-<text x="1086.0" y="400.0" font-size="14" font-weight="700" fill="#f08c3a" text-anchor="start">3.3 V</text>
-<line x1="1080.0" y1="450.0" x2="1540.0" y2="450.0" stroke="#c9c3b6" stroke-width="7" stroke-linecap="round"/>
-<text x="1086.0" y="440.0" font-size="14" font-weight="700" fill="#c9c3b6" text-anchor="start">GND</text>
-<line x1="1195.0" y1="318.0" x2="1195.0" y2="410.0" stroke="#f08c3a" stroke-width="4" stroke-linecap="round"/>
-<circle cx="1195.0" cy="410.0" r="6" fill="#f08c3a"/>
-<line x1="1270.0" y1="318.0" x2="1270.0" y2="450.0" stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"/>
-<circle cx="1270.0" cy="450.0" r="6" fill="#c9c3b6"/>
-<polyline points="1345.0,318.0 1345.0,352.0 1496.0,352.0 1496.0,278.0" fill="none" stroke="#5fd0c9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="1440.0" y1="352.0" x2="1440.0" y2="372.0" stroke="#5fd0c9" stroke-width="3" stroke-linecap="round"/>
-<line x1="1440.0" y1="384.0" x2="1440.0" y2="450.0" stroke="#c9c3b6" stroke-width="3" stroke-linecap="round"/>
-<line x1="1424.0" y1="372.0" x2="1456.0" y2="372.0" stroke="#d9b26a" stroke-width="4" stroke-linecap="round"/>
-<line x1="1424.0" y1="384.0" x2="1456.0" y2="384.0" stroke="#d9b26a" stroke-width="4" stroke-linecap="round"/>
-<circle cx="1440.0" cy="352.0" r="6" fill="#5fd0c9"/>
-<circle cx="1440.0" cy="450.0" r="6" fill="#c9c3b6"/>
-<text x="1462.0" y="384.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="start">0.1 uF</text>
-<rect x="1438.0" y="222.0" width="112.0" height="56.0" rx="8" fill="#1d1b18" stroke="#5fd0c9" stroke-width="2"/>
-<text x="1450.0" y="246.0" font-size="14" font-weight="700" fill="#5fd0c9" text-anchor="start">MCP3008</text>
-<text x="1450.0" y="266.0" font-size="14" font-weight="700" fill="#5fd0c9" text-anchor="start">pin 1 (CH0)</text>
-<text x="1080.0" y="484.0" font-size="15" font-weight="400" fill="#ece8de" text-anchor="start">No batteries, no divider. 3.3 V only, never 5 V.</text>
+<text x="1080.0" y="170.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">2. Read it</text>
+<text x="1080.0" y="198.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">DC volts (the V with a straight line), 20 V if the dial has ranges.</text>
+<text x="1080.0" y="232.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">relaxed</text>
+<rect x="1080.0" y="244.0" width="220.0" height="70.0" rx="6" fill="#a9b89a"/>
+<text x="1190.0" y="290.0" font-size="24" font-weight="700" fill="#2a2724" text-anchor="middle">low, &lt; 1 V</text>
+<text x="1320.0" y="232.0" font-size="15" font-weight="700" fill="#ece8de" text-anchor="start">hard fist</text>
+<rect x="1320.0" y="244.0" width="220.0" height="70.0" rx="6" fill="#a9b89a"/>
+<text x="1430.0" y="290.0" font-size="24" font-weight="700" fill="#2a2724" text-anchor="middle">clearly up</text>
+<text x="1080.0" y="344.0" font-size="15" font-weight="400" fill="#ece8de" text-anchor="start">A good fist lifts it by a volt or more; it falls back on letting go.</text>
+<text x="1080.0" y="368.0" font-size="15" font-weight="400" fill="#ece8de" text-anchor="start">A minus sign: the two probes are swapped.</text>
+<text x="1080.0" y="392.0" font-size="15" font-weight="400" fill="#ece8de" text-anchor="start">High even relaxed: a pad is loose, or the plug is half in.</text>
+<text x="1080.0" y="416.0" font-size="15" font-weight="400" fill="#ece8de" text-anchor="start">Barely moves: swap green with red or yellow, press the pads.</text>
+<text x="1080.0" y="448.0" font-size="15" font-weight="700" fill="#d08ac6" text-anchor="start">Film it: the meter and the fist in one shot.</text>
+<text x="1080.0" y="472.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">That clip shows the sensor reading a real arm.</text>
 <rect x="1060.0" y="520.0" width="500.0" height="430.0" rx="14" fill="#26231f"/>
 <text x="1080.0" y="560.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">3. On the arm</text>
-<text x="1080.0" y="588.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Right forearm, palm down, as you look down it.</text>
+<text x="1080.0" y="588.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Right forearm, palm up, as you look down it.</text>
 <path d="M 1090 640 C 1150 612, 1300 622, 1540 650 L 1540 705 C 1300 728, 1150 738, 1090 712 Z" fill="#3a3129" stroke="#5d574d" stroke-width="2"/>
 <text x="1092.0" y="612.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">elbow</text>
 <text x="1538.0" y="640.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">wrist</text>
@@ -156,19 +127,13 @@
 <circle cx="1300.0" cy="668.0" r="16" fill="#e8e3d8" stroke="#e8c547" stroke-width="3"/>
 <circle cx="1300.0" cy="668.0" r="5" fill="#bdb9b0"/>
 <text x="1300.0" y="704.0" font-size="12" font-weight="700" fill="#ece8de" text-anchor="middle">yellow</text>
-<text x="1080.0" y="764.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">Red and yellow on the muscle, 2 cm apart along the arm, either</text>
-<text x="1080.0" y="784.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">way round. REF (the snap that beeped) on the elbow point.</text>
-<circle cx="1250.0" cy="870.0" r="36" fill="#3a3129" stroke="#5d574d" stroke-width="2"/>
-<circle cx="1250.0" cy="834.0" r="10" fill="#5fd0c9"/>
-<text x="1250.0" y="838.0" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle">1</text>
-<circle cx="1214.0" cy="870.0" r="10" fill="#5fd0c9"/>
-<text x="1214.0" y="874.0" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle">2</text>
-<circle cx="1250.0" cy="906.0" r="10" fill="#5fd0c9"/>
-<text x="1250.0" y="910.0" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle">3</text>
-<circle cx="1286.0" cy="870.0" r="10" fill="#5fd0c9"/>
-<text x="1286.0" y="874.0" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle">4</text>
-<text x="1250.0" y="822.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="middle">1 top</text>
-<text x="1198.0" y="875.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="end">2 thumb side</text>
-<text x="1250.0" y="934.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="middle">3 underneath (palm side)</text>
-<text x="1302.0" y="875.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="start">4 little-finger side</text>
+<text x="1080.0" y="764.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">Red and yellow on the palm side, a hand's width below the</text>
+<text x="1080.0" y="785.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">elbow crease, 2 cm apart along the arm, either way round:</text>
+<text x="1080.0" y="806.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">the muscle that makes the fist. REF (green) on the elbow point.</text>
+<text x="1080.0" y="827.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start"></text>
+<text x="1080.0" y="848.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">Wipe the skin with alcohol, snap the cable onto the pads,</text>
+<text x="1080.0" y="869.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">then stick them on and press them down.</text>
+<text x="1080.0" y="890.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start"></text>
+<text x="1080.0" y="911.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">One sensor is enough. The other boards: the same check,</text>
+<text x="1080.0" y="932.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">one at a time.</text>
 </svg>

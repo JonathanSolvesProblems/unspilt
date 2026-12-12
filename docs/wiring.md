@@ -38,6 +38,27 @@ to GND, close to the chip.
 emgd runs with `-A 3008 -E` (`config/slm-live.xml`; `target/start_live.sh` drops `-E` for raw boards with `UNSPILT_RAW=1`).
 A 12-bit MCP3208 has the same pins and needs `-A 3208` instead.
 
+## Building the ADC board, with a test after every step
+
+A short between 3.3 V and GND on the chip's breadboard stops the Pi from starting. So the
+chip board goes on its own half-size breadboard, with the meter on beep between the 3.3 V
+and GND columns after every part goes in (each chip alone first: pin 16 to pins 9 and 14
+must be silent), and the Pi's 3.3 V wire goes on last. The sensors get their own full-size
+board with the two 9 V batteries; only the divided signals (row 6 to a13 for CH0, row 16 to
+a14 for CH1) and one GND wire cross to the chip board. Two sensors: one on top of the
+forearm (opening the hand), one underneath (the fist).
+
+## One sensor, checked with the multimeter
+
+Tab 6 checks one sensor on the arm with the multimeter, before
+anything from it goes to the Pi: the board on the two 9 V batteries, the red probe on SIG, the black
+probe on the board's spare GND pin, on an empty breadboard with nothing from the Pi on it.
+The supplies go in three rows of its left half, apart from each other: row 1 is +9 V, row 5
+GND, row 9 -9 V (the rail columns sit one hole apart, which is easy to miss). The pads go
+on the palm side of the forearm, over the muscle that closes the hand, with the reference on
+the elbow point. Relaxed, it reads low (under about 1 V); a hard fist lifts it clearly,
+usually by a volt or more, and it falls back on letting go.
+
 ## EMG sensors: read the board's pins first
 
 Boards sold as "muscle sensor" come in two kinds, and the pin labels say which:
@@ -91,10 +112,13 @@ Electrodes (snap gel pads), per sensor: the cable's two signal snaps on the musc
 2 cm apart along the forearm; the reference snap on bone (the point of the elbow; all the
 references can sit there side by side). Clean the skin with rubbing alcohol first.
 
-The kit's cables have red, yellow and green snaps. To find the reference: plug the cable
-into a board, set the multimeter to continuity (beep), and touch each snap to the board's
-GND pin; the one that beeps is the reference. The other two go on the muscle, either way
-round (the board rectifies the difference).
+The kit's cables have red, yellow and green snaps; green is the reference. A continuity
+check from each snap to the board's GND pin cannot find it on these boards: none of the
+three beeps, because the board does not tie the reference straight to GND. Each snap does
+beep to its own part of the 3.5 mm plug (tip, ring, sleeve), which shows the cable is whole.
+The arm confirms the choice: with green on the elbow, a clench should move the level
+clearly (tab 6); if it barely moves, swap green with red or yellow and look again. Red and
+yellow go on the muscle, either way round (the board rectifies the difference).
 
 Four sensors go round the forearm at its thickest, about a hand's width below the elbow
 crease, evenly spaced, with the palm down: sensor 1 on top (the back of the forearm),
@@ -115,8 +139,8 @@ jumpers go straight from the Pi's header to the board's header row.
 ![Servo power: the 5 V 6 A supply and the six servos](wiring-servo-power.svg)
 
 All of them as tabs, one per step: open `docs/wiring.html` in a browser. Tabs 4 to 6 are
-the sensors: the kit check before any wiring, the MCP3008, then one sensor wired (both
-board types) and placed on the arm.
+the sensors: the kit check before any wiring, the MCP3008, then one sensor on the arm,
+read with the multimeter.
 
 (Drawn by `scripts/wiring_diagram.py` from the tables below.)
 

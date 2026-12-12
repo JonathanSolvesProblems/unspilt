@@ -1,59 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="'Ysabeau Office', 'Segoe UI', Arial, sans-serif">
 <rect x="0.0" y="0.0" width="1600.0" height="1040.0" rx="0" fill="#1d1b18"/>
 <text x="48.0" y="66.0" font-size="30" font-weight="700" fill="#ece8de" text-anchor="start">Unspilt: the sensor kit, before any wiring</text>
-<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">Two checks left, nothing plugged into the Pi. Then the replay shots, then tab 5.</text>
-<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Tell me which colour beeps, and anything missing from the list. Then the replay shots (no sensors needed), then tab 5.</text>
-<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">The electrodes stay in their packet until tab 6, after the switch to battery power.</text>
+<text x="48.0" y="98.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">REF is decided and the replay shots are filmed. One check left: the bench list. Then tab 5, the ADC, rebuilt with a beep test after every step.</text>
+<text x="48.0" y="990.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Tell me anything missing from the bench list. Then tab 5, the ADC, and the sensors onto it.</text>
+<text x="48.0" y="1018.0" font-size="16" font-weight="700" fill="#d08ac6" text-anchor="start">The electrodes stay in their packet until both 9 V rails read right in tab 6.</text>
 <rect x="40.0" y="116.0" width="1520.0" height="56.0" rx="12" fill="#26231f"/>
 <text x="60.0" y="151.0" font-size="17" font-weight="700" fill="#5cc47a" text-anchor="start">Done</text>
 <polyline points="130.0,143.0 137.0,150.0 150.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="160.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">10 boards: 4 tonight, 6 spare</text>
-<polyline points="470.0,143.0 477.0,150.0 490.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="500.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">labels read: +VS GND -VS and SIG GND (V3 type)</text>
-<polyline points="1000.0,143.0 1007.0,150.0 1020.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1030.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">pins already soldered</text>
-<polyline points="1250.0,143.0 1257.0,150.0 1270.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1280.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">two GND pins: joined</text>
+<text x="160.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">10 boards: 4 + 6 spare</text>
+<polyline points="400.0,143.0 407.0,150.0 420.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="430.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">labels: +VS GND -VS, SIG GND</text>
+<polyline points="760.0,143.0 767.0,150.0 780.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="790.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">pins soldered</text>
+<polyline points="960.0,143.0 967.0,150.0 980.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="990.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">two GND pins joined</text>
+<polyline points="1220.0,143.0 1227.0,150.0 1240.0,135.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1250.0" y="151.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">REF: the green snap</text>
 <rect x="40.0" y="190.0" width="960.0" height="760.0" rx="14" fill="#26231f"/>
-<text x="60.0" y="230.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. Find REF (about 2 minutes)</text>
-<text x="60.0" y="258.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Only a red sensor board, its grey cable and the multimeter. Not the breadboard.</text>
-<rect x="70.0" y="290.0" width="210.0" height="330.0" rx="20" fill="#d9822b"/>
-<rect x="84.0" y="304.0" width="182.0" height="302.0" rx="14" fill="#1c1a18"/>
-<rect x="102.0" y="322.0" width="146.0" height="66.0" rx="6" fill="#9fb39a"/>
-<text x="175.0" y="366.0" font-size="28" font-weight="700" fill="#1c1a18" text-anchor="middle">•)))</text>
-<circle cx="175.0" cy="474.0" r="48" fill="#2a2724" stroke="#bdb9b0" stroke-width="2"/>
-<text x="109.0" y="434.0" font-size="15" font-weight="700" fill="#5fd0c9" text-anchor="middle">•)))</text>
-<text x="175.0" y="410.0" font-size="15" font-weight="700" fill="#a39c8f" text-anchor="middle">Ω</text>
-<text x="237.0" y="434.0" font-size="15" font-weight="700" fill="#a39c8f" text-anchor="middle">V</text>
-<line x1="175.0" y1="474.0" x2="140.0" y2="446.0" stroke="#5fd0c9" stroke-width="6" stroke-linecap="round"/>
-<circle cx="175.0" cy="474.0" r="8" fill="#bdb9b0"/>
-<circle cx="130.0" cy="576.0" r="12" fill="#151413" stroke="#8f887b" stroke-width="2"/>
-<circle cx="220.0" cy="576.0" r="12" fill="#151413" stroke="#e5484d" stroke-width="2"/>
-<text x="130.0" y="556.0" font-size="11" font-weight="700" fill="#a39c8f" text-anchor="middle">COM</text>
-<text x="220.0" y="556.0" font-size="11" font-weight="700" fill="#a39c8f" text-anchor="middle">VΩ</text>
-<rect x="380.0" y="360.0" width="340.0" height="150.0" rx="8" fill="#7a2e3b"/>
-<circle cx="394.0" cy="374.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
-<circle cx="706.0" cy="374.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
-<circle cx="394.0" cy="496.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
-<circle cx="706.0" cy="496.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
-<rect x="414.0" y="348.0" width="44.0" height="30.0" rx="3" fill="#151413"/>
-<rect x="624.0" y="378.0" width="46.0" height="26.0" rx="2" fill="#151413"/>
-<text x="647.0" y="395.0" font-size="10" font-weight="700" fill="#a39c8f" text-anchor="middle">TL084</text>
-<text x="472.0" y="400.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">red sensor board</text>
-<rect x="421.8" y="488.0" width="113.6" height="20.0" rx="3" fill="#151413"/>
-<rect x="578.2" y="488.0" width="72.8" height="20.0" rx="3" fill="#151413"/>
-<text x="437.8" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">+VS</text>
-<rect x="431.8" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<text x="478.6" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
-<rect x="472.6" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<text x="519.4" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">-VS</text>
-<rect x="513.4" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<text x="594.2" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">SIG</text>
-<rect x="588.2" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<text x="635.0" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
-<rect x="629.0" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
-<rect x="426.0" y="308.0" width="20.0" height="44.0" rx="4" fill="#bdb9b0"/>
-<path d="M 436 308 C 436 270, 600 290, 700 350 S 780 420, 800 420" fill="none" stroke="#bdb9b0" stroke-width="6"/>
+<text x="60.0" y="230.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">1. REF: the green snap (decided)</text>
+<polyline points="420.0,222.0 427.0,229.0 440.0,214.0" fill="none" stroke="#5cc47a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.0" y="258.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">Nothing left to do here. The arm confirms it in tab 6.</text>
+<rect x="200.0" y="360.0" width="340.0" height="150.0" rx="8" fill="#7a2e3b"/>
+<circle cx="214.0" cy="374.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="526.0" cy="374.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="214.0" cy="496.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<circle cx="526.0" cy="496.0" r="8" fill="#1d1b18" stroke="#bdb9b0" stroke-width="1.5"/>
+<rect x="234.0" y="348.0" width="44.0" height="30.0" rx="3" fill="#151413"/>
+<rect x="444.0" y="378.0" width="46.0" height="26.0" rx="2" fill="#151413"/>
+<text x="467.0" y="395.0" font-size="10" font-weight="700" fill="#a39c8f" text-anchor="middle">TL084</text>
+<text x="292.0" y="400.0" font-size="16" font-weight="700" fill="#f1eee6" text-anchor="start">red sensor board</text>
+<rect x="241.8" y="488.0" width="113.6" height="20.0" rx="3" fill="#151413"/>
+<rect x="398.2" y="488.0" width="72.8" height="20.0" rx="3" fill="#151413"/>
+<text x="257.8" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">+VS</text>
+<rect x="251.8" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="298.6" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
+<rect x="292.6" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="339.4" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">-VS</text>
+<rect x="333.4" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="414.2" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">SIG</text>
+<rect x="408.2" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<text x="455.0" y="480.0" font-size="14" font-weight="700" fill="#f1eee6" text-anchor="middle">GND</text>
+<rect x="449.0" y="492.0" width="12.0" height="12.0" rx="2" fill="#c8a650"/>
+<rect x="246.0" y="308.0" width="20.0" height="44.0" rx="4" fill="#bdb9b0"/>
+<path d="M 256 308 C 256 270, 600 290, 700 350 S 780 420, 800 420" fill="none" stroke="#bdb9b0" stroke-width="6"/>
 <path d="M 800 420 C 820 420, 830 340, 852 340" fill="none" stroke="#bdb9b0" stroke-width="3"/>
 <circle cx="870.0" cy="340.0" r="18" fill="#e5484d" stroke="#ece8de" stroke-width="1.5"/>
 <circle cx="870.0" cy="340.0" r="6" fill="#bdb9b0"/>
@@ -66,63 +55,43 @@
 <circle cx="870.0" cy="500.0" r="18" fill="#2fa39a" stroke="#ece8de" stroke-width="1.5"/>
 <circle cx="870.0" cy="500.0" r="6" fill="#bdb9b0"/>
 <text x="900.0" y="506.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="start">3  green</text>
-<text x="372.0" y="326.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">cable in</text>
-<text x="372.0" y="344.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">the jack</text>
-<line x1="478.6" y1="516.0" x2="478.6" y2="530.0" stroke="#bdb9b0" stroke-width="4" stroke-linecap="round"/>
-<rect x="469.6" y="530.0" width="18.0" height="64.0" rx="8" fill="#3a3631" stroke="#8f887b" stroke-width="1.5"/>
-<path d="M 478.6 594 C 478.6 666, 130 686, 130 590" fill="none" stroke="#8f887b" stroke-width="4"/>
-<circle cx="478.6" cy="498.0" r="13" fill="none" stroke="#5fd0c9" stroke-width="3"/>
-<text x="502.6" y="546.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="start">black probe on GND:</text>
-<text x="502.6" y="566.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">the middle of the three</text>
-<line x1="870.0" y1="320.0" x2="870.0" y2="308.0" stroke="#bdb9b0" stroke-width="4" stroke-linecap="round"/>
-<rect x="861.0" y="242.0" width="18.0" height="66.0" rx="8" fill="#c0392b"/>
-<path d="M 870 242 C 870 210, 980 220, 980 280 L 980 640 C 980 700, 220 700, 220 590" fill="none" stroke="#e5484d" stroke-width="4"/>
-<line x1="840" y1="362" x2="840" y2="398" stroke="#ece8de" stroke-width="2" stroke-dasharray="5 5"/>
-<polyline points="834.0,390.0 840.0,398.0 846.0,390.0" fill="none" stroke="#ece8de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="840" y1="442" x2="840" y2="478" stroke="#ece8de" stroke-width="2" stroke-dasharray="5 5"/>
-<polyline points="834.0,470.0 840.0,478.0 846.0,470.0" fill="none" stroke="#ece8de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="810.0" y="550.0" font-size="14" font-weight="700" fill="#ece8de" text-anchor="start">red probe on each</text>
-<text x="810.0" y="570.0" font-size="14" font-weight="400" fill="#ece8de" text-anchor="start">snap, in turn</text>
-<text x="60.0" y="728.0" font-size="17" font-weight="400" fill="#ece8de" text-anchor="start">1. Plug the grey cable into the red sensor board's jack.</text>
-<text x="60.0" y="758.0" font-size="17" font-weight="400" fill="#ece8de" text-anchor="start">2. Multimeter dial on continuity (•))), the beep symbol).</text>
-<text x="60.0" y="788.0" font-size="17" font-weight="400" fill="#ece8de" text-anchor="start">3. Black probe on the board's GND pin: the middle of the three.</text>
-<text x="60.0" y="818.0" font-size="17" font-weight="400" fill="#ece8de" text-anchor="start">4. Red probe on the metal of each snap in turn: red, then yellow, then green.</text>
-<text x="60.0" y="848.0" font-size="17" font-weight="700" fill="#ece8de" text-anchor="start">5. The one that beeps is REF. Tell me its colour.</text>
-<text x="60.0" y="900.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">No beep on any snap? Try the other GND pin (beside SIG), then tell me.</text>
-<text x="60.0" y="922.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">The meter's own beep check: touch the two probes together first.</text>
+<text x="192.0" y="326.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">cable in</text>
+<text x="192.0" y="344.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="end">the jack</text>
+<circle cx="870.0" cy="500.0" r="27" fill="none" stroke="#5fd0c9" stroke-width="3"/>
+<text x="830.0" y="506.0" font-size="18" font-weight="700" fill="#5fd0c9" text-anchor="end">REF</text>
+<text x="900.0" y="366.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">muscle</text>
+<text x="900.0" y="446.0" font-size="13" font-weight="400" fill="#a39c8f" text-anchor="start">muscle</text>
+<text x="60.0" y="680.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="start">What the meter showed (Dec 10)</text>
+<text x="60.0" y="708.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Black probe on the board's GND, red probe on each snap: no beep on any of them.</text>
+<text x="60.0" y="736.0" font-size="16" font-weight="400" fill="#a39c8f" text-anchor="start">These boards do not tie REF straight to GND, so that test cannot find it.</text>
+<text x="60.0" y="764.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Each snap beeps to its own part of the plug (tip, ring, sleeve): the cable is fine.</text>
+<text x="60.0" y="792.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start"></text>
+<text x="60.0" y="820.0" font-size="16" font-weight="700" fill="#ece8de" text-anchor="start">The decision</text>
+<text x="60.0" y="848.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Green is REF: it goes on the bony point of the elbow, red and yellow on the muscle.</text>
+<text x="60.0" y="876.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Tab 6 confirms it on the arm. If a clench barely moves the level, swap green with</text>
+<text x="60.0" y="904.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">red or yellow and look again.</text>
 <rect x="1020.0" y="190.0" width="540.0" height="760.0" rx="14" fill="#26231f"/>
 <text x="1040.0" y="230.0" font-size="22" font-weight="700" fill="#ece8de" text-anchor="start">2. Check the bench list</text>
-<text x="1040.0" y="258.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">For four sensors. Tick each one you find.</text>
+<text x="1040.0" y="258.0" font-size="15" font-weight="400" fill="#a39c8f" text-anchor="start">For tab 6: one sensor and the meter. Tick each one you find.</text>
 <rect x="1040.0" y="288.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="304.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">4 red sensor boards and 4 cables</text>
+<text x="1074.0" y="304.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">1 red sensor board and its cable</text>
 <rect x="1040.0" y="328.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="344.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">12 electrode pads (3 per sensor)</text>
+<text x="1074.0" y="344.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">3 electrode pads</text>
 <rect x="1040.0" y="368.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="384.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">MCP3008 chip</text>
+<text x="1074.0" y="384.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">1 empty breadboard (no Pi jumpers on it)</text>
 <rect x="1040.0" y="408.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="424.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">1 breadboard</text>
+<text x="1074.0" y="424.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">5 female-to-male jumpers</text>
 <rect x="1040.0" y="448.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="464.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">22 female-to-male jumpers</text>
+<text x="1074.0" y="464.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">2 × 9 V batteries and 2 snap leads</text>
 <rect x="1040.0" y="488.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="504.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">About 12 male-to-male jumpers</text>
+<text x="1074.0" y="504.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Multimeter and its two probes</text>
 <rect x="1040.0" y="528.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="544.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">4 × 15 k and 4 × 10 k resistors</text>
+<text x="1074.0" y="544.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">2 male-to-male jumpers, for the meter's battery check</text>
 <rect x="1040.0" y="568.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="584.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">5 × 0.1 µF capacitors, marked 104</text>
+<text x="1074.0" y="584.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Tape, to hold the probes on the jumper pins</text>
 <rect x="1040.0" y="608.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="624.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">2 × 9 V batteries and 2 snap leads</text>
+<text x="1074.0" y="624.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Rubbing alcohol and a tissue</text>
 <rect x="1040.0" y="648.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="664.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Multimeter</text>
-<rect x="1040.0" y="688.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="704.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Rubbing alcohol and a tissue</text>
-<rect x="1040.0" y="728.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="744.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Power bank and the Pi's USB-C cable</text>
-<rect x="1040.0" y="768.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="784.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">4 × AA, charged, in their holder</text>
-<rect x="1040.0" y="808.0" width="20.0" height="20.0" rx="4" fill="none" stroke="#ece8de" stroke-width="2"/>
-<text x="1074.0" y="824.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">Cable ties</text>
-<text x="1040.0" y="862.0" font-size="14" font-weight="700" fill="#a39c8f" text-anchor="start">Resistor bands, 1% kit (or the bags marked 15K, 10K):</text>
-<text x="1040.0" y="884.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">15 k   brown green black red brown</text>
-<text x="1040.0" y="906.0" font-size="14" font-weight="400" fill="#a39c8f" text-anchor="start">10 k   brown black black red brown</text>
+<text x="1074.0" y="664.0" font-size="16" font-weight="400" fill="#ece8de" text-anchor="start">The phone on its tripod, to film the meter</text>
 <text x="1040.0" y="934.0" font-size="15" font-weight="700" fill="#d08ac6" text-anchor="start">Missing something? Tell me which.</text>
 </svg>

@@ -20,12 +20,8 @@ broll/
 *.webm
 *.edit-plan.json
 
-# design working files: keep provenance and notes, not every variant
-.design/brand/art/*.png
-.design/brand/art/*.webp
-.design/brand/art/*.jpg
-.design/shots/**/*.png
-!.design/shots/**/contact.png
-.design/refs/*.jpg
-.design/refs/*.png
+# design working files stay local
+.design/
 web/replay/test-*
+# timings of QNX itself (restart and decision latency): kept locally, see host/score_qnx.py
+results/**/timing.json

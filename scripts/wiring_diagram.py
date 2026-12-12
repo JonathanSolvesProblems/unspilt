@@ -439,104 +439,187 @@ print(OUT_PWR)
 OUT_ADC = OUT.with_name("wiring-mcp3008.svg")
 SPI = {"mosi": "#4ea3f0", "miso": "#b48ef0", "sclk": "#f2d04b", "ce0": "#5cc47a", "sig": "#5fd0c9"}
 # Pi header pin -> (colour, what the Pi pin is, where it goes)
+C0 = 13                            # the chip's first row on the breadboard (pin 1 in e13, as built)
 ADC_PI = {
-    17: (WIRE["3v3"], "3.3 V", "the breadboard's 3.3 V rail"),
-    19: (SPI["mosi"], "MOSI", "MCP3008 pin 11 (DIN)"),
-    21: (SPI["miso"], "MISO", "MCP3008 pin 12 (DOUT)"),
-    23: (SPI["sclk"], "SCLK", "MCP3008 pin 13 (CLK)"),
-    24: (SPI["ce0"], "CE0", "MCP3008 pin 10 (CS)"),
-    25: (WIRE["gnd"], "GND", "the breadboard's GND rail"),
+    17: (WIRE["3v3"], "3.3 V", "the + rail (red line)"),
+    19: (SPI["mosi"], "MOSI", f"hole j{C0 + 5}: chip pin 11"),
+    21: (SPI["miso"], "MISO", f"hole j{C0 + 4}: chip pin 12"),
+    23: (SPI["sclk"], "SCLK", f"hole j{C0 + 3}: chip pin 13"),
+    24: (SPI["ce0"], "CE0", f"hole j{C0 + 6}: chip pin 10"),
+    25: (WIRE["gnd"], "GND", "the − rail (blue line)"),
 }
-# MCP3008 pins, notch at the top: 1 to 8 down the left, 9 to 16 up the right
-RIGHT = {16: ("VDD", WIRE["3v3"], "3.3 V rail"), 15: ("VREF", WIRE["3v3"], "3.3 V rail"),
-         14: ("AGND", WIRE["gnd"], "GND rail"), 13: ("CLK", SPI["sclk"], "Pi pin 23"),
-         12: ("DOUT", SPI["miso"], "Pi pin 21"), 11: ("DIN", SPI["mosi"], "Pi pin 19"),
-         10: ("CS", SPI["ce0"], "Pi pin 24"), 9: ("DGND", WIRE["gnd"], "GND rail")}
 
 svg.clear()
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
     f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
 rect(0, 0, W, H, BG)
 text(48, 66, "Unspilt: the MCP3008 for the live sensors", 30, INK, 700)
-text(48, 98, "Six more jumpers from the Pi to the breadboard. Pins 1 to 14 keep the PCA9685 "
-     "and vibration jumpers as they are.", 16, MUTED)
-text(48, 990, "Wire with the Pi off. The chip straddles the breadboard's middle gap, notch "
-     "(or dot) at the top.", 16, INK)
+text(48, 98, "Six jumpers from the Pi, four short ones on the board, one capacitor. The Pi's pins "
+     "1 to 14 stay as they are.", 16, MUTED)
+text(48, 990, "Wire with the Pi off. The chip straddles the breadboard's middle gap, its dot "
+     f"(pin 1) at the top left, in e{C0}.", 16, INK)
 text(48, 1018, "If the chip ever feels warm, unplug the Pi: it is in backwards or a rail is "
      "swapped.", 16, PLUM, 700)
 
 # panel 1: the six Pi pins, turned as in step 1 (pin 1 nearest you, numbers climb away)
-panel(40, 560, "1. The Pi end", "Turned as in step 1: pin 1 nearest you.")
-text(60, 236, "pins 27 to 40: unused, toward the USB ports", 14, MUTED)
+panel(40, 560, "1. The Pi end", "The Pi's own header, all 40 pins, held as in tab 1.")
+text(60, 236, "Pin 1 is the bottom corner here, nearest you.", 14, INK, 700)
+text(60, 256, "Count pairs up from it (the numbers on the left):", 14, INK)
+text(60, 276, "17 is pair 9, 25 is pair 13. 19 and 21 sit either side of the middle.", 14, INK)
 XE2, XI2 = 300, 364
+PCA_IN = {1, 3, 5, 6}
 
 
-def row_y2(r):                     # rows 7 to 14 (pins 13 to 28), nearest you at the bottom
-    return 880 - (r - 7) * 76
+def row_y2(r):                     # pair r (pins 2r-1 inner, 2r edge); pair 1 nearest you
+    return 900 - (r - 1) * 29
 
 
-for r in range(7, 15):
+text((XE2 + XI2) / 2, 322, "USB end", 12, MUTED, 400, "middle")
+text(78, 322, "pair", 12, MUTED, 700, "middle")
+for r in (5, 10, 15):              # guide lines every five pairs, for counting
+    gy = row_y2(r) - 14.5
+    add(f'<line x1="62" y1="{gy}" x2="388" y2="{gy}" stroke="#4a453e" stroke-width="1" '
+        f'stroke-dasharray="4 4"/>')
+for r in range(1, 21):
+    y = row_y2(r)
+    five = r % 5 == 0
+    text(78, y + 4, str(r), 12 if five else 11, INK if five else MUTED, 700 if five else 400, "middle")
     for n, x in ((2 * r, XE2), (2 * r - 1, XI2)):
-        y = row_y2(r)
         used = n in ADC_PI
-        fill = ADC_PI[n][0] if used else PIN_OFF
-        circle(x, y, 22, fill, opacity=1 if used or r > 7 else 0.5)
-        text(x, y + 6, str(n), 16, BG if used else PIN_OFF_TXT, 700, "middle")
-        if not used:
-            continue
-        col, sig, to = ADC_PI[n]
-        if x == XE2:               # edge row: tag on the left
-            rect(64, y - 26, 190, 52, BG, rx=8, stroke=col, sw=2)
-            line(254, y, XE2 - 22, y, col)
-            text(242, y - 4, sig, 18, col, 700, "end")
-            text(242, y + 17, "to " + to.replace("MCP3008 ", ""), 13, INK, 400, "end")
-        else:                      # inner row: tag on the right
-            rect(410, y - 26, 176, 52, BG, rx=8, stroke=col, sw=2)
-            line(XI2 + 22, y, 410, y, col)
-            text(422, y - 4, sig, 18, col, 700)
-            text(422, y + 17, "to " + to.replace("MCP3008 ", "").replace("the breadboard's ", ""), 13, INK)
-text(XE2, 932, "edge", 13, MUTED, 400, "middle")
-text(XI2, 932, "inner", 13, MUTED, 400, "middle")
-text(60, 300, "Pin 14 here already grounds the vibration module;", 14, MUTED)
-text(60, 320, "pins 1 to 12, below, hold the PCA9685 jumpers.", 14, MUTED)
+        if used:
+            fill, op = ADC_PI[n][0], 1
+        elif n in PCA_IN:
+            fill, op = WIRE[PI[n][0]], 0.4
+        else:
+            fill, op = PIN_OFF, 1
+        circle(x, y, 12, fill, opacity=op)
+        text(x, y + 4, str(n), 11, BG if used else (INK if n in PCA_IN else PIN_OFF_TXT), 700,
+             "middle")
+# tags: the five inner pins fan out to the right, CE0 (edge) to the left
+FAN = {25: 470, 23: 526, 21: 582, 19: 638, 17: 694}
+for n, ty in FAN.items():
+    col, sig, to = ADC_PI[n]
+    y = row_y2((n + 1) // 2)
+    add(f'<path d="M {XI2 + 12} {y} L 394 {y} L 410 {ty}" fill="none" stroke="{col}" '
+        f'stroke-width="3" stroke-linejoin="round"/>')
+    rect(410, ty - 23, 176, 46, BG, rx=8, stroke=col, sw=2)
+    text(422, ty - 4, f"{n}: {sig}", 16, col, 700)
+    text(422, ty + 15, "to " + ("breadboard " + to.split(":")[0] if ":" in to else to), 12, INK)
+col, sig, to = ADC_PI[24]
+y = row_y2(12)
+rect(104, y - 23, 164, 46, BG, rx=8, stroke=col, sw=2)
+line(268, y, XE2 - 12, y, col, 3)
+text(256, y - 4, f"24: {sig}", 16, col, 700, "end")
+text(256, y + 15, "to breadboard " + to.split(":")[0], 12, INK, 400, "end")
+text(392, 862, "1, 3, 5, 6: PCA9685, in already", 12, MUTED)
+text(392, 882, "2, 11, 14: vibration, Dec 12", 12, MUTED)
+text(XE2, 934, "edge", 13, MUTED, 400, "middle")
+text(XI2, 934, "inner", 13, MUTED, 400, "middle")
 
-# panel 2: the chip, from above
-panel(620, 940, "2. The chip, from above", "Notch at the top. Go by the pin numbers.")
-CX, CW, Y1, DY = 1010, 150, 290, 70
-rect(CX, Y1 - 50, CW, 8 * DY + 30, "#151515", rx=8)
-add(f'<path d="M {CX + CW / 2 - 22} {Y1 - 50} a 22 22 0 0 0 44 0" fill="{PANEL}"/>')   # the notch
-circle(CX + 22, Y1 - 22, 6, "#3a3631")                                                # the dot
-text(CX + CW / 2, Y1 + 4 * DY - 20, "MCP3008", 18, MUTED, 700, "middle")
-for i in range(8):                                     # left side: pins 1 to 8, the inputs
-    y, pin = Y1 + i * DY, i + 1
-    rect(CX - 26, y - 7, 26, 14, METAL, rx=2)
-    text(CX + 14, y + 6, str(pin), 15, INK, 700)
-    if pin <= 4:
-        col = SPI["sig"]
-        line(CX - 26, y, 870, y, col)
-        rect(660, y - 22, 210, 44, BG, rx=8, stroke=col, sw=2)
-        text(672, y - 2, f"CH{pin - 1}: sensor {pin}", 16, col, 700)
-        text(672, y + 16, "its SIG (divider first, if +VS/-VS)", 11, INK)
-    else:
-        text(CX - 40, y + 6, f"CH{pin - 1}: empty for now", 14, MUTED, 400, "end")
-for pin, (name, col, to) in RIGHT.items():             # right side: 16 at the top down to 9
-    y = Y1 + (16 - pin) * DY
-    rect(CX + CW, y - 7, 26, 14, METAL, rx=2)
-    text(CX + CW - 14, y + 6, str(pin), 15, INK, 700, "end")
-    line(CX + CW + 26, y, 1290, y, col)
-    rect(1290, y - 22, 250, 44, BG, rx=8, stroke=col, sw=2)
-    text(1302, y + 6, f"{name}: {to}", 17, col, 700)
-# the 0.1 uF from VDD to GND, close to the chip
-cy = Y1 - 8
-add(f'<path d="M {CX + CW + 60} {Y1} v -54 h 36" fill="none" stroke="{WIRE["3v3"]}" stroke-width="3"/>')
-rect(CX + CW + 96, Y1 - 66, 8, 24, "#d9b26a", rx=2)
-rect(CX + CW + 108, Y1 - 66, 8, 24, "#d9b26a", rx=2)
-add(f'<path d="M {CX + CW + 116} {Y1 - 54} h 30" fill="none" stroke="{WIRE["gnd"]}" stroke-width="3"/>')
-text(CX + CW + 150, Y1 - 48, "0.1 uF: pin 16 to GND", 14, INK, 700)
-text(660, 880, "Sensor boards: VCC and GND to the rails for single-supply boards; +VS / -VS",
-     15, MUTED)
-text(660, 902, "boards go to the 9 V batteries instead (docs/wiring.md). Channels 4 to 7 are for "
-     "sensors 5 to 8.", 15, MUTED)
+# panel 2: the half-size breadboard from above, turned so row 1 is at the top and a is on the left
+panel(620, 940, "2. On the breadboard (the half-size one)",
+      "Turn it so row 1 is at the top and hole a is on the left. Match the printed numbers.")
+P = 21
+COLX = {c: 830 + k * P for k, c in enumerate("abcde")}
+COLX.update({c: 830 + (k + 7) * P for k, c in enumerate("fghij")})     # 3 pitches across the gap
+L_PLUS, L_MINUS = COLX["a"] - 3 * P, COLX["a"] - 2 * P
+R_PLUS, R_MINUS = COLX["j"] + 2 * P, COLX["j"] + 3 * P      # as printed on the kit's board: red inside
+
+
+def ry(r):                                 # breadboard row r (1 to 30) -> y
+    return 282 + (r - 1) * P
+
+
+def hole(x, y, col="#5d574d"):
+    rect(x - 4, y - 4, 8, 8, col, rx=1)
+
+
+rect(L_PLUS - 22, 244, R_MINUS - L_PLUS + 44, ry(30) - 244 + 18, "#e6e0d3", rx=10)
+# shade each rail column in its own colour: the + and - columns sit one hole apart, and a wire
+# one column off is a short
+for x, tint in ((L_PLUS, "#f2c4c4"), (R_PLUS, "#f2c4c4"), (L_MINUS, "#c4d3f2"), (R_MINUS, "#c4d3f2")):
+    rect(x - 9, ry(1) - 12, 18, ry(30) - ry(1) + 24, tint, rx=4)
+add(f'<line x1="{(COLX["e"] + COLX["f"]) / 2}" y1="250" x2="{(COLX["e"] + COLX["f"]) / 2}" '
+    f'y2="{ry(30) + 10}" stroke="#cfc8b8" stroke-width="10"/>')                  # the middle gap
+for x, col in ((L_PLUS - 12, "#d33"), (L_MINUS + 12, "#36c"), (R_PLUS - 12, "#d33"),
+               (R_MINUS + 12, "#36c")):
+    line(x, 256, x, ry(30) + 6, col, 2)
+for x, s, col in ((L_PLUS, "+", "#d33"), (L_MINUS, "−", "#36c"), (R_MINUS, "−", "#36c"),
+                  (R_PLUS, "+", "#d33")):
+    text(x, 236, s, 20, col, 700, "middle")
+for c, x in COLX.items():
+    text(x, 266, c, 11, "#6b6458", 700, "middle")
+for r in range(1, 31):
+    y = ry(r) + 4
+    text(COLX["a"] - 12, y, str(r), 9, "#6b6458", 700, "end")
+    text(COLX["j"] + 12, y, str(r), 9, "#6b6458", 700)
+    for x in list(COLX.values()) + [L_PLUS, L_MINUS, R_MINUS, R_PLUS]:
+        hole(x, ry(r))
+
+# the chip: pin 1 in e{C0}, pins 1 to 8 down column e, 9 to 16 back up column f (16 in f{C0});
+# this chip has no end notch, only the round dot over pin 1, so that is what is drawn
+cx0, cx1 = COLX["e"] + 7, COLX["f"] - 7
+rect(cx0, ry(C0) - 13, cx1 - cx0, ry(C0 + 7) - ry(C0) + 26, "#151515", rx=4)
+circle(cx0 + 22, ry(C0) - 1, 5, "#e6e0d3")
+add(f'<text transform="rotate(90 {(cx0 + cx1) / 2} {ry(C0 + 3) + 10})" x="{(cx0 + cx1) / 2}" '
+    f'y="{ry(C0 + 3) + 14}" font-size="11" font-weight="700" fill="#8f887b" text-anchor="middle">'
+    f'MCP3008</text>')
+for i in range(8):
+    y = ry(C0 + i)
+    rect(COLX["e"] - 5, y - 3, 12, 6, METAL, rx=1)
+    rect(COLX["f"] - 7, y - 3, 12, 6, METAL, rx=1)
+    text(cx0 + 3, y + 4, str(i + 1), 9, INK, 700)
+    text(cx1 - 3, y + 4, str(16 - i), 9, INK, 700, "end")
+
+
+def jump(x1, y1, x2, y2, col, lift=16):
+    """A short jumper on the board, drawn as an arc with its two ends in holes (dark-edged, so
+    the pale GND colour still reads on the beige board)."""
+    d = f'M {x1} {y1} Q {(x1 + x2) / 2} {min(y1, y2) - lift} {x2} {y2}'
+    add(f'<path d="{d}" fill="none" stroke="#2b2722" stroke-width="7" stroke-linecap="round"/>')
+    add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
+    circle(x1, y1, 5, "#2b2722")
+    circle(x2, y2, 5, "#2b2722")
+    circle(x1, y1, 3.5, col)
+    circle(x2, y2, 3.5, col)
+
+
+jump(COLX["j"], ry(C0), R_PLUS, ry(C0), WIRE["3v3"])              # pin 16 VDD -> +
+jump(COLX["j"], ry(C0 + 1), R_PLUS, ry(C0 + 1), WIRE["3v3"])      # pin 15 VREF -> +
+jump(COLX["j"], ry(C0 + 2), R_MINUS, ry(C0 + 2), WIRE["gnd"])     # pin 14 AGND -> -
+jump(COLX["j"], ry(C0 + 7), R_MINUS, ry(C0 + 7), WIRE["gnd"])     # pin 9 DGND -> -
+# the 0.1 uF (104) from VDD's row to the - rail, legs in h{C0} and the - rail two rows up
+hx, hy, mx, my = COLX["h"], ry(C0), R_MINUS, ry(C0 - 2)
+add(f'<path d="M {hx} {hy} L {(hx + mx) / 2 - 6} {(hy + my) / 2 + 4} M {(hx + mx) / 2 + 6} '
+    f'{(hy + my) / 2 - 4} L {mx} {my}" stroke="#d9b26a" stroke-width="2.5"/>')
+circle((hx + mx) / 2, (hy + my) / 2, 9, "#d9b26a")
+circle(hx, hy, 3, "#d9b26a")
+circle(mx, my, 3, "#d9b26a")
+
+# the six Pi jumpers arrive from the right, each tag pointing at its hole
+PI_IN = [(17, R_PLUS, 3, 300), (25, R_MINUS, 5, 360), (23, COLX["j"], C0 + 3, 470),
+         (21, COLX["j"], C0 + 4, 530), (19, COLX["j"], C0 + 5, 590), (24, COLX["j"], C0 + 6, 650)]
+for pin, hx, r, ty in PI_IN:
+    col, sig, to = ADC_PI[pin]
+    add(f'<path d="M 1214 {ty} L 1180 {ty} L {hx} {ry(r)}" fill="none" stroke="{col}" '
+        f'stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
+    circle(hx, ry(r), 5, col)
+    rect(1214, ty - 24, 326, 48, BG, rx=8, stroke=col, sw=2)
+    text(1226, ty - 3, f"Pi pin {pin}: {sig}", 16, col, 700)
+    text(1226, ty + 16, "into " + to, 13, INK)
+
+ON_BOARD = [(WIRE["3v3"], f"j{C0} to the + rail, j{C0 + 1} to the + rail (chip pins 16, 15)"),
+            (WIRE["gnd"], f"j{C0 + 2} to the − rail, j{C0 + 7} to the − rail (chip pins 14, 9)"),
+            ("#d9b26a", f"the 0.1 µF (104): one leg in h{C0}, one in the − rail")]
+text(1214, 730, "Short ones on the board", 16, INK, 700)
+for i, (col, s) in enumerate(ON_BOARD):
+    line(1216, 758 + i * 28, 1236, 758 + i * 28, col, 5)
+    text(1246, 763 + i * 28, s, 13, INK)
+text(1214, 862, "Pink column = + (3.3 V), next to the red line.", 13, INK, 700)
+text(1214, 882, "Blue column = − (GND), next to the blue line.", 13, INK, 700)
+text(1214, 900, "They are one hole apart: check every rail end twice.", 13, MUTED)
+text(640, 930, f"Left half, rows {C0} to {C0 + 3}, holes a to d: the four sensor inputs (tab 6). "
+     "Leave the left rails free.", 14, SPI["sig"])
 
 add("</svg>")
 OUT_ADC.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
@@ -621,11 +704,11 @@ add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
     f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
 rect(0, 0, W, H, BG)
 text(48, 66, "Unspilt: the sensor kit, before any wiring", 30, INK, 700)
-text(48, 98, "Two checks left, nothing plugged into the Pi. Then the replay shots, then tab 5.",
-     16, MUTED)
-text(48, 990, "Tell me which colour beeps, and anything missing from the list. Then the replay "
-     "shots (no sensors needed), then tab 5.", 16, INK)
-text(48, 1018, "The electrodes stay in their packet until tab 6, after the switch to battery power.",
+text(48, 98, "REF is decided and the replay shots are filmed. One check left: the bench list. "
+     "Then tab 5, the ADC, rebuilt with a beep test after every step.", 16, MUTED)
+text(48, 990, "Tell me anything missing from the bench list. Then tab 5, the ADC, and the sensors "
+     "onto it.", 16, INK)
+text(48, 1018, "The electrodes stay in their packet until both 9 V rails read right in tab 6.",
      16, PLUM, 700)
 
 
@@ -636,36 +719,20 @@ def tick(x, y, col=GOOD):
 # what is done: one strip
 rect(40, 116, 1520, 56, PANEL, rx=12)
 text(60, 151, "Done", 17, GOOD, 700)
-for x, s in ((130, "10 boards: 4 tonight, 6 spare"),
-             (470, "labels read: +VS GND -VS and SIG GND (V3 type)"),
-             (1000, "pins already soldered"), (1250, "two GND pins: joined")):
+for x, s in ((130, "10 boards: 4 + 6 spare"), (400, "labels: +VS GND -VS, SIG GND"),
+             (760, "pins soldered"), (960, "two GND pins joined"),
+             (1220, "REF: the green snap")):
     tick(x, 143)
     text(x + 30, 151, s, 16, INK)
 
-# panel 1: find REF with the multimeter
+# panel 1: REF, decided (the meter checks were done on Dec 10)
 rect(40, 190, 960, 760, PANEL, rx=14)
-text(60, 230, "1. Find REF (about 2 minutes)", 22, INK, 700)
-text(60, 258, "Only a red sensor board, its grey cable and the multimeter. Not the breadboard.",
-     15, MUTED)
-
-# the multimeter, dial on continuity
-rect(70, 290, 210, 330, "#d9822b", rx=20)
-rect(84, 304, 182, 302, "#1c1a18", rx=14)
-rect(102, 322, 146, 66, "#9fb39a", rx=6)
-text(175, 366, "•)))", 28, "#1c1a18", 700, "middle")
-circle(175, 474, 48, "#2a2724", METAL, 2)
-for ang_x, ang_y, lab, col in ((-66, -40, "•)))", TEAL), (0, -64, "Ω", MUTED),
-                                (62, -40, "V", MUTED)):
-    text(175 + ang_x, 474 + ang_y, lab, 15, col, 700, "middle")
-line(175, 474, 140, 446, TEAL, 6)
-circle(175, 474, 8, METAL)
-circle(130, 576, 12, "#151413", "#8f887b", 2)
-circle(220, 576, 12, "#151413", "#e5484d", 2)
-text(130, 556, "COM", 11, MUTED, 700, "middle")
-text(220, 556, "VΩ", 11, MUTED, 700, "middle")
+text(60, 230, "1. REF: the green snap (decided)", 22, INK, 700)
+tick(420, 222)
+text(60, 258, "Nothing left to do here. The arm confirms it in tab 6.", 15, MUTED)
 
 # the sensor board with its cable plugged in
-BX, BY, BW, BH = 380, 360, 340, 150
+BX, BY, BW, BH = 200, 360, 340, 150
 xs = v3_board(BX, BY, BW, BH, "red sensor board")
 gnd_x = xs[1]
 rect(BX + 46, BY - 52, 20, 44, "#bdb9b0", rx=4)                                # the plug
@@ -682,64 +749,45 @@ for (name, col), sy, n in zip(SNAPS, snap_y, (1, 2, 3)):
 text(BX - 8, BY - 34, "cable in", 13, MUTED, 400, "end")
 text(BX - 8, BY - 16, "the jack", 13, MUTED, 400, "end")
 
-# black probe on the board's GND pin (the middle of the three)
-PT = BY + BH + 6
-line(gnd_x, PT, gnd_x, PT + 14, METAL, 4)
-rect(gnd_x - 9, PT + 14, 18, 64, "#3a3631", rx=8, stroke="#8f887b", sw=1.5)
-add(f'<path d="M {gnd_x} {PT + 78} C {gnd_x} {PT + 150}, 130 {PT + 170}, 130 590" fill="none" '
-    f'stroke="#8f887b" stroke-width="4"/>')
-circle(gnd_x, BY + BH - 12, 13, "none", TEAL, 3)
-text(gnd_x + 24, PT + 30, "black probe on GND:", 14, INK, 700)
-text(gnd_x + 24, PT + 50, "the middle of the three", 14, INK)
+# green marked as REF
+circle(SNAP_X, snap_y[2], 27, "none", TEAL, 3)
+text(SNAP_X - 40, snap_y[2] + 6, "REF", 18, TEAL, 700, "end")
+text(SNAP_X + 30, snap_y[0] + 26, "muscle", 13, MUTED)
+text(SNAP_X + 30, snap_y[1] + 26, "muscle", 13, MUTED)
 
-# red probe on each snap in turn
-rt = snap_y[0] - 20
-line(SNAP_X, rt, SNAP_X, rt - 12, METAL, 4)
-rect(SNAP_X - 9, rt - 78, 18, 66, "#c0392b", rx=8)
-add(f'<path d="M {SNAP_X} {rt - 78} C {SNAP_X} {rt - 110}, 980 {rt - 100}, 980 {rt - 40} '
-    f'L 980 640 C 980 700, 220 700, 220 590" fill="none" stroke="#e5484d" stroke-width="4"/>')
-for y1, y2 in ((snap_y[0] + 22, snap_y[1] - 22), (snap_y[1] + 22, snap_y[2] - 22)):
-    add(f'<line x1="{SNAP_X - 30}" y1="{y1}" x2="{SNAP_X - 30}" y2="{y2}" stroke="{INK}" '
-        f'stroke-width="2" stroke-dasharray="5 5"/>')
-    poly([(SNAP_X - 36, y2 - 8), (SNAP_X - 30, y2), (SNAP_X - 24, y2 - 8)], INK, 2)
-text(SNAP_X - 60, snap_y[2] + 50, "red probe on each", 14, INK, 700)
-text(SNAP_X - 60, snap_y[2] + 70, "snap, in turn", 14, INK)
-
-STEPS = ["1. Plug the grey cable into the red sensor board's jack.",
-         "2. Multimeter dial on continuity (•))), the beep symbol).",
-         "3. Black probe on the board's GND pin: the middle of the three.",
-         "4. Red probe on the metal of each snap in turn: red, then yellow, then green.",
-         "5. The one that beeps is REF. Tell me its colour."]
-for i, s in enumerate(STEPS):
-    text(60, 728 + i * 30, s, 17, INK, 700 if i == 4 else 400)
-text(60, 900, "No beep on any snap? Try the other GND pin (beside SIG), then tell me.", 14, MUTED)
-text(60, 922, "The meter's own beep check: touch the two probes together first.", 14, MUTED)
+FOUND = [("What the meter showed (Dec 10)", 700, INK),
+         ("Black probe on the board's GND, red probe on each snap: no beep on any of them.", 400, INK),
+         ("These boards do not tie REF straight to GND, so that test cannot find it.", 400, MUTED),
+         ("Each snap beeps to its own part of the plug (tip, ring, sleeve): the cable is fine.", 400,
+          INK),
+         ("", 400, INK),
+         ("The decision", 700, INK),
+         ("Green is REF: it goes on the bony point of the elbow, red and yellow on the muscle.", 400,
+          INK),
+         ("Tab 6 confirms it on the arm. If a clench barely moves the level, swap green with", 400,
+          INK),
+         ("red or yellow and look again.", 400, INK)]
+for i, (s, wt, col) in enumerate(FOUND):
+    text(60, 680 + i * 28, s, 16, col, wt)
 
 # panel 2: the bench list
 rect(1020, 190, 540, 760, PANEL, rx=14)
 text(1040, 230, "2. Check the bench list", 22, INK, 700)
-text(1040, 258, "For four sensors. Tick each one you find.", 15, MUTED)
-KIT = ["4 red sensor boards and 4 cables",
-       "12 electrode pads (3 per sensor)",
-       "MCP3008 chip",
-       "1 breadboard",
-       "22 female-to-male jumpers",
-       "About 12 male-to-male jumpers",
-       "4 × 15 k and 4 × 10 k resistors",
-       "5 × 0.1 µF capacitors, marked 104",
+text(1040, 258, "For tab 6: one sensor and the meter. Tick each one you find.", 15, MUTED)
+KIT = ["1 red sensor board and its cable",
+       "3 electrode pads",
+       "1 empty breadboard (no Pi jumpers on it)",
+       "5 female-to-male jumpers",
        "2 × 9 V batteries and 2 snap leads",
-       "Multimeter",
+       "Multimeter and its two probes",
+       "2 male-to-male jumpers, for the meter's battery check",
+       "Tape, to hold the probes on the jumper pins",
        "Rubbing alcohol and a tissue",
-       "Power bank and the Pi's USB-C cable",
-       "4 × AA, charged, in their holder",
-       "Cable ties"]
+       "The phone on its tripod, to film the meter"]
 for i, item in enumerate(KIT):
     y = 304 + i * 40
     tick_box(1040, y)
     text(1074, y, item, 16, INK)
-text(1040, 862, "Resistor bands, 1% kit (or the bags marked 15K, 10K):", 14, MUTED, 700)
-text(1040, 884, "15 k   brown green black red brown", 14, MUTED)
-text(1040, 906, "10 k   brown black black red brown", 14, MUTED)
 text(1040, 934, "Missing something? Tell me which.", 15, PLUM, 700)
 
 add("</svg>")
@@ -747,64 +795,73 @@ OUT_KIT.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
 print(OUT_KIT)
 
 
-# ---- docs/wiring-sensor.svg: one sensor, wired to channel 0 and on the arm ---------------
+# ---- docs/wiring-sensor.svg: one sensor on the arm, read with the multimeter -------------
+# A stand-alone check (written while tab 5 was skipped on Dec 11; the ADC is back since that
+# evening): the board on the two 9 V batteries, the meter on SIG, nothing joined to the Pi.
 OUT_ONE = OUT.with_name("wiring-sensor.svg")
 svg.clear()
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
     f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
 rect(0, 0, W, H, BG)
-text(48, 66, "Unspilt: one sensor, wired and on the arm", 30, INK, 700)
-text(48, 98, "Sensor 1 into channel 0. Wire and check it fully before sensors 2 to 4. The MCP3008 "
-     "and its rails are tab 5.", 16, MUTED)
-text(48, 990, "Wire with the Pi off. Electrodes go on only after the switch to battery power: Pi on "
-     "the power bank, servos on the AA pack, laptop charger unplugged.", 16, INK)
-text(48, 1018, "The 9 V rails go only to the boards' +VS and -VS: never to the MCP3008 or the Pi.",
-     16, PLUM, 700)
+text(48, 66, "Unspilt: one sensor on the arm, read with the meter", 30, INK, 700)
+text(48, 98, "Optional, on its own: nothing here touches the Pi. Two 9 V batteries, the board and "
+     "the multimeter.", 16, MUTED)
+text(48, 990, "Nothing in this step is joined to the Pi or the mains, so the pads can go on as soon "
+     "as the two battery rows read right.", 16, INK)
+text(48, 1018, "Use an empty breadboard (not tab 5's), rows 1, 5 and 9 on its left half. The +9 V "
+     "and -9 V rows must never touch.", 16, PLUM, 700)
 
-# panel 1: the V3 board, two 9 V batteries, the divider
+# panel 1: the V3 board on the two 9 V batteries, the meter on SIG
 rect(40, 130, 1000, 820, PANEL, rx=14)
-text(60, 170, "1. Your V3 board: +VS  GND  -VS    SIG  GND", 22, INK, 700)
-text(60, 200, "Sensors 2 to 4 are the same, into MCP3008 pins 2 to 4. All boards share the three "
-     "rails.", 15, MUTED)
-text(60, 232, "First the batteries alone: the meter reads about +9 V from the +9 V rail to GND, and "
-     "about -9 V from the -9 V rail.", 14, INK)
+text(60, 170, "1. Wire it: three pins to the batteries, the meter on SIG", 22, INK, 700)
+text(60, 200, "A female-to-male jumper on each of the five pins: three into the rows, two left free "
+     "for the probes (keep those two apart).", 15, MUTED)
+text(60, 232, "Batteries first, board jumpers out: about +9 V from row 1 to row 5, about -9 V from "
+     "row 9 to row 5 (probes on M-M jumpers).", 14, INK)
 pvs, pg, pnv, psig, pg2 = v3_board(300, 262, 420, 120, "Muscle Sensor V3")
 PB = 382                                                                       # pins' lower edge
-text(pg2, PB + 22, "empty", 13, MUTED, 700, "middle")
 RP, RG, RN = 720, 770, 820                                                     # the three rails
-for y, lab, col in ((RP, "+9 V", P9), (RG, "GND", G_), (RN, "-9 V", N9)):
+for y, lab, col in ((RP, "+9 V: row 1", P9), (RG, "GND: row 5", G_), (RN, "-9 V: row 9", N9)):
     line(230, y, 1010, y, col, 7)
     text(240, y - 12, lab, 15, col, 700)
+text(1010, RP - 12, "each row: holes a to e, joined", 14, MUTED, 400, "end")
 line(pvs, PB, pvs, RP, P9, 4)
 dot(pvs, RP, P9)
 line(pg, PB, pg, RG, G_, 4)
 dot(pg, RG, G_)
 line(pnv, PB, pnv, RN, N9, 4)
 dot(pnv, RN, N9)
-# SIG -> 15 k -> the node; 10 k and 0.1 uF from the node to GND; the node to CH0
-NODE_X, NODE_Y, CAP_X = 860, 450, 940
-poly([(psig, PB), (psig, NODE_Y), (700, NODE_Y)], TEAL, 4)
-resistor(700, NODE_Y, 830, NODE_Y, TEAL)
-line(830, NODE_Y, NODE_X, NODE_Y, TEAL, 3)
-text(765, NODE_Y - 22, "15 k", 16, INK, 700, "middle")
-resistor(NODE_X, NODE_Y, NODE_X, 680, TEAL)
-line(NODE_X, 680, NODE_X, RG, G_, 3)
-text(NODE_X - 20, 572, "10 k", 16, INK, 700, "end")
-line(NODE_X, NODE_Y, CAP_X, NODE_Y, TEAL, 3)
-capacitor(CAP_X, NODE_Y, RG, 600, TEAL, G_)
-text(CAP_X + 24, 598, "0.1 uF", 15, INK, 700)
-text(CAP_X + 24, 618, "(104)", 13, MUTED)
-dot(NODE_X, RG, G_)
-dot(CAP_X, RG, G_)
-dot(NODE_X, NODE_Y, TEAL)
-text(NODE_X + 10, NODE_Y + 24, "node", 13, MUTED)
-line(NODE_X, NODE_Y, NODE_X, 322, TEAL, 4)
-rect(770, 262, 250, 60, BG, rx=8, stroke=TEAL, sw=2)
-text(786, 288, "MCP3008 pin 1 (CH0)", 17, TEAL, 700)
-text(786, 310, "sensors 2 to 4: pins 2 to 4", 13, INK)
-text(660, 520, "The divider (x 0.4)", 14, MUTED)
-text(660, 540, "keeps the output", 14, MUTED)
-text(660, 560, "under the ADC's 3.3 V.", 14, MUTED)
+
+# SIG and the spare GND pin: a short jumper on each, a probe taped to its free pin
+BLACK_LEAD = "#8f887b"
+TIP = 470
+for px, col, lead, lab, side in ((psig, TEAL, P9, "red probe", "end"),
+                                 (pg2, G_, BLACK_LEAD, "black probe", "start")):
+    line(px, PB, px, TIP, col, 4)
+    rect(px - 4, TIP, 8, 16, METAL, rx=2)                                      # jumper's pin
+    line(px, TIP + 20, px, TIP + 58, lead, 10)                                 # the probe
+    text(px - 16 if side == "end" else px + 16, TIP + 44, lab, 13, lead, 700, side)
+text(psig - 16, TIP - 30, "SIG", 13, TEAL, 700, "end")
+text(pg2 + 16, TIP - 30, "GND (the spare)", 13, INK, 700)
+
+# the multimeter
+MX, MY, MW, MH = 780, 290, 220, 380
+rect(MX, MY, MW, MH, "#2f2b26", rx=16, stroke="#e8a13a", sw=3)
+rect(MX + 25, MY + 25, MW - 50, 70, "#a9b89a", rx=6)                           # the display
+text(MX + MW / 2, MY + 72, "DC V", 30, "#2a2724", 700, "middle")
+DCX, DCY = MX + MW / 2, MY + 180
+circle(DCX, DCY, 52, BG, METAL, 2)
+line(DCX, DCY, DCX - 34, DCY - 34, "#e8a13a", 6)
+text(DCX - 62, DCY - 46, "V⎓", 18, INK, 700, "end")
+text(DCX, DCY + 82, "DC volts, 20 V range", 13, INK, 700, "middle")
+COM_X, VO_X, JY = MX + 80, MX + 160, MY + 340
+for jx, lab, col in ((COM_X, "COM", BLACK_LEAD), (VO_X, "VΩ", P9)):
+    circle(jx, JY, 12, "#151413", col, 3)
+    text(jx, JY - 22, lab, 13, INK, 700, "middle")
+add(f'<path d="M {psig:.1f} {TIP + 58} C {psig:.1f} 690, {VO_X} 690, {VO_X} {JY + 12}" '
+    f'fill="none" stroke="{P9}" stroke-width="4"/>')
+add(f'<path d="M {pg2:.1f} {TIP + 58} C {pg2:.1f} 660, {COM_X} 660, {COM_X} {JY + 12}" '
+    f'fill="none" stroke="{BLACK_LEAD}" stroke-width="4"/>')
 
 # the electrode cable leaves the jack
 add('<path d="M 356 250 C 330 236, 170 290, 150 392" fill="none" stroke="#5d574d" '
@@ -832,35 +889,29 @@ poly([(170, 881), (200, 881), (200, RN), (230, RN)], "#8f887b", 4)            # 
 dot(215, RG, G_)
 text(60, 920, "A's black and B's red", 14, MUTED)
 text(60, 940, "both go to GND.", 14, MUTED)
-text(1010, RG + 30, "the same GND rail as Pi pin 25 (tab 5)", 14, MUTED, 400, "end")
+text(1010, RG + 30, "not joined to the Pi in this step", 14, MUTED, 400, "end")
 
-# panel 2: a single-supply board
+# panel 2: what the meter should do
 rect(1060, 130, 500, 370, PANEL, rx=14)
-text(1080, 170, "2. Single-supply board: VCC GND SIG", 20, INK, 700)
-text(1080, 198, "Not your boards: here for reference only.", 15, MUTED)
-qv, qg, qs = sensor_board(1120, 222, 300, 96, ["VCC", "GND", "SIG"], "single supply")
-R33, RG2 = 410, 450
-for y, lab, col in ((R33, "3.3 V", V33), (RG2, "GND", G_)):
-    line(1080, y, 1540, y, col, 7)
-    text(1086, y - 10, lab, 14, col, 700)
-line(qv, 318, qv, R33, V33, 4)
-dot(qv, R33, V33)
-line(qg, 318, qg, RG2, G_, 4)
-dot(qg, RG2, G_)
-poly([(qs, 318), (qs, 352), (1496, 352), (1496, 278)], TEAL, 4)
-capacitor(1440, 352, RG2, 378, TEAL, G_)
-dot(1440, 352, TEAL)
-dot(1440, RG2, G_)
-text(1462, 384, "0.1 uF", 14, INK, 700)
-rect(1438, 222, 112, 56, BG, rx=8, stroke=TEAL, sw=2)
-text(1450, 246, "MCP3008", 14, TEAL, 700)
-text(1450, 266, "pin 1 (CH0)", 14, TEAL, 700)
-text(1080, 484, "No batteries, no divider. 3.3 V only, never 5 V.", 15, INK)
+text(1080, 170, "2. Read it", 22, INK, 700)
+text(1080, 198, "DC volts (the V with a straight line), 20 V if the dial has ranges.", 15, MUTED)
+for x0, top, lcd in ((1080, "relaxed", "low, < 1 V"), (1320, "hard fist", "clearly up")):
+    text(x0, 232, top, 15, INK, 700)
+    rect(x0, 244, 220, 70, "#a9b89a", rx=6)
+    text(x0 + 110, 290, lcd, 24, "#2a2724", 700, "middle")
+READ = [("A good fist lifts it by a volt or more; it falls back on letting go.", INK, 400),
+        ("A minus sign: the two probes are swapped.", INK, 400),
+        ("High even relaxed: a pad is loose, or the plug is half in.", INK, 400),
+        ("Barely moves: swap green with red or yellow, press the pads.", INK, 400),
+        ("Film it: the meter and the fist in one shot.", PLUM, 700),
+        ("That clip shows the sensor reading a real arm.", MUTED, 400)]
+for i, (s, col, wt) in enumerate(READ):
+    text(1080, 344 + i * 24 + (8 if i >= 4 else 0), s, 15, col, wt)
 
 # panel 3: on the arm
 rect(1060, 520, 500, 430, PANEL, rx=14)
 text(1080, 560, "3. On the arm", 22, INK, 700)
-text(1080, 588, "Right forearm, palm down, as you look down it.", 15, MUTED)
+text(1080, 588, "Right forearm, palm up, as you look down it.", 15, MUTED)
 add('<path d="M 1090 640 C 1150 612, 1300 622, 1540 650 L 1540 705 C 1300 728, 1150 738, '
     '1090 712 Z" fill="#3a3129" stroke="#5d574d" stroke-width="2"/>')
 text(1092, 612, "elbow", 13, MUTED)
@@ -870,17 +921,17 @@ for ex, lab, col in ((1112, "REF", SNAPS[2][1]), (1240, "red", SNAPS[0][1]),
     circle(ex, 668, 16, "#e8e3d8", col, 3)
     circle(ex, 668, 5, METAL)
     text(ex, 704, lab, 12, INK, 700, "middle")
-text(1080, 764, "Red and yellow on the muscle, 2 cm apart along the arm, either", 14, INK)
-text(1080, 784, "way round. REF (the snap that beeped) on the elbow point.", 14, INK)
-RCX, RCY = 1250, 870
-circle(RCX, RCY, 36, "#3a3129", "#5d574d", 2)
-for (dx, dy), n in (((0, -36), 1), ((-36, 0), 2), ((0, 36), 3), ((36, 0), 4)):
-    circle(RCX + dx, RCY + dy, 10, TEAL)
-    text(RCX + dx, RCY + dy + 4, str(n), 12, BG, 700, "middle")
-text(RCX, 822, "1 top", 14, INK, 700, "middle")
-text(RCX - 52, RCY + 5, "2 thumb side", 14, INK, 700, "end")
-text(RCX, 934, "3 underneath (palm side)", 14, INK, 700, "middle")
-text(RCX + 52, RCY + 5, "4 little-finger side", 14, INK, 700)
+ARM = [("Red and yellow on the palm side, a hand's width below the", INK),
+       ("elbow crease, 2 cm apart along the arm, either way round:", INK),
+       ("the muscle that makes the fist. REF (green) on the elbow point.", INK),
+       ("", INK),
+       ("Wipe the skin with alcohol, snap the cable onto the pads,", INK),
+       ("then stick them on and press them down.", INK),
+       ("", INK),
+       ("One sensor is enough. The other boards: the same check,", MUTED),
+       ("one at a time.", MUTED)]
+for i, (s, col) in enumerate(ARM):
+    text(1080, 764 + i * 21, s, 14, col)
 
 add("</svg>")
 OUT_ONE.write_text("\n".join(svg) + "\n", encoding="utf-8", newline="\n")
