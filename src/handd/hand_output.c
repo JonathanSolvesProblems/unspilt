@@ -16,8 +16,9 @@
 #include <hw/i2c.h>
 #endif
 
-/* rest, open, power, tripod, pinch, lateral, point. 1000 us = finger straight,
- * 2000 us = finger curled. "rest" is never commanded; it mirrors open. */
+/* rest, open, power, tripod, pinch, lateral, point: generic defaults (1000 us = finger
+ * straight, 2000 us = curled) for a hand with no config/grips.conf. Each real hand gets its
+ * own measured table from that file (-G). "rest" is never commanded; it mirrors open. */
 int hand_grip_us[7][HAND_SERVOS] = {
     /*            thumb  index middle ring  little thumbrot */
     /* rest    */ { 1000, 1000, 1000, 1000, 1000, 1000 },
@@ -113,10 +114,24 @@ int hand_out_open(hand_out_t *h, const char *kind, int bus, int addr)
     }
     h->kind = 1;
     h->addr = addr;
-    uint8_t mode1;
-    if (i2c_read_reg(h, PCA_MODE1, &mode1, 1) == 0 && !(mode1 & 0x10)) {
-        /* Board already running (handd restarted): keep its outputs, only check the
-         * settings. Re-initialising would twitch every servo. */
+    uint8_t mode1 = 0;
+    int read_ok = 0;
+    for (int i = 0; i < 3 && !read_ok; i++) {
+        read_ok = i2c_read_reg(h, PCA_MODE1, &mode1, 1) == 0;
+        if (!read_ok) {
+            usleep(2000);
+        }
+    }
+    if (!read_ok) {
+        /* No answer from the board. Never initialise it blind: that would open a hand that
+         * may be holding something. Fail, and let SLM start handd again. */
+        close(h->fd);
+        h->fd = -1;
+        return -1;
+    }
+    if (!(mode1 & 0x10)) {
+        /* Board already running (handd restarted): keep its outputs as they are.
+         * Re-initialising would twitch every servo. */
         return 0;
     }
     const uint8_t sleep[] = { PCA_MODE1, 0x10 };

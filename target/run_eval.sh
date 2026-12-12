@@ -28,6 +28,8 @@ case $MODE in
 esac
 # On the real hand, the servo positions measured on it (they change no decision or log).
 [ -f $BASE/config/grips.conf ] && EXTRA="$EXTRA -G $BASE/config/grips.conf"
+# The wearer's cue: UNSPILT_CUE=17 buzzes the motor on that GPIO, UNSPILT_CUE=sim only counts.
+[ -n "$UNSPILT_CUE" ] && EXTRA="$EXTRA -V $UNSPILT_CUE"
 
 # Security policy types for each component, only on an image that runs a policy.
 if [ "${UNSPILT_TYPES:-0}" = 1 ]; then
@@ -50,6 +52,15 @@ sed -e "s|@BASE@|$BASE|g" \
     -e "s|@MODEL@|$BASE/models/$S.ulda|" \
     -e "s|@FAULTARGS@|$FAULTARGS|" \
     $BASE/config/slm-eval.xml.in > /tmp/slm-unspilt-$S.xml
+
+# Every recording starts with the hand open, and so does the reference. A hand controller
+# that finds the servo board already running takes over the grip the board shows (that is
+# how a restarted one keeps holding), so on the real hand, open it before each run.
+if [ "${UNSPILT_OUTPUT:-sim}" = pca9685 ]; then
+  G=""
+  [ -f $BASE/config/grips.conf ] && G="-G $BASE/config/grips.conf"
+  $BASE/bin/handtest $G grip open
+fi
 
 # A private SLM instance (its own /dev path), allowed to restart the decoder often.
 # The mkqnximage QEMU image has no slm; qemu_eval.sh copies the SDP's into $BASE/bin.

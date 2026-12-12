@@ -23,9 +23,9 @@ static int format_status(char *buf, size_t len)
         "{\"grip\":\"%s\",\"grip_index\":%d,\"last_cls\":\"%s\",\"last_conf\":%.3f,"
         "\"last_end_sample\":%u,\"decisions\":%llu,\"late\":%llu,\"moves\":%llu,"
         "\"silences\":%llu,\"decoder_kills\":%llu,\"decoder_starts\":%llu,\"decoder_pid\":%d,"
-        "\"holding_alone\":%s,\"ms_since_decision\":%llu,\"max_age_us\":%llu,"
+        "\"holding_alone\":%s,\"ms_since_decision\":%llu,"
         "\"calibrating\":%s,\"confidence_avg\":%.3f,\"recalibrate_suggested\":%s,"
-        "\"cues\":%llu,\"uptime_ms\":%llu,\"output\":\"%s\"}\n",
+        "\"cues\":%llu,\"uptime_ms\":%llu,\"output_errors\":%u,\"output\":\"%s\"}\n",
         unspilt_grip_names[s.grip], s.grip,
         s.last_cls >= 0 && s.last_cls < GRIP_COUNT ? unspilt_grip_names[s.last_cls] : "none",
         s.last_conf, s.last_end_sample, (unsigned long long)s.decisions,
@@ -33,10 +33,9 @@ static int format_status(char *buf, size_t len)
         (unsigned long long)s.decoder_kills, (unsigned long long)s.decoder_hellos, s.decoder_pid,
         s.holding_alone ? "true" : "false",
         (unsigned long long)((t - s.last_rx_ns) / 1000000ull),
-        (unsigned long long)(s.max_age_ns / 1000ull),
         s.calibrating ? "true" : "false", s.conf_ema,
         hand_recal_suggested(&s) ? "true" : "false", (unsigned long long)s.cues,
-        (unsigned long long)((t - s.start_ns) / 1000000ull), s.output);
+        (unsigned long long)((t - s.start_ns) / 1000000ull), s.output_errors, s.output);
 }
 
 static int io_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)

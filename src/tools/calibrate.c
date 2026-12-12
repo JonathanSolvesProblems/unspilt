@@ -73,7 +73,18 @@ static int parse_grips(char *list)
 static int show(int coid, int grip)
 {
     unspilt_show_t m = { .type = UNSPILT_MSG_SHOW, .grip = grip };
-    return coid >= 0 ? MsgSend(coid, &m, sizeof m, NULL, 0) : 0;
+    if (coid < 0) {
+        return 0;
+    }
+    const int rc = (int)MsgSend(coid, &m, sizeof m, NULL, 0);
+    static int told;
+    if (rc == -1 && errno == EPERM && !told) {
+        /* handd shows prompts only when it was started with -C (start_live.sh does) */
+        told = 1;
+        fprintf(stderr, "calibrate: handd refused to show the prompts on the hand (it runs without -C); "
+                        "recording anyway\n");
+    }
+    return rc;
 }
 
 static int save_model(const char *path, const lda_model_t *m)

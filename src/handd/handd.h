@@ -30,6 +30,7 @@ typedef struct {
     uint64_t last_alive_ns;   /* last message of any kind from the decoder */
     uint64_t max_age_ns;     /* oldest decision accepted on time, since start */
     uint64_t cues;            /* times the wearer's cue fired (cue.c) */
+    unsigned output_errors;   /* servo writes the board did not acknowledge (retried every 50 ms) */
     const char *output;
 } hand_status_t;
 

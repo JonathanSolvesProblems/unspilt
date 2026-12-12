@@ -12,7 +12,7 @@ GRIPS=${2:+-g $2}
 OUT=$BASE/calib-smoke
 rm -rf $OUT
 mkdir -p $OUT
-$BASE/bin/handd -o sim -L $OUT/hand.csv 2> $OUT/handd.err &
+$BASE/bin/handd -C -o sim -L $OUT/hand.csv 2> $OUT/handd.err &
 H=$!
 $BASE/bin/emgd -s $STREAM -l 2> $OUT/emgd.err &
 E=$!

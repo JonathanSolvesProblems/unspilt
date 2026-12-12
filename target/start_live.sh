@@ -20,24 +20,35 @@ GRIPS=
 [ -n "$UNSPILT_GRIPS" ] && GRIPS="-g $UNSPILT_GRIPS"
 
 if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
+  HELPERS=0
   if [ ! -e /dev/emg ]; then
+    HELPERS=1
     # emgd and handd are needed for calibration; start them without a decoder
-    $BASE/bin/handd -o pca9685 -L $BASE/logs/calib-hand.csv -G $BASE/config/grips.conf &
+    $BASE/bin/handd -C -o pca9685 -L $BASE/logs/calib-hand.csv -G $BASE/config/grips.conf &
     $BASE/bin/emgd $EMG_ARGS &
+    # the Pi's own screen shows each grip to copy while calibrate runs
+    [ -d /dev/screen ] && [ -d $BASE/screen/fonts ] && $BASE/bin/unspilt-screen -d $BASE/screen &
     sleep 1
   fi
-  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda $GRIPS || exit 1
+  OK=1
+  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda $GRIPS || OK=0
+  # the helpers this script started go; SLM's own (a running demo) stay
+  [ $HELPERS = 1 ] && { slay -f handd emgd unspilt-screen 2>/dev/null; sleep 1; }
+  [ $OK = 1 ] || exit 1
   # a running decoder picks the new model up when SLM restarts it
   slay -f decoder 2>/dev/null
   [ "$1" = calibrate ] && exit 0
-  slay -f handd emgd 2>/dev/null
-  sleep 1
 fi
 
 # The SLM file with this session's sensor arguments in emgd's line.
 CFG=/tmp/slm-live.xml
 sed "s|<SLM:args>-a -A 3008 [^<]*</SLM:args>|<SLM:args>$EMG_ARGS</SLM:args>|" $BASE/config/slm-live.xml > $CFG
 grep -q "<SLM:args>$EMG_ARGS</SLM:args>" $CFG || { echo "start_live: emgd's line not found in slm-live.xml"; exit 1; }
+# no display, no assets, or UNSPILT_SCREEN=0: leave the screen out, so it never uses up
+# SLM's restart budget, which the decoder's restarts need
+if [ "${UNSPILT_SCREEN:-1}" != 1 ] || [ ! -d /dev/screen ] || [ ! -d $BASE/screen/fonts ]; then
+  sed '/<SLM:component name="unspilt_screen">/,/<\/SLM:component>/d' $CFG > $CFG.tmp && mv $CFG.tmp $CFG
+fi
 echo "start_live: emgd $EMG_ARGS"
 
 # Stop with stop_demo.sh, never `slay slm` (that also stops the board's boot SLM and sshd).

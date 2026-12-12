@@ -75,6 +75,13 @@ int main(void)
     CHECK(feed(&g, 99, 0.99, 1, 10) == 0 && g.grip == GRIP_OPEN,
           "an out-of-range class (garbage from a broken decoder) is ignored");
 
+    /* the settings the hand ships with (grip_ctrl_default: 4 to close, 6 to let go, 0.6 / 0.6) */
+    grip_ctrl_default(&g);
+    CHECK(feed(&g, GRIP_POWER, 0.9, 1, 3) == 0 && feed(&g, GRIP_POWER, 0.9, 1, 1) == 1 && g.grip == GRIP_POWER,
+          "as shipped: the fourth agreeing decision closes the hand");
+    CHECK(feed(&g, GRIP_OPEN, 0.9, 1, 5) == 0 && feed(&g, GRIP_OPEN, 0.9, 1, 1) == 1 && g.grip == GRIP_OPEN,
+          "as shipped: the sixth agreeing open decision lets go");
+
     printf("%s: %d failure(s)\n", failures ? "FAILED" : "PASSED", failures);
     return failures ? 1 : 0;
 }

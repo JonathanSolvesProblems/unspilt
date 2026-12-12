@@ -7,7 +7,7 @@
   <SLM:component name="unspilt_hand">
     <SLM:command>@BASE@/bin/handd</SLM:command>
     @TYPE_HAND@
-    <SLM:args>-o @OUTPUT@ -D @DEADLINE@ -W @WATCHDOG@ -K @KILL@ -L @LOG@</SLM:args>
+    <SLM:args>-H -o @OUTPUT@ -D @DEADLINE@ -W @WATCHDOG@ -K @KILL@ -L @LOG@</SLM:args>
     <SLM:priority>60f</SLM:priority>
     <SLM:stderr iomode="a">@BASE@/logs/handd.err</SLM:stderr>
     <SLM:waitfor wait="pathname">/dev/hand</SLM:waitfor>

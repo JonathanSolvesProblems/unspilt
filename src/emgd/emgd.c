@@ -58,6 +58,7 @@ static uint64_t        g_produced;       /* frames written to the ring */
 static uint64_t        g_t_start_ns;     /* time frame 0 was due */
 static uint64_t        g_last_tick_ns;
 static uint64_t        g_late_ticks;
+static uint64_t        g_read_errors;    /* ADC transfers that failed (live source) */
 static uint32_t        g_running;        /* 0 paused, 1 streaming, 2 finished */
 
 static uint64_t now_ns(void)
@@ -201,7 +202,18 @@ static int on_tick(message_context_t *ctp, int code, unsigned flags, void *handl
     while (g_produced < due) {
         unspilt_frame_t *f = &g_ring[g_produced % RING];
         if (g_src.read_frame(&g_src, g_produced, f) != 0) {
-            g_running = 2;   /* replay finished (or the ADC stopped answering) */
+            if (g_src.kind == EMG_SOURCE_MCP3208) {
+                /* The ADC did not answer this once. Carry on from now instead of ending the
+                 * session: the next tick tries again, and while it keeps failing the decoder
+                 * gets no samples, says so to handd, and the hand holds. */
+                if (g_read_errors++ % 1000 == 0) {
+                    fprintf(stderr, "emgd: the ADC did not answer (%llu times so far); trying again\n",
+                            (unsigned long long)g_read_errors);
+                }
+                g_t_start_ns = t - g_produced * 1000000000ull / g_src.fs;
+            } else {
+                g_running = 2;   /* replay finished */
+            }
             break;
         }
         f->t_ready_ns = t;
@@ -309,7 +321,7 @@ int main(int argc, char **argv)
         start_streaming();
     }
     fprintf(stderr, "emgd: /dev/emg ready, %u channels at %u Hz from %s%s\n", g_src.n_ch, g_src.fs,
-            stream ? stream : "MCP3208", paused ? " (paused)" : "");
+            stream ? stream : getenv("UNSPILT_MCP3008") ? "MCP3008" : "MCP3208", paused ? " (paused)" : "");
 
     dispatch_context_t *ctp = dispatch_context_alloc(dpp);
     for (;;) {

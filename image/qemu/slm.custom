@@ -5,7 +5,7 @@
   <SLM:component name="unspilt_hand">
     <SLM:depend state="stateless">root-fs</SLM:depend>
     <SLM:command>/system/unspilt/bin/handd</SLM:command>
-    <SLM:args>-o sim -D 25 -W 150 -K 400 -L /data/unspilt/logs/hand.csv</SLM:args>
+    <SLM:args>-H -o sim -D 25 -W 150 -K 400 -L /data/unspilt/logs/hand.csv</SLM:args>
     <SLM:priority>60f</SLM:priority>
     <SLM:repair>restart</SLM:repair>
     <SLM:stderr iomode="a">/data/unspilt/logs/handd.err</SLM:stderr>

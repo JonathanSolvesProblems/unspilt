@@ -7,7 +7,8 @@
 #
 # MODES picks the runs (default "clean faults nowatchdog raw"); RESULTS the folder the logs
 # land in (default results/pi); UNSPILT_OUTPUT the hand (sim, default, or pca9685 for the
-# real servo board on I2C1). Root login is disabled on the quick start image, so every run
+# real servo board on I2C1); UNSPILT_CUE the wearer's cue (unset, sim to count only, or the
+# vibration motor's GPIO number). Root login is disabled on the quick start image, so every run
 # goes through one sudo as qnxuser (set PI_PASS to pass the password non-interactively).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,6 +19,7 @@ subjects=("$@")
 modes="${MODES:-clean faults nowatchdog raw}"
 results="${RESULTS:-$root/results/pi}"
 output="${UNSPILT_OUTPUT:-sim}"
+cue="${UNSPILT_CUE:-}"
 user="${PI_USER:-qnxuser}"
 # shellcheck disable=SC1091
 source "${QNX_SDP:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
@@ -51,7 +53,7 @@ cp $stage/run_eval.sh \$B/
 chmod +x \$B/*.sh \$B/bin/*
 for mode in $modes; do
   for s in ${subjects[*]}; do
-    UNSPILT_OUTPUT=$output \$B/run_eval.sh \$s \$mode
+    UNSPILT_OUTPUT=$output UNSPILT_CUE=$cue \$B/run_eval.sh \$s \$mode
   done
 done
 chmod a+r \$B/logs/*

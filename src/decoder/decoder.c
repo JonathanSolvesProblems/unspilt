@@ -157,8 +157,18 @@ int main(int argc, char **argv)
             perror("poll");
             return 1;
         }
+        if (p.revents & (POLLERR | POLLHUP | POLLNVAL)) {
+            /* /dev/emg went away: exit, so SLM starts a decoder that opens it afresh,
+             * instead of one that only says it is alive. */
+            fprintf(stderr, "decoder: /dev/emg went away; exiting\n");
+            return 1;
+        }
         for (;;) {
             ssize_t got = read(fd, frames, sizeof frames);
+            if (got < 0 && errno != EINTR && errno != EAGAIN) {
+                perror("decoder: read /dev/emg");
+                return 1;
+            }
             if (got <= 0) {
                 break;
             }
