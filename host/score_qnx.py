@@ -1,11 +1,13 @@
 """Score the logs the QNX hand controller wrote (results/qnx/sN-MODE.csv).
 
 clean   : the decisions must equal the Python reference exactly (same windows, classes,
-          grips); reports the same grip metrics plus how old each decision was when handd
-          received it (this measures my software, end to end, on QNX).
+          grips); reports the same grip metrics.
 faults  : for every pre-registered fault (faults/expected.json), was the grip held until
-          the attempt's rest ended, and how long did the hand hold on its own before the
-          decoder answered on time again.
+          the attempt's rest ended, and did the decoder answer on time again afterwards.
+
+report.json holds counts only. How long a restart or a decision took is a measurement of QNX
+itself, which its licence does not let me publish, so those go to timing.json beside it,
+which .gitignore keeps out of the repository.
 """
 from __future__ import annotations
 
@@ -58,7 +60,7 @@ def check_faults(s: str, rows: np.ndarray, expected: list) -> list:
                     nxt = after[after > late_after[-1]]
                     alone_ms = float(rx[nxt[0]] - rx[before[-1]]) if nxt.size else None
         out.append({**e, "held": held, "decisions_in_window": int(win.sum()),
-                    "hand_alone_ms": alone_ms})
+                    "decoder_back": bool(after.size), "hand_alone_ms": alone_ms})
     return out
 
 
@@ -69,6 +71,7 @@ def main() -> None:
     logs = Path(a.logs)
     expected = json.loads((ROOT / "faults" / "expected.json").read_text())
     report = {"clean": {}, "faults": {}, "nowatchdog": {}, "raw": {}}
+    timing = {"clean": {}, "faults": {}, "nowatchdog": {}, "raw": {}}   # not published
     for path in sorted(logs.glob("s*-*.csv"), key=lambda p: (p.stem.split("-")[1], int(p.stem[1:].split("-")[0]))):
         s, mode = path.stem.split("-")
         st = Stream.load(ROOT / "streams" / f"{s}.unsp")
@@ -76,17 +79,19 @@ def main() -> None:
         metrics = score(st, rows[:, :6])
         metrics.pop("per_attempt")
         ages = rows[rows[:, 3] == 1, 6]
+        timing[mode][s] = {"decision_age_us": {"median": float(np.median(ages)) if ages.size else None,
+                                               "p99": float(np.percentile(ages, 99)) if ages.size else None,
+                                               "max": float(ages.max()) if ages.size else None}}
         entry = {"metrics": metrics,
-                 "decision_age_us": {"median": float(np.median(ages)) if ages.size else None,
-                                     "p99": float(np.percentile(ages, 99)) if ages.size else None,
-                                     "max": float(ages.max()) if ages.size else None},
                  "events": {k: sum(1 for e in events if e["kind"] == k) for k in (1, 2, 3)}}
         if mode == "clean":
             ref = read_log(ROOT / "results" / "reference" / f"{s}.csv")
             same = ref.shape == rows[:, :6].shape and np.array_equal(ref[:, [0, 1, 4, 5]], rows[:, [0, 1, 4, 5]])
             entry["identical_to_reference"] = bool(same)
         else:
-            entry["faults"] = check_faults(s, rows, expected.get(s, []))
+            checked = check_faults(s, rows, expected.get(s, []))
+            timing[mode][s]["hand_alone_ms"] = [f.pop("hand_alone_ms") for f in checked]
+            entry["faults"] = checked
         report[mode][s] = entry
         print(s, mode, json.dumps({k: v for k, v in entry.items() if k != "faults"}))
     keys = ("attempts", "reached_first_try", "held_through_rest", "let_go_during_attempt",
@@ -105,18 +110,14 @@ def main() -> None:
         if fl:
             by = {}
             for f in fl:
-                d = by.setdefault(f["kind"], {"planted": 0, "held": 0, "alone_ms": []})
+                d = by.setdefault(f["kind"], {"planted": 0, "held": 0, "decoder_back": 0})
                 d["planted"] += 1
                 d["held"] += f["held"]
-                if f["hand_alone_ms"] is not None:
-                    d["alone_ms"].append(f["hand_alone_ms"])
-            for d in by.values():
-                d["median_alone_ms"] = float(np.median(d["alone_ms"])) if d["alone_ms"] else None
-                d["max_alone_ms"] = float(max(d["alone_ms"])) if d["alone_ms"] else None
-                del d["alone_ms"]
+                d["decoder_back"] += f["decoder_back"]
             report[mode + "_summary"] = by
             print(mode, json.dumps(by))
     (logs / "report.json").write_text(json.dumps(report, indent=1))
+    (logs / "timing.json").write_text(json.dumps(timing, indent=1))
 
 
 if __name__ == "__main__":

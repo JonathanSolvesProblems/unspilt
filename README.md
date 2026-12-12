@@ -24,7 +24,7 @@ of a grip. The recording is amputee 3's forearm, replayed through `/dev/emg`.*
 
 | To | Go to |
 |---|---|
-| See it with nothing installed | The replay page (link in the submission): every QNX run in the browser, with a 3D model of the hand. Locally: `python3 -m http.server 8765 --directory web` |
+| See it with nothing installed | The replay page, https://jonathansolvesproblems.github.io/unspilt/ : the QNX runs in the browser (every amputee with the planted failures, amputee 1 in every mode), with a 3D model of the hand. Locally: `python3 -m http.server 8765 --directory web` |
 | Check that it builds and its rules hold | `make test-unit` needs only a C compiler; `make qnx ARCH=aarch64le` and `ARCH=x86_64` build with `-Wall -Wextra -Werror` |
 | Read where QNX is used | [Where to look in the code](#where-to-look-in-the-code): each QNX feature with its file and function |
 | Check a number | [Results](#results): each one names the file it came from; [devpost/sources.md](devpost/sources.md) lists every outside source |
@@ -54,8 +54,9 @@ make test                                # C rule tests, fault-plan tests, C == 
 
 ### See it without anything installed
 
-The view plays the QNX runs in a browser: every amputee with the planted failures, and
-amputee 1 with no failures, with the watchdog off, and acting on every decision. It says
+The view plays the QNX runs in a browser, at https://jonathansolvesproblems.github.io/unspilt/ or locally: every amputee with the
+planted failures, and amputee 1 with no failures, with the watchdog off, and acting on every
+decision. It says
 when the decoder crashed, hung, was killed or came back, and what the hand did meanwhile.
 Locally:
 
@@ -185,17 +186,20 @@ each its own process, and scored against the movement the person was asked to ma
 
 | | Unspilt | Unspilt, 79 planted failures | Watchdog off, same failures | Acting on every decoder output, same failures |
 |---|---|---|---|---|
-| Held from grip to the end of the rest after it | 77 | 77 | 25 | 3 |
-| Let go during the attempt | 6 | 6 | 5 | 116 |
+| Held from grip to the end of the rest after it | 77 | 76 | 25 | 3 |
+| Let go during the attempt | 6 | 7 | 5 | 116 |
 | Moved on its own in the rest | 13 | 13 | 10 | 114 |
 | Right grip on the first try | 93 | 93 | 40 | 71 |
-| Decisions made | 24,400 | 24,092 | 8,583 | 24,088 |
+| Decisions made | 24,400 | 24,085 | 8,586 | 24,070 |
 
-Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64, runs of Dec 11) and
-[results/pi/report.json](results/pi/report.json) (Raspberry Pi 4, runs of Dec 12), on the
-build in this repository. Both targets give the same grip results in every mode. The
-decision counts in the failure runs are the QEMU ones; they differ by a few between runs,
-with how many decisions each restart costs.
+Source: [results/qnx/report.json](results/qnx/report.json) (QEMU x86_64, the build in this
+repository) and [results/pi/report.json](results/pi/report.json) (Raspberry Pi 4, the build
+of the same morning, before the last fixes to failure paths a replay does not reach: a servo
+board that never answers, a closed `/dev/emg`, a decision from a process other than the
+decoder), all run on Dec 12. The table is the QEMU run. The Pi gives the same grip results
+in every mode except one attempt in the failure run, where it held (77 and 6; the one miss is
+explained below). Decision counts in the failure runs differ by a few between runs, with how
+many decisions each restart costs.
 
 - **No failures planted:** all 24,400 decisions are identical to the Python reference
   ([results/reference/](results/reference/)), in 11 of 11 runs on each target, and none
@@ -206,15 +210,22 @@ with how many decisions each restart costs.
   person was still making the movement, and in 2 more the hand closed just after. Failures
   are planted only where the hand already held without them, so each one tests whether a
   failure can take a grip away. The plan and the expected outcome of each were committed
-  before the first run ([faults/expected.json](faults/expected.json)). The grip held through all 79, and the grip
-  results are the ones the hand gets with no failures at all:
+  before the first run ([faults/expected.json](faults/expected.json)).
 
-| Planted failure | Grip held |
-|---|---|
-| Crash (SIGSEGV): SLM restarts the decoder | 20 of 20 |
-| Hang: the hand controller kills it after 400 ms, SLM restarts it | 20 of 20 |
-| Garbage: 20 decisions of random grips at full confidence | 20 of 20 |
-| Late: 10 decisions sent 200 ms late, all ignored | 19 of 19 |
+  In 74 of the 79 the hand was holding a grip, and **it held through all 74, on both
+  targets**. In the other 5 the intended grip was "open", and on QEMU one of them went
+  wrong: a burst of random grips named lateral four times in a row, which is exactly what
+  the rule takes to close a hand, so the open hand closed (amputee 3, attempt 1). On the
+  Pi, with its own random draws, all 79 held. For one burst of 20 random decisions the exact
+  odds are about 1 in 87 of closing an open hand, and about 1 in 40,000 of opening a held
+  grip ([host/garbage_odds.py](host/garbage_odds.py)).
+
+| Planted failure | Grip held, QEMU | Grip held, Pi |
+|---|---|---|
+| Crash (SIGSEGV): SLM restarts the decoder | 20 of 20 | 20 of 20 |
+| Hang: the hand controller kills it after 400 ms, SLM restarts it | 20 of 20 | 20 of 20 |
+| Garbage: 20 decisions of random grips at full confidence | 19 of 20 | 20 of 20 |
+| Late: 10 decisions sent 200 ms late, all ignored | 19 of 19 | 19 of 19 |
 
 - **Watchdog off:** the grip still holds through each failure, but the first hang never
   ends. The decoder never decides again, so the hand stays in that grip for the rest of the
@@ -227,6 +238,11 @@ with how many decisions each restart costs.
 servo board as its output and no failed I2C write
 ([scripts/pi_eval.sh](scripts/pi_eval.sh), the `*.status.json` files in
 [results/pi/](results/pi/)).
+
+**The cup shot in the video** loops one held-out power attempt by amputee 9 and then their
+own "open" attempt, with no reset mark before the open, so the hand lets go of the cup only
+when their open signal says so ([scripts/cup_loop.py](scripts/cup_loop.py), which also checks
+the loop against the Python reference at 20 window alignments: clean at all 20).
 
 **The rule** (close after 4 agreeing decisions, let go after 6 clear "open" decisions) was
 chosen on the training repetitions only, by a rule written before the run
@@ -270,6 +286,10 @@ excludes performance evaluations of QNX-provided software.
   time from the start of the movement to the grip runs from 350 ms to 1.1 s for ten of
   them ([results/reference/summary.json](results/reference/summary.json)). A fitting would
   trade this against the let-go rate.
+- **Garbage can pass for a choice.** A decoder that names the same grip four times in a
+  row at high confidence looks exactly like a wearer choosing it, so random garbage can
+  close an open hand: once in my runs, about 1 in 87 per burst. Letting go of a held grip
+  takes six clear "open" decisions, so garbage almost never opens one.
 - **The graded numbers are recordings, not wearers.** Amputees' recordings replayed in real
   time, not people wearing the hand.
 - **The demo hand is a hobby hand.** A Hiwonder uHand UNO: its thumb bends on one axis and

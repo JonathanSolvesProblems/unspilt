@@ -85,6 +85,13 @@ def held_planted(summary: dict) -> tuple[int, int]:
     return sum(v["held"] for v in summary.values()), sum(v["planted"] for v in summary.values())
 
 
+def held_closed(report: dict, mode: str, open_hand: bool = False) -> tuple[int, int]:
+    """Held and planted, counting only the failures planted while the hand held a grip
+    (or, with open_hand, only those planted while it was open: the fault's grip is 1)."""
+    fl = [f for s in report[mode].values() for f in s.get("faults", []) if (f["grip"] == 1) == open_hand]
+    return sum(f["held"] for f in fl), len(fl)
+
+
 def numbers() -> dict:
     r = json.loads((RES / "report.json").read_text())
     f, raw, nw = r["faults_totals"], r["raw_totals"], r["nowatchdog_totals"]
@@ -116,6 +123,9 @@ def numbers() -> dict:
         "planted": planted, "held_f": held_f, "faults": fs,
         "raw_held_f": held_planted(r["raw_summary"])[0],
         "nw_held_f": held_planted(r["nowatchdog_summary"])[0],
+        "closed_held": held_closed(r, "faults")[0], "closed_planted": held_closed(r, "faults")[1],
+        "nw_closed_held": held_closed(r, "nowatchdog")[0], "raw_closed_held": held_closed(r, "raw")[0],
+        "open_held": held_closed(r, "faults", True)[0], "open_planted": held_closed(r, "faults", True)[1],
         "handd_line": re.sub(r" \(pid \d+\)", "", line("handd_t")),
         "decoder_line": re.sub(r" \(pid \d+\)", "", line("decoder_t")),
         "recorded": pick("recorded"), "enforced": pick("enforced"),
@@ -129,6 +139,7 @@ def numbers() -> dict:
             outputs = {json.loads(s.read_text()).get("output") for s in PI.glob("s*-faults.status.json")}
             keys = ("held_through_rest", "let_go_during_attempt", "reached_first_try", "moved_on_its_own_in_rest")
             n["pi"] = {"held_f": ph, "planted": pp, "same_grips": all(p["faults_totals"][k] == f[k] for k in keys),
+                       "closed_held": held_closed(p, "faults")[0], "closed_planted": held_closed(p, "faults")[1],
                        "real_board": outputs == {"pca9685"}, "by_kind": p["faults_summary"]}
     # The hand controller's own settings, from the file SLM starts it with.
     slm = (ROOT / "config" / "slm-live.xml").read_text()
@@ -208,8 +219,8 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         TAGLINE,
         f"""<img class="photo" src="{hero}" alt="">
         <p class="lede">The part that reads the muscles is allowed to crash. The part that holds the cup is not.</p>
-        <p class="lede two">On QNX 8.0, with recordings of all {n['subjects']} amputees in Ninapro DB3, the grip held
-        through <b class="num">{n['held_f']} of {n['planted']}</b> planted decoder failures.</p>""",
+        <p class="lede two">On QNX 8.0, with recordings of all {n['subjects']} amputees in Ninapro DB3, no grip it
+        held let go in any of <b class="num">{n['closed_planted']}</b> planted decoder failures.</p>""",
         "The real hand on a Raspberry Pi 4 · " + hero.lstrip("/"),
         """.top { right: 790px; } h1 { right: 790px; }
            .photo { position: absolute; right: 0; top: 0; width: 740px; height: 1000px; object-fit: cover; }
@@ -371,14 +382,20 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
         + (f'<td class="num h">{pi["by_kind"][k]["held"]} of {pi["by_kind"][k]["planted"]}</td>' if pi_col else "")
         + "</tr>" for k, d in kinds)
     pi_head = "<th>on the Raspberry Pi 4</th>" if pi_col else ""
-    pi_note = ""
+    miss = n["open_planted"] - n["open_held"]
+    note = (f"{n['closed_planted']} of the {n['planted']} came while the hand held a grip, and none let go"
+            + (", in QEMU or on the Pi" if pi_col else "") + ". ")
+    if miss:
+        note += (f"The other {n['open_planted']} came while it was open, and in QEMU {'one of them' if miss == 1 else miss} closed it: random grips "
+                 "that happened to agree four times in a row, about 1 in 87 per burst (host/garbage_odds.py). ")
     if pi_col:
         board = "driving the real servo board" if pi["real_board"] else "with the servo output simulated"
-        pi_note = f'<p class="note">The Raspberry Pi 4 runs are the same {pi["planted"]} failures on the Pi itself, {board}.</p>'
+        note += f"The Pi runs are the same {pi['planted']} failures on the Pi itself, {board}."
+    pi_note = f'<p class="note">{html.escape(note)}</p>'
     s.append(("09-failures", page(
         "Pre-registered fault plan · Ninapro DB3 · QNX 8.0 in QEMU and on the Raspberry Pi 4" if pi_col
         else "Pre-registered fault plan · Ninapro DB3 · QNX 8.0",
-        f"{n['planted']} failures planted before the first run, and the grip held through all of them",
+        f"{n['planted']} failures planted before the first run. No grip it held let go",
         f"""<table><thead><tr><th>failure</th><th></th><th>grip held, in QEMU</th>{pi_head}</tr></thead>
         <tbody>{trs}</tbody></table>{pi_note}""",
         f"faults/expected.json · {RES_REL}/report.json" + (f" · {PI.relative_to(ROOT).as_posix()}/report.json" if pi_col else ""),
@@ -390,15 +407,16 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
            .d { color: var(--ink-2); font-size: 24px; padding-right: 30px; }
            .h { width: 250px; white-space: nowrap; }
            .note { position: absolute; left: 72px; bottom: 84px; width: 1250px; margin: 0; font-size: 21px; color: var(--ink-2); }"""),
-        f"{n['planted']} failures planted before the first run: crashes, hangs, random grips, late decisions. "
-        f"The grip held through all {n['held_f']}."))
-    assert n["held_f"] == n["planted"], "slide 09 says the grip held through every planted failure, and the report disagrees"
+        f"{n['planted']} failures planted before the first run. Of the {n['closed_planted']} that hit a held grip, "
+        f"none let go."))
+    assert n["closed_held"] == n["closed_planted"], "slide 09 says no held grip let go, and the QEMU report disagrees"
+    assert pi is None or pi["closed_held"] == pi["closed_planted"], "slide 09 says no held grip let go, and the Pi report disagrees"
 
     # 10. the ablations: the same failures with one part taken away
     def col(*v):
         return "".join(f'<td class="num v">{x}</td>' for x in v)
     rows10 = (
-        f'<tr><td>Grip held through a planted failure</td>{col(f"{n["held_f"]} of {n["planted"]}", f"{n["nw_held_f"]} of {n["planted"]}", f"{n["raw_held_f"]} of {n["planted"]}")}</tr>'
+        f'<tr><td>A held grip kept through a planted failure</td>{col(f"{n["closed_held"]} of {n["closed_planted"]}", f"{n["nw_closed_held"]} of {n["closed_planted"]}", f"{n["raw_closed_held"]} of {n["closed_planted"]}")}</tr>'
         f'<tr><td>Held to the end of the rest</td>{col(n["held"], n["nw_held"], n["raw_held"])}</tr>'
         f'<tr><td>Let go during a grip</td>{col(n["let_go"], n["nw_let_go"], n["raw_let_go"])}</tr>'
         f'<tr><td>Right grip on the first try</td>{col(n["first"], n["nw_first"], n["raw_first"])}</tr>'
@@ -424,7 +442,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
            .notes p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
            .notes b { color: var(--ink); }"""),
         f"Same failures, one part removed: without the watchdog right grips fall from {n['first']} to {n['nw_first']}; "
-        f"acting on every output, {n['raw_held_f']} of {n['planted']} hold."))
+        f"acting on every output, {n['raw_closed_held']} of {n['closed_planted']} held grips hold."))
 
     # 11. the refusal
     s.append(("11-refusal", page(

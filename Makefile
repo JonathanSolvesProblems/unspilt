@@ -2,7 +2,7 @@
 #   make                 host build (Linux, gcc): offline tools and unit tests
 #   make test-unit       the C unit tests only: needs nothing but a C compiler
 #   make test            the unit tests, then the C-vs-Python equivalence check over every
-#                        exported stream (needs streams/, see README: Reproduce; and Python
+#                        exported stream (needs streams/, see README, How to run it, step 1; and Python
 #                        with requirements.txt, taken from .venv when there is one)
 #   make qnx ARCH=x86_64 QNX 8.0 build for the QEMU target   (needs: source qnxsdp-env.sh)
 #   make qnx ARCH=aarch64le                for the Raspberry Pi 4
@@ -78,7 +78,7 @@ test-unit: host
 	$(HOST_OUT)/test_grips
 
 test: test-unit
-	@test -n "$$(ls streams/s*.unsp 2>/dev/null)" || { echo "make test: no streams/ here. The unit tests above passed; the equivalence check needs the exported streams (README: Reproduce)."; exit 1; }
+	@test -n "$$(ls streams/s*.unsp 2>/dev/null)" || { echo "make test: no streams/ here. The unit tests above passed; the equivalence check needs the exported streams (README, How to run it, step 1)."; exit 1; }
 	./scripts/check_equivalence.sh $(HOST_OUT)/offline_replay
 	./scripts/check_trainer.sh $(HOST_OUT)
 
