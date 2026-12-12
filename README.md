@@ -6,8 +6,9 @@ the grip decoder runs as its own process and is allowed to crash, hang or talk n
 while the hand controller, a separate real-time process, only acts on decisions that arrive
 inside a deadline and keeps holding otherwise.
 
-It runs on a Raspberry Pi 4 with QNX 8.0 and moves a six-servo hand. It reads forearm
-muscle sensors through an ADC on SPI, or replays a recording at its real rate; a vibration
+It runs on a Raspberry Pi 4 with QNX 8.0 and moves a six-servo hand. It replays forearm
+muscle recordings at their real rate (a driver for live sensors, an MCP3008 ADC on SPI, is
+written but has not run on an arm yet); a vibration
 motor tells the wearer when the hand is holding on its own; and it has its own screen on
 the Pi's display. Tested on Ninapro DB3, recordings of 11 transradial amputees
 (Atzori et al., Scientific Data 2014), replayed in real time through the controller and
