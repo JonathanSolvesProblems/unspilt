@@ -270,7 +270,7 @@ replay is still identical to the reference, with all four planted failures held
 stand-in driver serves `/dev/i2c1`. The image that boots straight into Unspilt passes the
 same check under its own enforced policy, with the web view working and a hand-triggered
 crash and hang recovered ([results/qnx-boot-enforce/](results/qnx-boot-enforce/)). Both
-checks were run again on the morning of Dec 12, on the same build as the Pi runs.
+checks were run again on Dec 12 on the build in this repository.
 
 Every number here is a count from my own software's runs. Restart times and other timings
 of QNX services are left out on purpose: the QNX Everywhere licence (section 4.6(i))

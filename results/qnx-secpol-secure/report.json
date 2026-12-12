@@ -30,7 +30,7 @@
     "moved_on_its_own_in_rest": 1,
     "held_through_rest": 4,
     "median_latency_ms": 410.0,
-    "decisions": 1121,
+    "decisions": 1119,
     "late_or_missing": 40
    },
    "events": {
@@ -47,7 +47,7 @@
      "rest_ends": 61549,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 182,
+     "decisions_in_window": 181,
      "decoder_back": true
     },
     {
@@ -58,7 +58,7 @@
      "rest_ends": 81370,
      "expected": "grip held until rest_ends",
      "held": true,
-     "decisions_in_window": 173,
+     "decisions_in_window": 172,
      "decoder_back": true
     },
     {
@@ -106,7 +106,7 @@
   "held_through_rest": 4,
   "let_go_during_attempt": 1,
   "moved_on_its_own_in_rest": 1,
-  "decisions": 1121,
+  "decisions": 1119,
   "late_or_missing": 40,
   "subjects": 1,
   "decoder_kills": 1
