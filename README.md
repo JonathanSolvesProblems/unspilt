@@ -25,6 +25,7 @@ of a grip. The recording is amputee 3's forearm, replayed through `/dev/emg`.*
 
 | To | Go to |
 |---|---|
+| Watch the demo | https://www.youtube.com/watch?v=-TAf9Hq4uQk (2:47) |
 | See it with nothing installed | The replay page, https://jonathansolvesproblems.github.io/unspilt/ : the QNX runs in the browser (every amputee with the planted failures, amputee 1 in every mode), with a 3D model of the hand. Locally: `python3 -m http.server 8765 --directory web` |
 | Check that it builds and its rules hold | `make test-unit` needs only a C compiler; `make qnx ARCH=aarch64le` and `ARCH=x86_64` build with `-Wall -Wextra -Werror` |
 | Read where QNX is used | [The QNX code, file by file](#the-qnx-code-file-by-file): each QNX feature with its file and function |
@@ -35,6 +36,29 @@ Five-minute path: this page's first screen, [src/handd/handd.c](src/handd/handd.
 loop that owns the hand, 400 lines), [src/common/decision_gate.c](src/common/decision_gate.c)
 (what a decision needs to be allowed to move the hand), then
 [results/pi/report.json](results/pi/report.json).
+
+## Gallery
+
+The same story as the video, as stills, in order. Photos are from the Pi rig; the result slides are rendered from the files in `results/` by [scripts/gallery.py](scripts/gallery.py).
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/1-promise.jpg" alt="Unspilt: a myoelectric hand controller on QNX 8.0 that keeps its grip when its own grip decoder crashes, hangs or talks nonsense."><br><sub>Unspilt: a myoelectric hand controller on QNX 8.0 that keeps its grip when its own grip decoder crashes, hangs or talks nonsense.</sub></td>
+<td width="50%"><img src="docs/gallery/2-kill.jpg" alt="On the Pi the decoder is killed mid-grip. The hand controller keeps holding, QNX's SLM starts a new decoder, and the hand never moves."><br><sub>On the Pi the decoder is killed mid-grip. The hand controller keeps holding, QNX's SLM starts a new decoder, and the hand never moves.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/3-architecture.jpg" alt="Three QNX processes carry the hand. Only the hand controller moves it, and only on decisions inside its deadline."><br><sub>Three QNX processes carry the hand. Only the hand controller moves it, and only on decisions inside its deadline.</sub></td>
+<td width="50%"><img src="docs/gallery/4-hang.jpg" alt="A hung decoder never exits. The hand controller's watchdog kills it, SLM restarts it, and one buzz tells the wearer."><br><sub>A hung decoder never exits. The hand controller's watchdog kills it, SLM restarts it, and one buzz tells the wearer.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/5-every-amputee.jpg" alt="All 11 amputees in Ninapro DB3, one row each: grips held to the end with Unspilt, and with the hand acting on every output."><br><sub>All 11 amputees in Ninapro DB3, one row each: grips held to the end with Unspilt, and with the hand acting on every output.</sub></td>
+<td width="50%"><img src="docs/gallery/6-failures.jpg" alt="79 failures written down, with what each must do, before the first run. Of the 74 that hit a held grip, none let go, in QEMU or on the Pi."><br><sub>79 failures written down, with what each must do, before the first run. Of the 74 that hit a held grip, none let go, in QEMU or on the Pi.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/7-ablations.jpg" alt="Same 79 failures, one part removed. Acting on every output: 3 grips held to the end, not 77. Watchdog off: right grips fall from 93 to 40."><br><sub>Same 79 failures, one part removed. Acting on every output: 3 grips held to the end, not 77. Watchdog off: right grips fall from 93 to 40.</sub></td>
+<td width="50%"><img src="docs/gallery/8-refusal.jpg" alt="QNX security policy, enforced in QEMU: the decoder's process type is refused the servo bus (EPERM), while the hand controller's opens it."><br><sub>QNX security policy, enforced in QEMU: the decoder's process type is refused the servo bus (EPERM), while the hand controller's opens it.</sub></td>
+</tr>
+</table>
 
 ## How to run it
 
