@@ -9,6 +9,9 @@
 #                  MyoWare style), so emgd tracks and removes that offset; the default is the
 #                  envelope boards (Muscle Sensor V3 type, +-9 V), read as they are (-E)
 #   UNSPILT_GRIPS  the grips calibration teaches (calibrate -g), default all six
+#   UNSPILT_REACT_MS  the start of each prompt calibration does not use (calibrate -R), default
+#                  1000: the wearer reads "relax" or "open" on a screen, which takes longer than
+#                  seeing the hand move
 BASE=/data/unspilt
 mkdir -p $BASE/logs $BASE/calib
 
@@ -33,7 +36,7 @@ if [ "$1" = calibrate ] || [ ! -f $BASE/model.ulda ]; then
     sleep 1
   fi
   OK=1
-  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda $GRIPS || OK=0
+  $BASE/bin/calibrate -o $BASE/calib/$(date +%Y%m%d-%H%M).unsp -m $BASE/model.ulda -R ${UNSPILT_REACT_MS:-1000} $GRIPS || OK=0
   # the helpers this script started go; SLM's own (a running demo) stay
   [ $HELPERS = 1 ] && { slay -f handd emgd unspilt-screen unspilt-web 2>/dev/null; sleep 1; }
   [ $OK = 1 ] || exit 1

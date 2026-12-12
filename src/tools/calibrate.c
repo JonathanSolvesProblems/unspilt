@@ -196,6 +196,10 @@ int main(int argc, char **argv)
         return 1;
     }
     int coid = name_open(UNSPILT_HAND_NAME, 0);   /* the hand shows the prompts if handd is up */
+    if (coid < 0) {
+        fprintf(stderr, "calibrate: no hand to show the prompts on (handd is not running); recording anyway, "
+                        "so follow the printed prompts\n");
+    }
 
     /* the schedule, in samples */
     const uint32_t fs = info.fs;
@@ -244,7 +248,7 @@ int main(int argc, char **argv)
                 show(coid, -1);
                 return 1;
             }
-            if (r < 0) {
+            if (r < 0 || pr < 0) {
                 usleep(50000);
             }
             continue;
