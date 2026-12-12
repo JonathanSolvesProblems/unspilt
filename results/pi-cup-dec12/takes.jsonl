@@ -1,0 +1,2 @@
+{"take": "crash", "mode":"crash","grip_before":"power","grip_after":"power","moved":false,"held_alone_seen":false,"decoder_starts":[2,3],"decoder_kills":[0,0],"cues":[1,2]}
+{"take": "hang", "mode":"hang","grip_before":"power","grip_after":"power","moved":false,"held_alone_seen":true,"decoder_starts":[3,4],"decoder_kills":[0,1],"cues":[2,3]}

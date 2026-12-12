@@ -266,38 +266,37 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
 
     # 03. the kill, on the Pi
     kill = photo("03-kill", "assets/hand/kill-cup.jpg", "assets/hand/grip-power.jpg",
-                 "the hand holding the cup at the moment of the kill, the Pi's screen behind it if it fits")
-    crash = still("broll/pi-screen/crash-a.mp4", 3.5, "screen-crash")
+                 "the hand holding the cup at the moment of the kill, the Pi's screen behind it (wide, about 2.5:1)")
     s.append(("03-kill", page(
-        "Raspberry Pi 4 · QNX 8.0 · real servo hand · the Pi's own screen",
-        "The decoder is killed while the hand holds, and the hand never moves",
-        f"""<img class="shot" style="left:72px;top:214px;width:440px;height:520px" src="{kill}" alt="">
-        <div class="cap" style="left:536px;top:214px"><img src="{crash}" width="892"></div>
+        "Raspberry Pi 4 · QNX 8.0 · real servo hand · the Pi's own screen behind it",
+        "The decoder is killed mid-grip, and the hand never moves",
+        f"""<img class="shot" style="left:72px;top:206px;width:1356px;height:540px" src="{kill}" alt="">
         <div class="steps" style="top:772px">
-          <p><b>Killed.</b> The grip decoder dies with SIGKILL while the hand holds a grip.</p>
+          <p><b>Crashed.</b> The grip decoder dies while the hand holds amputee 9's power grip on a cup.</p>
           <p><b>Held.</b> The hand controller is another process. It keeps the servos where they are.</p>
           <p><b>Back.</b> QNX's SLM starts a new decoder, and the hand follows it again.</p>
         </div>""",
-        "target/demo_kill.py on the Pi · screen recorded by scripts/screen_rec.py · " + kill.lstrip("/"),
-        ".cap { box-shadow: 0 1px 0 var(--rule); }"),
+        "target/film_kill.py on the Pi, filmed on the real hand · " + kill.lstrip("/"),
+        ""),
         "On the Pi the decoder is killed while the hand holds. The hand controller holds, QNX's SLM starts a new decoder, and the hand never moved."))
 
     # 04. the hang, and the buzz
     buzz = photo("04-hang", "assets/hand/buzz.jpg", "assets/hand/grip-tripod.jpg",
                  "the vibration module wired to the Pi (pin 11), close enough to read as a small motor")
-    hang = still("broll/pi-screen/hang-a.mp4", 3.15, "screen-hang")
+    hang = photo("04-hang", "assets/hand/hang-cup.jpg", "assets/hand/grip-power.jpg",
+                 "the hand holding the cup while the decoder is hung, the Pi's screen reading 'Holding on its own'")
     s.append(("04-hang", page(
-        "Raspberry Pi 4 · QNX 8.0 · real servo hand · the Pi's own screen",
+        "Raspberry Pi 4 · QNX 8.0 · real servo hand · the Pi's own screen behind it",
         "A hung decoder is noticed, killed and replaced",
-        f"""<div class="cap" style="left:72px;top:214px"><img src="{hang}" width="892"></div>
+        f"""<img class="shot" style="left:72px;top:214px;width:892px;height:520px" src="{hang}" alt="">
         <img class="shot" style="left:988px;top:214px;width:440px;height:520px" src="{buzz}" alt="">
         <div class="steps" style="top:772px">
           <p><b>Hung.</b> A frozen decoder never exits, so nothing would ever restart it.</p>
           <p><b>Watchdog.</b> A kernel timer pulse in the hand controller sees {n['kill_ms']} ms of silence and kills it.</p>
           <p><b>One buzz.</b> A vibration motor tells the wearer the hand is holding on its own.</p>
         </div>""",
-        "target/demo_kill.py --hang on the Pi · src/handd/handd.c, src/handd/cue.c · " + buzz.lstrip("/"),
-        ".cap { box-shadow: 0 1px 0 var(--rule); }"),
+        "target/film_kill.py hang on the Pi · src/handd/handd.c, src/handd/cue.c · " + hang.lstrip("/") + ", " + buzz.lstrip("/"),
+        ""),
         "A hung decoder never exits. The hand controller's watchdog kills it, SLM restarts it, and one buzz tells the wearer."))
 
     # 05. the Pi's own screen
@@ -544,23 +543,24 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
 
     # 14. what is wired to the Pi
     wiring = photo("14-wiring", "assets/hand/wiring.jpg", "assets/hand/replay-open.jpg",
-                   "the finished wiring from above: the Pi's header, the chip board, the sensor board, the buzzer")
+                   "the Pi, the servo board and the hand from above")
     parts = [
-        ("2 muscle sensors", "analog", "MCP3008 ADC", "SPI0", "/dev/io-spi/spi0/dev0, read by emgd"),
-        ("Vibration motor", "", "", "GPIO17", "/dev/gpio/17, buzzed by handd"),
         ("6 hand servos", "PWM", "PCA9685", "I2C1", "/dev/i2c1, written by handd only"),
+        ("Vibration motor", "", "", "GPIO17", "/dev/gpio/17, buzzed by handd"),
         ("HDMI monitor", "", "", "Screen", "unspilt-screen, a QNX Screen window"),
+        ("Muscle signals", "recorded", "Ninapro DB3", "", "/dev/emg, replayed by emgd"),
     ]
     prow = "".join(
         f'<tr><td class="dev">{html.escape(a)}</td><td class="via">{html.escape(" · ".join(x for x in (b, c) if x))}</td>'
         f'<td class="bus">{html.escape(d)}</td><td class="path">{html.escape(e)}</td></tr>' for a, b, c, d, e in parts)
     s.append(("14-wiring", page(
-        "Raspberry Pi 4 · QNX 8.0 quick start image · QNX's own SPI, I2C and GPIO drivers",
+        "Raspberry Pi 4 · QNX 8.0 quick start image · QNX's own I2C and GPIO drivers",
         "Everything is wired to the Pi, and QNX drives all of it",
         f"""<img class="shot" style="left:72px;top:214px;width:640px;height:560px" src="{wiring}" alt="">
         <table><thead><tr><th>on the bench</th><th>through</th><th>Pi</th><th>on QNX</th></tr></thead><tbody>{prow}</tbody></table>
-        <p class="note">The sensors run from two 9 V batteries and the servos from four AA cells. With electrodes on
-        skin, nothing is on mains power: the Pi is on a USB power bank and the monitor is unplugged.</p>""",
+        <p class="note">The muscle signals are the amputees' own recordings, fed through /dev/emg in real time, so
+        the hand controller cannot tell them from a live arm. The driver for live sensors (an MCP3008 on SPI) is
+        written, but has not run on an arm yet.</p>""",
         "HARDWARE.md · docs/wiring.md · " + wiring.lstrip("/"),
         """table { position: absolute; left: 752px; right: 72px; width: 676px; top: 214px; border-collapse: collapse; font-size: 21px; }
            th { text-align: left; font-weight: 500; font-size: 16px; color: var(--ink-2); padding: 0 0 10px; }
@@ -568,7 +568,7 @@ def slides(n: dict) -> list[tuple[str, str, str]]:
            .dev { font-family: var(--font-display); font-weight: 700; width: 150px; }
            .via { color: var(--ink-2); width: 120px; } .bus { font-weight: 700; width: 86px; color: var(--plum); }
            .note { position: absolute; left: 752px; right: 72px; top: 610px; margin: 0; font-size: 20px; line-height: 1.42; color: var(--ink-2); }"""),
-        "Sensors on SPI, servos on I2C, a buzzer on GPIO, a monitor on Screen: all on one Raspberry Pi 4, all driven from QNX 8.0."))
+        "Servos on I2C, a buzzer on GPIO, a monitor on QNX Screen: all on one Raspberry Pi 4, all driven from QNX 8.0."))
 
     keep = [x for x in s if x[0] not in ARGS.skip and (not ARGS.only or x[0] in ARGS.only)]
     SWAPS[:] = [w for w in SWAPS if w[0] in {x[0] for x in keep} | {"thumbnail"}]
